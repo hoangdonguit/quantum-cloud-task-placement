@@ -1,0 +1,17 @@
+Policy,Cơ chế / công thức,Biến dùng,Mask / hòa,Nguồn / triển khai
+Random,Chọn đều trong node khả thi,mask; RNG seed=workload,Ngẫu nhiên; không có thứ tự hòa,Luật cơ sở; src/heuristics.py:Random
+RoundRobin,"Quay vòng thứ tự node, bỏ node không khả thi",mask; con trỏ k,reset k=0 mỗi episode,Luật cơ sở; RoundRobin
+DRLQ_GreedyWait,argmin W trên mọi node,wait; không mask sức chứa,argmin: index đầu; có thể retry,"Biến thể chẩn đoán gợi từ DRLQ, không tái hiện DRLQ; DRLQ_GreedyWait"
+FastestNode,argmin e trong node khả thi,exec; mask,index đầu khi hòa,"Tên theo đề; thích nghi ý tưởng FDF, không đồng nhất FDF QFOR; FastestNode"
+LeastQueue,"lexmin (q_len,W,e)",qlen gồm task đang chạy; mask,ưu tiên trái sang phải; hòa hết chọn node xuất hiện đầu,Tên theo đề; chi tiết hòa do nhóm; LeastQueue
+BestFidelity,argmax log F khả thi,logF; mask,index đầu,Tên theo đề; khác SEF dùng lỗi trung bình trong QFOR; BestFidelity
+GreedyWait,"lexmin (W,e)","wait,exec; mask",ưu tiên W rồi e,Thích nghi ý tưởng availability; không tái hiện FAN; GreedyWait
+GreedyFlow,argmin (W+e),"wait,exec; mask",index đầu,Luật nhóm dùng; GreedyFlow
+HybridQueueSpeed,argmax D1CPS/(q_len+1),"speed,qlen; mask",index đầu,Thiết kế nhóm; HybridQueueSpeed
+HybridFidelityQueue,"Lọc F ≥ 0,9×mean F khả thi; lexmin (W,e)","logF,wait,exec; mask",ngưỡng tính log-space; index nếu hòa hết,"Thiết kế nhóm; hằng 0,9 chưa có tuning rationale; HybridFidelityQueue"
+HybridEfficiencyRatio,argmax [log F−log(W+e+10⁻⁹)],"logF,wait,exec; mask",index đầu; 10⁻⁹ chống log 0,Thiết kế nhóm; HybridEfficiencyRatio
+GreedyScore,argmax [f_rel−β c(T)],T=W+e+retry delay; mask,index đầu,Thiết kế nhóm theo reward; GreedyScore
+GreedyScoreTuned,argmax [f_rel−mβ c(T)−λe/t_max],"m,λ; cùng mask và dự báo",index đầu; chọn m/λ bằng validation,Họ luật nhóm; experiments/baseline_tuning.py:GreedyScoreTuned
+MaskablePPO (PPO),Học actor categorical và critic bằng PPO; test deterministic,obs 5+10N; action mask,Không gán xác suất cho action sai; test lấy mode,Schulman 2017; sb3-contrib MaskablePPO; algorithms/train.py
+DQN,"Học Q(s,a) bằng replay/target network; test argmax Q khả thi",obs; gamma; epsilon khi train,"mask exploration, prediction và target; argmax index đầu","Mnih 2015, điều chỉnh mask và MLP; algorithms/dqn.py"
+DDQN3,Double target + Dueling Q=V+A−mean A + return 3-step,obs; replay; gamma; mask,"Double chọn online, đánh giá target; suffix terminal",Tổ hợp thử của nhóm; van Hasselt 2015; Wang 2016; algorithms/dqn.py

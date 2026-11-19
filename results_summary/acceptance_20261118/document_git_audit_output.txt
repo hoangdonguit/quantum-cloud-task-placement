@@ -1,0 +1,8 @@
+{
+  "docx_equations": 17,
+  "tables": 21,
+  "staged_unchanged": true,
+  "commit_candidate_files": 181,
+  "credential_pattern_hits": 0,
+  "missing_canonical_links": 0
+}

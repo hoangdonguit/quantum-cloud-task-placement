@@ -1,0 +1,42 @@
+{
+  "new_environment_verified": true,
+  "tests_passed": 15,
+  "representative_load_inference": [
+    {
+      "algorithm": "PPO",
+      "seed": 0,
+      "workload": 30000,
+      "max_metric_error": 3.552713678800501e-15
+    },
+    {
+      "algorithm": "DQN",
+      "seed": 0,
+      "workload": 30000,
+      "max_metric_error": 5.551115123125783e-17
+    },
+    {
+      "algorithm": "DDQN3",
+      "seed": 0,
+      "workload": 30000,
+      "max_metric_error": 0.0
+    }
+  ],
+  "demo_labels": {
+    "rate_r0.5": {
+      "PPO": "Thua",
+      "DQN": "Thắng",
+      "DDQN3": "Thắng"
+    },
+    "tasks_t600": {
+      "PPO": "Thua",
+      "DQN": "Thua",
+      "DDQN3": "Thua"
+    }
+  },
+  "table_rebuilt": "base,15policies,10seeds×200workloads per DRL; raw aggregation only",
+  "base_table_max_error": 2.220446049250313e-16,
+  "new_training": false,
+  "new_full_evaluation": false,
+  "environment_proof": "fresh_environment.json; pip install logs; pyvenv.cfg; freeze file",
+  "raw_demo": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/release_fresh_env_20261118/demo"
+}

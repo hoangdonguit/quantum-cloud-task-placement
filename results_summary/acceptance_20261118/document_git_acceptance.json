@@ -1,0 +1,86 @@
+{
+  "docx": {
+    "native_equations": 17,
+    "equation_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "equation_c14n_matches_source": true,
+    "tables": 21,
+    "A4_unchanged": true,
+    "unchanged_parts_except": [
+      "word/document.xml",
+      "word/settings.xml"
+    ],
+    "references_1_to_12_present": true,
+    "debug_text_hits": [],
+    "pdf_rendered": false,
+    "pagination_TOC_visually_verified": false,
+    "source_sha256": "eaaa3bb01d9eab95f435586e264e7ba8756a0f117c41564db1c5ec0a4fe46cf6",
+    "final_sha256": "6d6d4064c70a7e313f54d5776bbdd42240bb6c0e1c5e0d3e7d59481a636e56b5",
+    "corrections": [
+      {
+        "where": "table3B/reward_legacy/LeastQueue",
+        "old": "0,6782",
+        "final": "0,6781",
+        "raw_mean": 0.6781497883599604,
+        "source": "results/official/ladder/reward_legacy/heuristics_per_workload.csv"
+      },
+      {
+        "where": "table9/PPO/Retuned04/p_Holm6",
+        "old": "7,70e-05",
+        "final": "7,72e-05",
+        "raw_p_Holm6": 7.72005881164699e-05,
+        "source": "results_summary/post_submission_full_20261113/ood04_comparison.csv"
+      }
+    ]
+  },
+  "git": {
+    "staged_before": "empty (observed before operations)",
+    "staged_after": "empty",
+    "staged_after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commit_candidate_files": 181,
+    "forbidden_candidate_paths": [],
+    "files_over10MiB": [],
+    "credential_pattern_hits": [],
+    "absolute_local_paths_present_in": [
+      "README.md",
+      "docs/DEMO_GUIDE.md",
+      "docs/FINALIZATION_CHECKLIST.md",
+      "docs/FINAL_ACCEPTANCE.md",
+      "docs/VALIDATION_AND_GAMMA_PILOT.md",
+      "docs/finalization_20261118/HANDOFF.md",
+      "docs/review_20261117/AUDIT.md",
+      "docs/review_20261117/REPRODUCE.md",
+      "docs/review_20261117/source_documents.json",
+      "results_summary/acceptance_20261118/durable_copy.json",
+      "results_summary/finalization_20261118/calibration_verification.json",
+      "results_summary/finalization_20261118/external_documents.json",
+      "results_summary/gamma_pilot_smoke_20261113/gamma_0.90/DQN_seed0/invocation.json",
+      "results_summary/gamma_pilot_smoke_20261113/gamma_0.95/DQN_seed0/invocation.json",
+      "results_summary/gamma_pilot_smoke_20261113/gamma_0.99/DQN_seed0/invocation.json",
+      "results_summary/gamma_pilot_smoke_20261113/protocol.json",
+      "scripts/audit_acceptance_delivery.py",
+      "scripts/build_review_tables.py",
+      "scripts/verify_review_artifacts.py"
+    ],
+    "absolute_path_interpretation": "machine-specific provenance/demo examples, not credentials; relative package paths govern restore",
+    "scan_scope": "explicit proposed commit paths, text/DOCX XML; heuristic pattern scan only",
+    "missing_canonical_markdown_links": []
+  }
+}

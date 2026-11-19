@@ -1,0 +1,17 @@
+Định nghĩa và đơn vị,Giá trị base / các mức,Lấy từ đâu,Đổi thông số làm thay đổi gì
+"Node: tên, sức chứa (qubit)","base washington127, kolkata27, hanoi27, perth7, lagos7; 3/5/10 node",calibration.json; configs/official.json,Thay số lựa chọn/mask và tốc độ/chất lượng; sức chứa cố định theo tên
+Width: số qubit mạch,base ≤27; mức ≤7/16/50,env.max_width; pool.width,Lọc tập mạch đủ sức chứa; không sinh sức chứa ngẫu nhiên
+Task: một mạch cần đặt,60/episode; 20/120/300/600,env.n_tasks,Thay chiều dài episode và tích tụ hàng đợi
+Arrival: task/s,"Poisson 0,2; 0,05/0,1/0,5/1",env.arrival_rate; exponential interarrival,Thay độ tải; mean interarrival base=5 s
+Shots: số lần đo/task,1024; không quét trong ladder,env.shots,Nhân runtime; không phải step hoặc số task
+Environment step: lần gọi chọn node,base 100.000; 20k/50k/300k,train.timesteps; run_meta.actual_timesteps,Đổi budget tương tác; retry cũng là step
+Training seed: RNG học,0–9 bộ chính; tuning 100–102,official.py; tuning_selection.json,10 lần train; không phải workload seed
+Workload seed: danh sách mạch/arrival,test 30000–30199; curve val5000–5019; baseline val5000–5099,eval config; report.py; hashes review,Ghép cặp cùng input nhưng queue theo từng policy
+"β: trọng số thời gian, không đơn vị","base1; bổ sung DQN0,5/2",official env; beta protocol,Đổi mục tiêu; không so raw score khác β như cùng mục tiêu
+γ: hệ số chiết khấu reward tương lai,"0,90 cả ba chính; pilot DQN0,90/0,95/0,99, 3 seed",selected_config/tuning_selection; pilot protocol,"Đổi return train, không đổi score test; chọn từ validation"
+"F: proxy tích không lỗi, không đơn vị",Tính từng task-node từ counts/lỗi median,calibration.json + QCloudSim,Thay lỗi/counts làm thay chất lượng; không state fidelity
+f_rel: F/max F khả thi,"(0,1] trên feasible,0 nếu không",QCloudSim._prep; tính log space,So chất lượng tương đối cùng task; có thể cao khi F nhỏ
+m: hệ số thời gian tuned,"{1;1,5;2;3;4;6}; base chọn3",GRID; baseline_selection của từng case,"Tăng giá thời gian trong hành động, không thay reward báo cáo"
+λ: giá exec tuned,"{0;0,25;0,5;1;2}; base chọn0",GRID; baseline_selection của từng case,Phạt chiếm node lâu; chọn cùng m trên validation
+t_max: thang thời gian (s),"120, mọi case chính",env.t_max; không có hồ sơ tuning,Mẫu số cost; không deadline; T>120 vẫn bị phạt
+Retry: giới hạn/penalty/delay,"5;1×(1+0,1κ);1 s",official env; QCloudSim.step,"Ảnh hưởng step, clock và score nếu không mask"

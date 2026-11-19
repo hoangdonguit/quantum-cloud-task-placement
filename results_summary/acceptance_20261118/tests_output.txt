@@ -1,0 +1,20 @@
+test_group_transform (test_hand_cases.FeatureCases.test_group_transform) ... ok
+test_fifo_and_reward (test_hand_cases.HandCases.test_fifo_and_reward) ... ok
+test_masked_vanilla_double_and_terminal_targets (test_hand_cases.HandCases.test_masked_vanilla_double_and_terminal_targets) ... ok
+test_nstep_terminal_tail (test_hand_cases.HandCases.test_nstep_terminal_tail) ... ok
+test_reschedule_delay_penalty_and_fallback (test_hand_cases.HandCases.test_reschedule_delay_penalty_and_fallback) ... ok
+test_retry_dispatcher_carryover_and_independent_episode_accounting (test_independent_reference.IndependentReference.test_retry_dispatcher_carryover_and_independent_episode_accounting) ... ok
+test_runtime_feasibility_proxy_and_mask_from_synthetic_inputs (test_independent_reference.IndependentReference.test_runtime_feasibility_proxy_and_mask_from_synthetic_inputs) ... ok
+test_clock_and_reward (test_invariants.Invariants.test_clock_and_reward) ... ok
+test_determinism (test_invariants.Invariants.test_determinism) ... ok
+test_feasible_policies (test_invariants.Invariants.test_feasible_policies) ... ok
+test_lexicographic (test_invariants.Invariants.test_lexicographic) ... ok
+test_no_mutation (test_invariants.Invariants.test_no_mutation) ... ok
+test_observation_space (test_invariants.Invariants.test_observation_space) ... ok
+test_reward_monotonic (test_invariants.Invariants.test_reward_monotonic) ... ok
+test_split (test_invariants.Invariants.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.214s
+
+OK

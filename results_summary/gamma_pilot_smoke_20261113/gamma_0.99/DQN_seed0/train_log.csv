@@ -1,0 +1,2 @@
+timesteps,val_score,val_mean_T,val_frel,val_resched
+1200,0.29758111230778195,83.36903657255479,0.823521186916814,0.0

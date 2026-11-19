@@ -1,0 +1,596 @@
+{
+  "DOCX_native_equations": 17,
+  "DOCX_tables": 22,
+  "all22table_cell_contents_match_authoring_source": true,
+  "speed_table_rows": 18,
+  "speed_numeric_presentation_matches_csv": true,
+  "PDF_pages": 33,
+  "PDF_A4_all_pages": true,
+  "PAGE_footer_matches_physical_page_all33": true,
+  "TOC_entries_checked": 47,
+  "TOC_mismatches": [],
+  "TOC_entries": [
+    {
+      "heading": "1. Câu hỏi và kết quả nổi bật",
+      "toc_page": 3,
+      "body_pages": [
+        3
+      ],
+      "matches": true
+    },
+    {
+      "heading": "2. Một ví dụ hai node và bài toán quyết định",
+      "toc_page": 3,
+      "body_pages": [
+        3
+      ],
+      "matches": true
+    },
+    {
+      "heading": "3. Dữ liệu, thuật toán, thông số và nguồn gốc",
+      "toc_page": 3,
+      "body_pages": [
+        3
+      ],
+      "matches": true
+    },
+    {
+      "heading": "3.1 Dữ liệu và giới hạn vật lý",
+      "toc_page": 3,
+      "body_pages": [
+        3
+      ],
+      "matches": true
+    },
+    {
+      "heading": "3.2 Công thức và ý nghĩa của từng đại lượng",
+      "toc_page": 4,
+      "body_pages": [
+        4
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Luật GreedyScoreTuned và cách chọn baseline",
+      "toc_page": 5,
+      "body_pages": [
+        5
+      ],
+      "matches": true
+    },
+    {
+      "heading": "3.3 Các policy và vai trò",
+      "toc_page": 5,
+      "body_pages": [
+        5
+      ],
+      "matches": true
+    },
+    {
+      "heading": "3.4 Thông số và đơn vị",
+      "toc_page": 7,
+      "body_pages": [
+        7
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Cách phân biệt điều kiện tải và ngân sách học",
+      "toc_page": 8,
+      "body_pages": [
+        8
+      ],
+      "matches": true
+    },
+    {
+      "heading": "β điều chỉnh mục tiêu còn γ điều chỉnh quá trình học",
+      "toc_page": 9,
+      "body_pages": [
+        9
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Các siêu tham số học đã chọn trên validation",
+      "toc_page": 9,
+      "body_pages": [
+        9
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Các thuật ngữ cần dùng khi đọc kết quả",
+      "toc_page": 10,
+      "body_pages": [
+        10
+      ],
+      "matches": true
+    },
+    {
+      "heading": "4. Giao thức và cách đọc thống kê",
+      "toc_page": 10,
+      "body_pages": [
+        10
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Trung bình được tính qua model và workload",
+      "toc_page": 11,
+      "body_pages": [
+        11
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Ngân sách train và cách tính thời gian",
+      "toc_page": 11,
+      "body_pages": [
+        11
+      ],
+      "matches": true
+    },
+    {
+      "heading": "5. Kết quả tổng trước khi phân tích từng câu hỏi",
+      "toc_page": 12,
+      "body_pages": [
+        12
+      ],
+      "matches": true
+    },
+    {
+      "heading": "5.1 So với đúng ba heuristic trong đề",
+      "toc_page": 16,
+      "body_pages": [
+        16
+      ],
+      "matches": true
+    },
+    {
+      "heading": "5.2 So với SelectedBaseline đã tinh chỉnh",
+      "toc_page": 16,
+      "body_pages": [
+        16
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6. Phân tích theo câu hỏi",
+      "toc_page": 16,
+      "body_pages": [
+        16
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.1 Base score gần nhau có cùng đánh đổi không",
+      "toc_page": 17,
+      "body_pages": [
+        17
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.2 tasks_t600 chậm do chờ hay do thực thi",
+      "toc_page": 17,
+      "body_pages": [
+        17
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.3 Rate 0,5 lợi thế cục bộ trước baseline mạnh",
+      "toc_page": 18,
+      "body_pages": [
+        18
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.4 OOD0,4 baseline frozen và retuned có đổi kết luận",
+      "toc_page": 18,
+      "body_pages": [
+        18
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.5 Width7/50 giới hạn sức chứa thay đổi ý nghĩa chọn node",
+      "toc_page": 18,
+      "body_pages": [
+        18
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.6 Agent dùng đặc trưng nào",
+      "toc_page": 19,
+      "body_pages": [
+        19
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.7 Độ nhạy beta được báo cáo riêng",
+      "toc_page": 19,
+      "body_pages": [
+        19
+      ],
+      "matches": true
+    },
+    {
+      "heading": "6.8 Độ nhạy với giả định tốc độ",
+      "toc_page": 20,
+      "body_pages": [
+        20
+      ],
+      "matches": true
+    },
+    {
+      "heading": "7. Aer mục đích, thiết lập, kết quả và giới hạn",
+      "toc_page": 20,
+      "body_pages": [
+        20
+      ],
+      "matches": true
+    },
+    {
+      "heading": "8. Giới hạn và kết luận",
+      "toc_page": 21,
+      "body_pages": [
+        21
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Tài liệu tham khảo",
+      "toc_page": 22,
+      "body_pages": [
+        22
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Phụ lục A. Đối chứng chọn trên validation và độ phân tán",
+      "toc_page": 23,
+      "body_pages": [
+        23
+      ],
+      "matches": true
+    },
+    {
+      "heading": "A.3 Đường học trên validation tại base",
+      "toc_page": 29,
+      "body_pages": [
+        29
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Phụ lục B. Truy vết công thức và mức bằng chứng",
+      "toc_page": 29,
+      "body_pages": [
+        29
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B1. Runtime từ đặc trưng mạch — công thức (3)",
+      "toc_page": 29,
+      "body_pages": [
+        29
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B2. Quy đổi CLOPS sang D1CPS — công thức (3)",
+      "toc_page": 29,
+      "body_pages": [
+        29
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B3. Proxy chất lượng F — công thức (4)",
+      "toc_page": 29,
+      "body_pages": [
+        29
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B4. Chuẩn hóa chất lượng tương đối — công thức (5)",
+      "toc_page": 30,
+      "body_pages": [
+        30
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B5. Chi phí thời gian — công thức (6)",
+      "toc_page": 30,
+      "body_pages": [
+        30
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B6. Reward của task — công thức (7)",
+      "toc_page": 30,
+      "body_pages": [
+        30
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B7. Phạt thử lại — công thức (8)",
+      "toc_page": 30,
+      "body_pages": [
+        30
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B8. Score episode — công thức (8)",
+      "toc_page": 30,
+      "body_pages": [
+        30
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B9. Luật hybrid và tham số tuned — Bảng 1, công thức (9)",
+      "toc_page": 30,
+      "body_pages": [
+        30
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B10. Mục tiêu học của DQN và DDQN3",
+      "toc_page": 31,
+      "body_pages": [
+        31
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B11. Kiến trúc Dueling",
+      "toc_page": 31,
+      "body_pages": [
+        31
+      ],
+      "matches": true
+    },
+    {
+      "heading": "B12. Mục tiêu PPO và action masking",
+      "toc_page": 31,
+      "body_pages": [
+        31
+      ],
+      "matches": true
+    },
+    {
+      "heading": "Phụ lục C. Đối chiếu đề và gói tái tạo",
+      "toc_page": 32,
+      "body_pages": [
+        32
+      ],
+      "matches": true
+    },
+    {
+      "heading": "C.2 Các thư mục và điểm bắt đầu đọc code",
+      "toc_page": 33,
+      "body_pages": [
+        33
+      ],
+      "matches": true
+    }
+  ],
+  "page_bounds": [
+    {
+      "page": 1,
+      "words": 61,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 2,
+      "words": 435,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 3,
+      "words": 660,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 4,
+      "words": 695,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 5,
+      "words": 655,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 6,
+      "words": 557,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 7,
+      "words": 422,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 8,
+      "words": 497,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 9,
+      "words": 357,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 10,
+      "words": 520,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 11,
+      "words": 672,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 12,
+      "words": 271,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 13,
+      "words": 157,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 14,
+      "words": 165,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 15,
+      "words": 205,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 16,
+      "words": 413,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 17,
+      "words": 421,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 18,
+      "words": 424,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 19,
+      "words": 291,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 20,
+      "words": 480,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 21,
+      "words": 602,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 22,
+      "words": 297,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 23,
+      "words": 234,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 24,
+      "words": 258,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 25,
+      "words": 262,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 26,
+      "words": 242,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 27,
+      "words": 169,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 28,
+      "words": 134,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 29,
+      "words": 274,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 30,
+      "words": 291,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 31,
+      "words": 521,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 32,
+      "words": 259,
+      "off_page_words": 0,
+      "A4": true
+    },
+    {
+      "page": 33,
+      "words": 317,
+      "off_page_words": 0,
+      "A4": true
+    }
+  ],
+  "pdf_sha256": "e3d4346a711fb7feebde0b01bc5b37dcddf7c71fe73ddedf7425451f3b040aa4",
+  "docx_sha256": "bada7a5130ba655d046acd1fd723f32d76abbf9b6f7405dd21e2c47cb62b3c4e",
+  "PDF_visual_review": "requires pdf_visual_review.json for this exact PDF hash; not inferred from XML",
+  "superseded_by": "math_conversion_review.json",
+  "PDF_accepted": false,
+  "status": "rejected candidate; structural checks passed but math operator review failed"
+}

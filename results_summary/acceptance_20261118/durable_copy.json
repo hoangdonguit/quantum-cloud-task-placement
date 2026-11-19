@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "source": "/tmp/nt409_delivery_20261118/COMPLETE.json",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/COMPLETE.json",
+      "bytes": 149,
+      "sha256": "ec66d490a449df6c1c466d260eaa463cca14155d76c80d71a8c9010a3a03c312"
+    },
+    {
+      "source": "/tmp/nt409_delivery_20261118/MANIFEST.json",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/MANIFEST.json",
+      "bytes": 1068212,
+      "sha256": "67cd2ad4c543faa1ac3cc933e0373d823c1c8a592df9c6df7cea385480eaa688"
+    },
+    {
+      "source": "/tmp/nt409_delivery_20261118/RESTORE_VERIFICATION.json",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/RESTORE_VERIFICATION.json",
+      "bytes": 904,
+      "sha256": "6fd1c5b858687582b2e58051a6e33f3da57eb16ce92912cf85dd68b69ca0db7d"
+    },
+    {
+      "source": "/tmp/nt409_delivery_20261118/SHA256SUMS",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/ORIGINAL_SHA256SUMS",
+      "bytes": 594,
+      "sha256": "d92c4d0f96b601daa3a8ed5b4ffdf570fe58b1d01d395118315b0c4747d0275b"
+    },
+    {
+      "source": "/tmp/nt409_delivery_20261118/nt409_evidence.tar.gz",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/nt409_evidence.tar.gz",
+      "bytes": 232004232,
+      "sha256": "77c575162a27bac2b8d53f2ee49affaa212c4acfe3c9e9716c0c96da620c7639"
+    },
+    {
+      "source": "/tmp/nt409_delivery_20261118/nt409_source.tar.gz",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/nt409_source.tar.gz",
+      "bytes": 14012241,
+      "sha256": "15052b8ce38209f8634bba0fdf99bcd0a76a685bc637649663b6183af97055f4"
+    },
+    {
+      "source": "/tmp/nt409_delivery_20261118/restore_check.txt",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/restore_check.txt",
+      "bytes": 309,
+      "sha256": "4fa410e85986fd0056a6866190846d69204842c266d21822493c5cc5ab566135"
+    },
+    {
+      "source": "/tmp/nt409_delivery_20261118/restore_tests.txt",
+      "copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/delivery_20261118_acceptance/restore_tests.txt",
+      "bytes": 1561,
+      "sha256": "aa8400c2c1af93444032fa6f35724e0f79d09e8e50428374b46c06e356418933"
+    }
+  ],
+  "source_retained": true,
+  "same_machine_only": true,
+  "off_machine_backup_verified": false
+}

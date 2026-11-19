@@ -1,0 +1,8 @@
+{
+  "selected_gamma": 0.99,
+  "smoke_only": true,
+  "eligible_for_test_proposal": false,
+  "criterion": "Highest mean final-checkpoint validation score across paired training seeds; exact tie -> smaller gamma",
+  "test_evaluated": false,
+  "note": "Smoke selection is not a scientific recommendation"
+}

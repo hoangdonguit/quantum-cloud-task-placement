@@ -1,0 +1,22 @@
+{
+  "source": "docs/NT409_Project6_bao_cao_chinh_ly_hoan_thien.docx",
+  "source_sha256": "6d6d4064c70a7e313f54d5776bbdd42240bb6c0e1c5e0d3e7d59481a636e56b5",
+  "release_source": "docs/release_20261118/NT409_Project6_phat_hanh_source.docx",
+  "release_source_sha256": "54e7434c1fb20f9b143010f1db6cd19982ae444b8b0b0f153c4374f5dd0db1a4",
+  "native_equations": 17,
+  "equation_c14n_unchanged": true,
+  "original21table_cell_content_nfkc_unchanged": true,
+  "prose_runs_normalized_to_native_subsuperscript": 64,
+  "tables_now": 22,
+  "speed_table_data_rows": 18,
+  "TOC_PAGE_updated": false,
+  "pdf_accepted": false,
+  "new_table_columns": [
+    "case",
+    "speed_multiplier",
+    "policy",
+    "score",
+    "delta_vs_baseline",
+    "mean_T"
+  ]
+}

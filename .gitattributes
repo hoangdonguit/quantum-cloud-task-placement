@@ -1,0 +1,12 @@
+# Byte-preserved upstream snapshot: prevent EOL conversion, retain locked hashes.
+/results_summary/finalization_20261118/upstream/** -text
+# Known original whitespace in these two upstream source files only.
+/results_summary/finalization_20261118/upstream/gymenv_qsimpy.py -whitespace
+/results_summary/finalization_20261118/upstream/qsimpy/tasks/QTask.py -whitespace
+# Original renderer install transcript contains terminal CR; preserve exact evidence.
+/results_summary/release_20261118/render_math_install.txt -text -whitespace
+# Project-generated text: canonical LF, without changing CSV field values.
+/results_summary/finalization_20261118/archive_moves.csv text eol=lf
+/results_summary/finalization_20261118/cleanup_inventory.csv text eol=lf
+/results_summary/finalization_20261118/course_requirements_excerpt.txt text eol=lf
+/results_summary/release_20261118/pdf_page_review.csv text eol=lf

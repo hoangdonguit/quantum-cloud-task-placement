@@ -1,0 +1,9 @@
+{
+  "runs": 3,
+  "smoke_only": true,
+  "paired_table_rows": 3,
+  "selected_gamma": 0.99,
+  "pilot_fingerprint": "0eeb0fb59fdd91f5a1aa1ade71a6cd82f6031d7dd267b275d99595328916a911",
+  "test_evaluated": false,
+  "paired_validation_sha256": "3dd333c1d598eeff383eecedf5fb7c16638e5df3ec249a933a9fe9037ddb5938"
+}

@@ -1,0 +1,28 @@
+Project 6: Task Placement Policies: Heuristics versus Deep Reinforcement Learning
+Category: Resource Management
+
+
+
+                                                 Page 5 of 14
+                                                                         NT409 — Suggested Course Project Topics
+
+
+
+Difficulty Level: Advanced
+Short Description: Deciding which quantum processor should execute each incoming job is the central
+resource management problem in quantum cloud computing, and simulation frameworks now expose it
+as a reinforcement learning environment. This project implements both hand-designed and learned
+placement policies and evaluates them under strictly equivalent conditions.
+Implementation Approach: The problem is first specified precisely as a sequential decision process, with
+an explicit state representation summarising node availability and quality, an action space over candidate
+nodes, and a reward function combining completion time, achieved fidelity and any rescheduling penalty;
+this specification is fixed before any agent is trained so that heuristic and learned policies demonstrably
+address an identical problem. Strong heuristic baselines are implemented next, including greedy fastest-
+node, least-queue and best-fidelity rules, because a learned policy unable to outperform a well-tuned
+heuristic has established nothing of value. Agents are then trained using established deep reinforcement
+learning implementations, with learning curves logged across multiple random seeds rather than a single
+fortunate run, and evaluation conducted on held-out workloads with results reported as means and
+variances. The investigation closes by interrogating what the trained agent actually learned, examining
+which node features drive its decisions and whether its advantage survives a deliberate shift in the
+workload distribution.
+Tools & Software: Python, QSimPy, Gymnasium, Ray RLlib, PyTorch, TensorBoard, pandas, Matplotlib.

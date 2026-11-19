@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "cases": 21,
+  "checkpoints": 630,
+  "checkpoint_hashes_checked": true,
+  "main_holm63": [
+    3,
+    22,
+    38
+  ],
+  "report_equations": 17,
+  "report_scalar_checks": 980,
+  "scope": "read-only artifact/runtime/metadata checks; run unittest separately for current test execution"
+}

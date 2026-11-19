@@ -1,0 +1,7 @@
+{
+  "algo": "DQN",
+  "seed": 0,
+  "actual_timesteps": 1200,
+  "fingerprint": "bde2839f70cfc3ac781dcbc2ec0cb1a3772259b15493d4f36c8f2b07a46c3758",
+  "val_score": 0.29180973012589095
+}

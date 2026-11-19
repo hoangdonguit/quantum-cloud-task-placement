@@ -1,0 +1,73 @@
+{
+  "official_reload_checks": [
+    {
+      "case": "base",
+      "algo": "PPO",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 3.552713678800501e-15
+    },
+    {
+      "case": "base",
+      "algo": "DQN",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 1.7763568394002505e-15
+    },
+    {
+      "case": "base",
+      "algo": "DDQN3",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 5.551115123125783e-17
+    },
+    {
+      "case": "tasks_t600",
+      "algo": "PPO",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 3.552713678800501e-15
+    },
+    {
+      "case": "tasks_t600",
+      "algo": "DQN",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 1.7763568394002505e-15
+    },
+    {
+      "case": "tasks_t600",
+      "algo": "DDQN3",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 3.552713678800501e-15
+    },
+    {
+      "case": "rate_r0.5",
+      "algo": "PPO",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 0.0
+    },
+    {
+      "case": "rate_r0.5",
+      "algo": "DQN",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 5.551115123125783e-17
+    },
+    {
+      "case": "rate_r0.5",
+      "algo": "DDQN3",
+      "seed": 0,
+      "workloads": 2,
+      "max_metric_error": 3.552713678800501e-15
+    }
+  ],
+  "bootstrap63_max_ci_error": 9.8879238130678e-17,
+  "split_disjoint_and_rebuilt": true,
+  "gamma_smoke_split_hash_regression": "PASS; val hash matches, test negative control differs",
+  "main_metrics_affected_by_smoke_fix": false,
+  "archive_moves": 0,
+  "tracked_files_removed": 0
+}

@@ -1,0 +1,8 @@
+Yêu cầu đối chiếu đề,Mức đáp ứng / mở rộng / giải trình,Bằng chứng
+Đặc tả tuần tự và điều kiện tương đương,Đáp ứng trong simulator; obs chưa chứng minh Markov đầy đủ,"src/env.py; cùng workload/reward/calibration, FIFO"
+FastestNode/LeastQueue/BestFidelity,Đáp ứng đủ ba; mở rộng thêm 9 heuristic,src/heuristics.py; three_original_by_case.csv
+"DRL nhiều seed, learning curves",Đáp ứng 3×21×10; CSV curve và hình; DQN/DDQN3 tự triển khai,algorithms/train.py; train_log.csv; figures/learning_*.png
+"Held-out workload, mean và variance","Đáp ứng theo nhóm (family,width); SD seed/workload riêng, có thể bình phương SD lấy variance",split_manifest.json; metrics_from_raw.csv; test đã được xem khi phát triển
+Phân tích feature và OOD,Đáp ứng; permutation + agreement; mở rộng retraining và OOD retuned,explain_*.csv; supplementary; post_submission_full_20261113
+QSimPy/Gymnasium/RLlib/PyTorch/TensorBoard,"Gymnasium/PyTorch có; thay QSimPy engine bằng QCloudSim, RLlib bằng SB3/custom; curve CSV/Matplotlib thay TensorBoard",Cần giải trình với giảng viên; không tuyên bố chạy QSimPy/RLlib/TensorBoard
+Thuật toán phải thắng mọi case?,Không dùng làm checklist hoàn thành; kết quả cần được giải thích trung thực,Đề Project6 trang5–6 nêu so heuristic mạnh và robustness; chiến thắng từng case là kết quả nghiên cứu

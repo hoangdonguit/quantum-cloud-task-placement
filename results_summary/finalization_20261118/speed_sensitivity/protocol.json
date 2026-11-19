@@ -1,0 +1,75 @@
+{
+  "purpose": "diagnose runtime-conversion model uncertainty, not confirm DRL superiority",
+  "cases": [
+    "base",
+    "rate_r0.5"
+  ],
+  "speed_multipliers": [
+    0.8,
+    1.0,
+    1.25
+  ],
+  "equivalent_conversion_factors": [
+    15.96,
+    19.95,
+    24.9375
+  ],
+  "rationale": "reciprocal multiplicative bracket0.8 and1.25 gives service-time factors1.25 and0.8; modest model stress, not hardware confidence bounds or tuned levels",
+  "algorithms": [
+    "DQN",
+    "DDQN3"
+  ],
+  "training_seeds": [
+    0,
+    1
+  ],
+  "split": "val",
+  "workload_seeds": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004
+  ],
+  "n_tasks": 60,
+  "baseline": {
+    "base": "GreedyScoreTuned_m3.0_l0.0",
+    "rate_r0.5": "GreedyScoreTuned_m1.0_l2.0"
+  },
+  "baseline_retuned": false,
+  "retraining": false,
+  "test_evaluated": false,
+  "sampling_scope": "descriptive subset of2 existing checkpoints/algorithm and5 reused validation workloads/case; not new independent data or statistical confirmation",
+  "primary_metrics": [
+    "score",
+    "mean_T",
+    "mean_wait",
+    "mean_exec",
+    "mean_F",
+    "mean_frel"
+  ],
+  "inference_family": "none; no p-values or Holm; diagnostic only",
+  "change": "multiply effective D1CPS for every node by scale via node_mods.slow=1/scale; CLOPS static observation, errors,F,width/arrival/tasks held constant; exec/queue observations and actions may change",
+  "input_hashes": {
+    "results/official/ladder/base/case_config.json": "f5f2a6c573187bf5985647c10d7ebebd0d75aa3b39ab3f1fe46b3eee52d3549c",
+    "results/official/ladder/base/baseline_selection.json": "df5079d959bcddf7b5f9c8efbf62ea4cff67fc07d6c586fd99a3ab930563e63e",
+    "results/official/ladder/rate_r0.5/case_config.json": "f73c7fe638b7d87f44017dad4184508082f518b1e035d89bd84bb28fa39c0d30",
+    "results/official/ladder/rate_r0.5/baseline_selection.json": "85bab2b80843f3a4f3e6e522d27c7b344978ffea76959fd472c278ca95d4dffa"
+  },
+  "checkpoints": {
+    "results/official/ladder/base/DQN_seed0/model.pt": "e8b7422665fc9c817b4bd3db4b05952a1e36e076a3453c57c2fa3aabb4c28bb2",
+    "results/official/ladder/base/DQN_seed1/model.pt": "5d0f6f4a0503fa045e382ff3f630a225d5f124b3a5684642867af8dcc50ec9ce",
+    "results/official/ladder/base/DDQN3_seed0/model.pt": "dc1605148004e10ae5569e65dd414e31585defc638a4f6bf2669fc1dea31e6d1",
+    "results/official/ladder/base/DDQN3_seed1/model.pt": "8604e941effd39579ecd6e6e5fb488979ff8c09b47907105095a2996bc23bde3",
+    "results/official/ladder/rate_r0.5/DQN_seed0/model.pt": "ec889221957adfe16fc294729569b10e8da94ad494a65cc060809edf2d52b0f9",
+    "results/official/ladder/rate_r0.5/DQN_seed1/model.pt": "595475d66576ff858ebb193cca30001769e948359caf954c4577c4ea35c94477",
+    "results/official/ladder/rate_r0.5/DDQN3_seed0/model.pt": "a28d443a693ce431749e613436e47b0dfdd8569fe95eead6a4dd8d81cea3342c",
+    "results/official/ladder/rate_r0.5/DDQN3_seed1/model.pt": "0e78c17f5d57008fdcfec7b1f2aa5e92960cb2071aea50501b30813f3c8666b8"
+  },
+  "script_sha256": "ac15ea1cbf99576515bcb9edc161c37e6cb2f5ad48445f8dc85e0753d58090fa",
+  "core_fingerprints": {
+    "base": "eed1efdf535f5a68fbf352dec996e7834574723dceb01566ef2cf38a7587ae37",
+    "rate_r0.5": "882e28cacb2426dd140ceddae6969a4b6498c0ec255566fd376c56b6dfeb498b"
+  },
+  "resume": false
+}

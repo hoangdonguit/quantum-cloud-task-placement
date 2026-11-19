@@ -1,0 +1,24 @@
+{
+  "tests_before": 13,
+  "tests_after": 13,
+  "extended_test_methods": [
+    "test_fifo_and_reward",
+    "test_reschedule_delay_penalty_and_fallback",
+    "test_nstep_terminal_tail",
+    "test_masked_vanilla_double_and_terminal_targets"
+  ],
+  "production_logic_modified": false,
+  "smoke_runs": 3,
+  "steps_per_run": 1200,
+  "validation_workloads_per_run": 2,
+  "checkpoint_reload_validation": true,
+  "test_evaluated": false,
+  "full_pilot_run_by_agent": false,
+  "tasks_t600_source_matches_historical_run_fingerprint": true,
+  "upstream": {
+    "url": "https://raw.githubusercontent.com/qachub/qsimpy/a1b2b84/gymenv_qsimpy.py",
+    "sha256": "219f52287dd991fca288bf366220aca68e27ed84b2ca39a4aaf61c5533a5e0a2",
+    "bytes": 12655,
+    "comparison": "source review only; not a paired simulator execution"
+  }
+}

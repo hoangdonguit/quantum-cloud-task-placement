@@ -1,0 +1,47 @@
+1. Câu hỏi và kết quả nổi bật	3
+2. Một ví dụ hai node và bài toán quyết định	3
+3. Dữ liệu, thuật toán, thông số và nguồn gốc	3
+3.1 Dữ liệu và giới hạn vật lý	3
+3.2 Công thức và ý nghĩa của từng đại lượng	4
+Luật GreedyScoreTuned và cách chọn baseline	5
+3.3 Các policy và vai trò	5
+3.4 Thông số và đơn vị	7
+Cách phân biệt điều kiện tải và ngân sách học	8
+β điều chỉnh mục tiêu còn γ điều chỉnh quá trình học	9
+Các siêu tham số học đã chọn trên validation	9
+Các thuật ngữ cần dùng khi đọc kết quả	10
+4. Giao thức và cách đọc thống kê	10
+Trung bình được tính qua model và workload	11
+Ngân sách train và cách tính thời gian	11
+5. Kết quả tổng trước khi phân tích từng câu hỏi	12
+5.1 So với đúng ba heuristic trong đề	16
+5.2 So với SelectedBaseline đã tinh chỉnh	16
+6. Phân tích theo câu hỏi	16
+6.1 Base score gần nhau có cùng đánh đổi không	17
+6.2 tasks_t600 chậm do chờ hay do thực thi	17
+6.3 Rate 0,5 lợi thế cục bộ trước baseline mạnh	18
+6.4 OOD0,4 baseline frozen và retuned có đổi kết luận	18
+6.5 Width7/50 giới hạn sức chứa thay đổi ý nghĩa chọn node	18
+6.6 Agent dùng đặc trưng nào	19
+6.7 Độ nhạy beta được báo cáo riêng	19
+6.8 Độ nhạy với giả định tốc độ	20
+7. Aer mục đích, thiết lập, kết quả và giới hạn	20
+8. Giới hạn và kết luận	21
+Tài liệu tham khảo	22
+Phụ lục A. Đối chứng chọn trên validation và độ phân tán	23
+A.3 Đường học trên validation tại base	29
+Phụ lục B. Truy vết công thức và mức bằng chứng	29
+B1. Runtime từ đặc trưng mạch — công thức (3)	29
+B2. Quy đổi CLOPS sang D1CPS — công thức (3)	29
+B3. Proxy chất lượng F — công thức (4)	29
+B4. Chuẩn hóa chất lượng tương đối — công thức (5)	30
+B5. Chi phí thời gian — công thức (6)	30
+B6. Reward của task — công thức (7)	30
+B7. Phạt thử lại — công thức (8)	30
+B8. Score episode — công thức (8)	30
+B9. Luật hybrid và tham số tuned — Bảng 1, công thức (9)	30
+B10. Mục tiêu học của DQN và DDQN3	31
+B11. Kiến trúc Dueling	31
+B12. Mục tiêu PPO và action masking	31
+Phụ lục C. Đối chiếu đề và gói tái tạo	32
+C.2 Các thư mục và điểm bắt đầu đọc code	33

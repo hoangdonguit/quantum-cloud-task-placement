@@ -1,0 +1,22 @@
+{
+  "report": "docs/NT409_Project6_bao_cao_chinh_ly_hoan_thien.docx",
+  "scalar_checks": 980,
+  "matrix_cells": 315,
+  "winner_markers_match_all15": true,
+  "error_count": 2,
+  "errors": [
+    {
+      "where": "matrix/reward_legacy/LeastQueue",
+      "shown": "0,6782",
+      "actual": 0.6781497883599604,
+      "tolerance": 5.0010000000000004e-05
+    },
+    {
+      "where": "OOD_p",
+      "shown": "7,70e-05",
+      "actual": 7.72005881164699e-05,
+      "tolerance": 5.0009999999999996e-08
+    }
+  ],
+  "scope": "numeric matrix,base/tasks diagnostics,selected baseline+parameters,63 deltas/CI/p/labels,DRL SD,OOD6; no claim of visual rendering"
+}

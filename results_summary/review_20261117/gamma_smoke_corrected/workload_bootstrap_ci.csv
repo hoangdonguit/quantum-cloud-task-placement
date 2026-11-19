@@ -1,0 +1,7 @@
+metric,mean_delta,workload_bootstrap_ci95_low,workload_bootstrap_ci95_high,bootstrap_reps,scope
+score,0.08822390033834672,0.046428945469426074,0.13001885520726736,5000,resamples 2 workloads on val; conditions on these 3 selected training seeds
+mean_T,-11.488063282133005,-15.20797113349461,-7.768155430771402,5000,resamples 2 workloads on val; conditions on these 3 selected training seeds
+mean_wait,-13.351157060174318,-16.771513213255293,-9.930800907093342,5000,resamples 2 workloads on val; conditions on these 3 selected training seeds
+mean_exec,1.8630937780413155,1.5635420797606876,2.162645476321943,5000,resamples 2 workloads on val; conditions on these 3 selected training seeds
+mean_frel,-0.00855678837544351,-0.02717318061951705,0.01005960386863003,5000,resamples 2 workloads on val; conditions on these 3 selected training seeds
+resched,0.0,0.0,0.0,5000,resamples 2 workloads on val; conditions on these 3 selected training seeds

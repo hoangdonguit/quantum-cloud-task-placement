@@ -1,0 +1,48 @@
+{
+  "renderer": "LibreOffice 25.2.3.2 520(Build:2)",
+  "body_font": "Times_New_Roman.ttf: \"Times New Roman\" \"Regular\"",
+  "math_font": "texgyrepagella-math.otf: \"TeX Gyre Pagella Math\" \"Regular\"",
+  "input_sha256": "54e7434c1fb20f9b143010f1db6cd19982ae444b8b0b0f153c4374f5dd0db1a4",
+  "field_index_update_passes": [
+    {
+      "cycle": 0,
+      "pass": 0,
+      "indexes": 1,
+      "pdf_bytes": 1139915
+    },
+    {
+      "cycle": 0,
+      "pass": 1,
+      "indexes": 1,
+      "pdf_bytes": 1139919
+    },
+    {
+      "cycle": 0,
+      "pass": 2,
+      "indexes": 1,
+      "pdf_bytes": 1139917
+    },
+    {
+      "cycle": 1,
+      "pass": 0,
+      "indexes": 1,
+      "pdf_bytes": 1139705
+    },
+    {
+      "cycle": 1,
+      "pass": 1,
+      "indexes": 1,
+      "pdf_bytes": 1139702
+    },
+    {
+      "cycle": 1,
+      "pass": 2,
+      "indexes": 1,
+      "pdf_bytes": 1139704
+    }
+  ],
+  "TOC_PAGE_update_executed": true,
+  "DOCX_roundtrip_reloaded": true,
+  "native_equations_verified_after_export": true,
+  "PDF_visual_review_complete": false
+}

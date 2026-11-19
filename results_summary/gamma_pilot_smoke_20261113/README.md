@@ -1,0 +1,1 @@
+Gamma tasks_t600 smoke only: 3 runs, seed0, 1200 steps, two validation workloads, no test. Checkpoints retained at results/gamma_t600_pilot_smoke_20261113/. Not evidence for gamma selection. See docs/VALIDATION_AND_GAMMA_PILOT.md. Tests stay at 13: four existing methods extended.

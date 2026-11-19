@@ -1,0 +1,68 @@
+{
+  "main_cases": 21,
+  "main_policy_cells": 315,
+  "main_checkpoints": 630,
+  "checkpoint_grid_exact": true,
+  "hash_checked_all630": true,
+  "new_load_or_inference_in_this_audit": false,
+  "reused_inference_models": 120,
+  "reused_inference_drl_episodes": 24000,
+  "reused_inference_max_metric_error": 0.0,
+  "main_rows": {
+    "drl": 126000,
+    "heuristic": 50400
+  },
+  "main_training_steps": 65100000,
+  "main_training_seconds": 50826.700000000026,
+  "tuning_runs": 108,
+  "tuning_steps": 2160000,
+  "main_p_Holm63_recomputed": true,
+  "main_bootstrap63_evidence_reused": 9.8879238130678e-17,
+  "fallback_largest_feasible_for_current_allowed_tasks_all21": true,
+  "ood_Holm6_recomputed": true,
+  "ablation_Holm2_recomputed": true,
+  "beta_Holm2_recomputed": true,
+  "beta_metrics": [
+    {
+      "case": "beta_0.5",
+      "mean_T": 22.28690451568114,
+      "mean_frel": 0.9518404226652774
+    },
+    {
+      "case": "beta_2",
+      "mean_T": 11.91872475043195,
+      "mean_frel": 0.8945580033234208
+    }
+  ],
+  "gamma_delta_099_minus090": -0.01661667556037516,
+  "gamma_selected_on_validation": 0.99,
+  "aer_configurations": [
+    360,
+    72,
+    60
+  ],
+  "speed_validation_episodes": 150,
+  "speed_scope": "fixed checkpoints,not retraining or physical calibration",
+  "archives": {
+    "source": {
+      "files": 464,
+      "bytes": 14012241,
+      "weights": 0,
+      "unsafe_paths": false,
+      "missing_project_artifacts": []
+    },
+    "evidence": {
+      "files": 5155,
+      "bytes": 232004232,
+      "weights": 809,
+      "unsafe_paths": false,
+      "missing_project_artifacts": []
+    }
+  },
+  "package_external_dependencies": [
+    "Python3.12.16 and exact installed package builds",
+    "optional report-only dependencies for DOCX validation/render",
+    "Word/LibreOffice for PDF render; not bundled"
+  ],
+  "restore_scope": "prior restored artifacts passed630hashes+15tests using the existing nt409-v2 environment; not a clean-environment installation proof"
+}

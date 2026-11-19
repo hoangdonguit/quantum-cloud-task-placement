@@ -1,0 +1,17 @@
+{
+  "before_sha256": "b7a15a9a0bcbad5c38084183bf87d8ebb5cd1d6a6139c3d5b875f5cc7ffca9e0",
+  "after_sha256": "372ccc881f95aa228f807bfe4e6dd580c1e7253dea6cb4b8aea30a668c35bcb3",
+  "native_equations_unchanged": 17,
+  "tables_unchanged": 22,
+  "changes": [
+    {
+      "before": "Bảng 11 dùng hai checkpoint DQN/DDQN3 (seed 0/1) và năm workload validation 5000–5004 cho mỗi case. SelectedBaseline giữ lựa chọn của case, không retune theo tốc độ. Hệ số nhân đồng loạt D1CPS của mọi node là 0,8/1/1,25; không đổi task/arrival hoặc lỗi cổng. Không train lại hoặc đánh giá test. Delta là score mean policy trừ baseline ở chính case và mức tốc độ đó; số 0 của baseline là chênh lệch tự so, không phải giá trị thiếu.",
+      "after": "Bảng 11 dùng hai checkpoint DQN và hai checkpoint DDQN3 cho mỗi case (training seed 0 và 1 cho mỗi thuật toán). Tổng cộng có tám checkpoint trên hai case; mỗi case dùng năm workload validation 5000–5004. SelectedBaseline giữ lựa chọn của case, không retune theo tốc độ. Hệ số nhân đồng loạt D1CPS của mọi node là 0,8/1/1,25; không đổi task/arrival hoặc lỗi cổng. Không train lại hoặc đánh giá test. Delta là score mean policy trừ baseline ở chính case và mức tốc độ đó; số 0 của baseline là chênh lệch tự so, không phải giá trị thiếu."
+    },
+    {
+      "before": "Nguồn bảng: results_summary/finalization_20261118/speed_sensitivity/per_workload.csv và protocol.json; bảng chính xác cùng script ở results_summary/release_20261118/speed_sensitivity_release.csv. Runtime từng task-node đổi nghịch với hệ số tốc độ, nhưng queue và action cũng đổi, nên mean T hoặc mean F của episode không chỉ là phép nhân một hằng số.",
+      "after": "Nguồn dữ liệu: results_summary/finalization_20261118/speed_sensitivity/per_workload.csv và protocol.json. Bảng số chính xác: results_summary/release_20261118/speed_sensitivity_release.csv; script tổng hợp bảng: scripts/build_speed_table.py. Kết quả tại hệ số tốc độ 1 có thể khác bộ chính vì bảng này chỉ dùng training seed 0/1 và năm workload validation, thay vì mười training seed và 200 workload test của bộ chính. Runtime từng task-node đổi nghịch với hệ số tốc độ, nhưng queue và action cũng đổi, nên mean T hoặc mean F của episode không chỉ là phép nhân một hằng số."
+    }
+  ],
+  "PDF_TOC_updated": false
+}

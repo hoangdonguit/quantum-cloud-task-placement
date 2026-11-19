@@ -1,0 +1,27 @@
+{
+  "source": "docs/NT409_Project6_bao_cao_chinh_ly.docx",
+  "source_sha256": "eaaa3bb01d9eab95f435586e264e7ba8756a0f117c41564db1c5ec0a4fe46cf6",
+  "output": "docs/NT409_Project6_bao_cao_chinh_ly_hoan_thien.docx",
+  "output_sha256": "6d6d4064c70a7e313f54d5776bbdd42240bb6c0e1c5e0d3e7d59481a636e56b5",
+  "equations": 17,
+  "equation_c14n_identical": true,
+  "page_sizes_unchanged": true,
+  "original_parts_preserved_except": [
+    "word/document.xml",
+    "word/settings.xml"
+  ],
+  "numeric_corrections": [
+    "reward_legacy/LeastQueue:0.6782→0.6781 (raw mean0.6781497883599604)",
+    "OOD PPO/Retuned04 p_Holm6:7.70e-05→7.72e-05 (source7.72005881164699e-05)"
+  ],
+  "prose_replacements": [
+    "Hệ số 19,95 xuất hiện trong code tạo calibration",
+    "Workload lấy mẫu task có hoàn lại từ pool",
+    "Với task i đến tại aᵢ",
+    "Nguồn và vị trí đối chiếu: tools/make_calibration.py:SYSTEMS/main;",
+    "Phạm vi áp dụng: Chỉ xác minh hằng trong code.",
+    "Bảng A1 lấy selection.json"
+  ],
+  "pdf_rendered": false,
+  "next_step": "Update TOC in Word/LibreOffice, export PDF and inspect pagination; no layout rendering tool installed."
+}

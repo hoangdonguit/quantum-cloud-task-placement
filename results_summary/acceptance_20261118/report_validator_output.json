@@ -1,0 +1,9 @@
+{
+  "report": "docs/NT409_Project6_bao_cao_chinh_ly_hoan_thien.docx",
+  "scalar_checks": 980,
+  "matrix_cells": 315,
+  "winner_markers_match_all15": true,
+  "error_count": 0,
+  "errors": [],
+  "scope": "numeric matrix,base/tasks diagnostics,selected baseline+parameters,63 deltas/CI/p/labels,DRL SD,OOD6; no claim of visual rendering"
+}

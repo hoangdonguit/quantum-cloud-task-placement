@@ -1,0 +1,550 @@
+[
+  {
+    "path": "src/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "definitions": []
+  },
+  {
+    "path": "src/config.py",
+    "sha256": "d8ac9d67502178fcedb7871b31a61a07b088482c7f20abf39231c7cad7b2e35c",
+    "lines": 36,
+    "definitions": [
+      "deep_update",
+      "load_config",
+      "build_ladder"
+    ]
+  },
+  {
+    "path": "src/data.py",
+    "sha256": "08b903de60fa7a25ce7073c143b8be11e37c61e6d43d9787e8e90689270aff60",
+    "lines": 100,
+    "definitions": [
+      "_counts",
+      "_parse_csv",
+      "Pool",
+      "get_pool",
+      "__init__",
+      "rows_with_width"
+    ]
+  },
+  {
+    "path": "src/env.py",
+    "sha256": "1a31618fd60b1c283206bdd2df3650fc03f496870340f5b00ca2114b7935d721",
+    "lines": 202,
+    "definitions": [
+      "time_cost",
+      "_lognorm",
+      "obs_groups",
+      "build_nodes",
+      "QCloudSim",
+      "QCloudGymEnv",
+      "__init__",
+      "make_workload",
+      "reset",
+      "_prep",
+      "view",
+      "action_masks",
+      "obs",
+      "step",
+      "metrics",
+      "__init__",
+      "reset",
+      "step",
+      "action_masks"
+    ]
+  },
+  {
+    "path": "src/heuristics.py",
+    "sha256": "615d61ed98156bc05a6277b26bc9607352229aa0ad6abb193eccf753b83ee3c8",
+    "lines": 144,
+    "definitions": [
+      "lexmin",
+      "_argmin",
+      "_argmax",
+      "Policy",
+      "Random",
+      "RoundRobin",
+      "DRLQ_GreedyWait",
+      "FastestNode",
+      "BestFidelity",
+      "GreedyWait",
+      "LeastQueue",
+      "GreedyFlow",
+      "HybridQueueSpeed",
+      "HybridFidelityQueue",
+      "HybridEfficiencyRatio",
+      "GreedyScore",
+      "reset",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__",
+      "__call__"
+    ]
+  },
+  {
+    "path": "src/provenance.py",
+    "sha256": "e80dd3b02a6bef761d62c1c7ba2b16151fb237331a86153041486da07a69b6df",
+    "lines": 19,
+    "definitions": [
+      "run_fingerprint"
+    ]
+  },
+  {
+    "path": "algorithms/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "definitions": []
+  },
+  {
+    "path": "algorithms/dqn.py",
+    "sha256": "63fc9e7e47ede73e1bedd6ed9875d1a075507d7933f7f4f3f7afa6085e1559d6",
+    "lines": 135,
+    "definitions": [
+      "QNet",
+      "Replay",
+      "DQNAgent",
+      "__init__",
+      "forward",
+      "__init__",
+      "add",
+      "sample",
+      "__init__",
+      "predict",
+      "_update",
+      "_emit",
+      "learn",
+      "save",
+      "load"
+    ]
+  },
+  {
+    "path": "algorithms/train.py",
+    "sha256": "d86e9c28ee5992c62a6ffa6522b57a00037775d6947d528b5fe4151c9580bd78",
+    "lines": 105,
+    "definitions": [
+      "make_val_fn",
+      "main",
+      "fn",
+      "log",
+      "ValCb",
+      "__init__",
+      "_on_step"
+    ]
+  },
+  {
+    "path": "experiments/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "definitions": []
+  },
+  {
+    "path": "experiments/baseline_tuning.py",
+    "sha256": "bc41dd7710689553d67ebf0182f51843e5ed82a199ab2439d26e5e48923d7d21",
+    "lines": 27,
+    "definitions": [
+      "GreedyScoreTuned",
+      "holm",
+      "__init__",
+      "__call__"
+    ]
+  },
+  {
+    "path": "experiments/evaluate.py",
+    "sha256": "511e5953ab146e490ee8caa6e425fad7769a5e841083b878d95dbb75f3f25502",
+    "lines": 75,
+    "definitions": [
+      "run_episode",
+      "eval_workloads",
+      "eval_seeds",
+      "load_agent",
+      "main"
+    ]
+  },
+  {
+    "path": "experiments/explain.py",
+    "sha256": "5c9ce7f830f6490f2e6bf9c8277371944193d7c2a27a9389bdb5d1311a2ba01b",
+    "lines": 118,
+    "definitions": [
+      "rollout",
+      "main"
+    ]
+  },
+  {
+    "path": "experiments/official.py",
+    "sha256": "3f2874ef8cf4a5b86db3f7d6e28cd08081395f814fa4877e24768c9a3e91a2fd",
+    "lines": 72,
+    "definitions": [
+      "call",
+      "main",
+      "tune"
+    ]
+  },
+  {
+    "path": "experiments/ood.py",
+    "sha256": "54555433bba289c4d1aefee4dc7f4a2cdfd4981298d0908f2fd83c0c4f80af95",
+    "lines": 87,
+    "definitions": [
+      "scenarios",
+      "main"
+    ]
+  },
+  {
+    "path": "experiments/report.py",
+    "sha256": "978cdd5c6a4d6cd2c342a75c8194e49a3cd55d6fdb847ea79b87b8bf0072c2f6",
+    "lines": 53,
+    "definitions": [
+      "main"
+    ]
+  },
+  {
+    "path": "experiments/run_ladder.py",
+    "sha256": "acd60b7e9382ebfe48f967e2edbf870df39743c6afc02b8395b1ca28534863e8",
+    "lines": 114,
+    "definitions": [
+      "run_one",
+      "main"
+    ]
+  },
+  {
+    "path": "experiments/summarize_metrics.py",
+    "sha256": "3cba371d07e85b563154ca715863ba00eab51886d42334008f9bbf36be8b428f",
+    "lines": 37,
+    "definitions": []
+  },
+  {
+    "path": "experiments/validate_quantum.py",
+    "sha256": "4fbe188de614ea3fc51ebbf6d8adf4fda484010dd7585d7bea12d476924f0dce",
+    "lines": 60,
+    "definitions": [
+      "wilson",
+      "main"
+    ]
+  },
+  {
+    "path": "configs/base.json",
+    "sha256": "ce79b46c5fdd31317a01f1bbd69b38a140dae302cef8d7f55da035223de6d7e9",
+    "lines": 210
+  },
+  {
+    "path": "configs/official.json",
+    "sha256": "44d4fb9bef20c5d6c4ee077fff3e7cc0460a9acdcf5689fc6ec8fbb04b4efb4a",
+    "lines": 252
+  },
+  {
+    "path": "scripts/analyze_post_submission.py",
+    "sha256": "f5cb410f9214f625efc9a833092e6e9cc1e7f4eb8039d35765fe8d5b3735b0d1",
+    "lines": 124,
+    "definitions": [
+      "paired",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/audit_model_provenance.py",
+    "sha256": "10e70f1fac9ccc032f7d9e6d0f99e56c57936722f715434903d903b10279a51c",
+    "lines": 46,
+    "definitions": [
+      "literal",
+      "assignment",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/benchmark_aer_review.py",
+    "sha256": "2128552922c8ebe3765b4fd8f74e8424ff1b8c5d6c5753ddfcf51f674fc93567",
+    "lines": 28,
+    "definitions": []
+  },
+  {
+    "path": "scripts/build_review_report.py",
+    "sha256": "a53a3f6989a407bcc391cf54411abe00dc05e5abdb1ea02e4843f613877e21d3",
+    "lines": 258,
+    "definitions": [
+      "frame",
+      "h",
+      "p",
+      "tab",
+      "image",
+      "landscape",
+      "fmt",
+      "mdtable",
+      "setup"
+    ]
+  },
+  {
+    "path": "scripts/build_review_tables.py",
+    "sha256": "40b1c9f7f684d9719a3a1905d412430eebc3a77710184154c297875685a3e1d2",
+    "lines": 108,
+    "definitions": [
+      "sha",
+      "read",
+      "verify",
+      "md",
+      "fmt"
+    ]
+  },
+  {
+    "path": "scripts/check_delivery.py",
+    "sha256": "ea471c1b2fc7a1d9dc198077b8c9ef885d1b6edb26063288db054304848efb0c",
+    "lines": 33,
+    "definitions": [
+      "sha",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/check_speed_sensitivity.py",
+    "sha256": "ac15ea1cbf99576515bcb9edc161c37e6cb2f5ad48445f8dc85e0753d58090fa",
+    "lines": 57,
+    "definitions": [
+      "sha",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/commit_update.sh",
+    "sha256": "1fea7317b69dd0ee981a28e8638887c3912a35f64753ffe09eef415746c1e958",
+    "lines": 37
+  },
+  {
+    "path": "scripts/demo_saved_models.py",
+    "sha256": "d85d44d10a9022ce144da664ac270c0c6a4ce57d1113528e9fc512c2a7893413",
+    "lines": 61,
+    "definitions": [
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/evaluate_gamma_test.py",
+    "sha256": "22f397a84996194e3bd8780ff525d902adabcbcae533aa72cad54064b144cc4b",
+    "lines": 75,
+    "definitions": [
+      "sha",
+      "put",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/feature_retraining.py",
+    "sha256": "21ccbbbf2b7e7f639e8192fafa18d74b6649f835f83f5a7fd72689e10726c379",
+    "lines": 47,
+    "definitions": [
+      "FeatureEnv",
+      "load_variant",
+      "main",
+      "__init__",
+      "reset",
+      "step",
+      "validation"
+    ]
+  },
+  {
+    "path": "scripts/finalize_report_docx.py",
+    "sha256": "4cf3594da157f5037fdad3c90970bd9ff7abd9b01a273ed7434ef01e48d9d4dd",
+    "lines": 57,
+    "definitions": [
+      "text",
+      "math_items",
+      "settext",
+      "after",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/ood_rate04.py",
+    "sha256": "a4a64f33a5a4c4944d8af376f4ce89fb0fc28e21d9ab470a8cf02e9689c1b9c6",
+    "lines": 47,
+    "definitions": [
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/package_delivery.py",
+    "sha256": "7be2ce7cdde240d436a1055868b4856727da3e979853d71940502b5873d7387d",
+    "lines": 31,
+    "definitions": [
+      "sha",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/post_common.py",
+    "sha256": "6be7f7409b80e5446f95443f5904ca140890995312522eb00ce1316c22ea2e31",
+    "lines": 24,
+    "definitions": [
+      "digest",
+      "candidates",
+      "workload_hash",
+      "transform",
+      "write_json"
+    ]
+  },
+  {
+    "path": "scripts/quantum_state_check.py",
+    "sha256": "675ff1339e9a3726016a5f2f861b65e28edaacc5b7aea8150eb0c2196eca64af",
+    "lines": 51,
+    "definitions": [
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/repair_quantum.py",
+    "sha256": "d112444a30111fc191a36f822b7aff9f0b072df4a6cbe9392d7c38857b65d010",
+    "lines": 101,
+    "definitions": [
+      "atomic",
+      "worker",
+      "main",
+      "run"
+    ]
+  },
+  {
+    "path": "scripts/run_beta_study.py",
+    "sha256": "c9e49254354b21ada9659e9bf82ea72360e3aabc17ba702bc69467e1af887bad",
+    "lines": 35,
+    "definitions": [
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/run_experiments.sh",
+    "sha256": "65e0d0f5125a412e20dcae18edcf59e73cc6dbef30750f6d6907a1edab4ce61e",
+    "lines": 10
+  },
+  {
+    "path": "scripts/run_gamma_pilot.py",
+    "sha256": "f5a9ee474b569d24408ce5e31af55a11e57327c0200c16b2f628c07e4bdff275",
+    "lines": 154,
+    "definitions": [
+      "sha",
+      "write_json",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/run_post_submission.sh",
+    "sha256": "fd8f233d6ca59771a6e6abc68cbc730b71be8505a2e23f31ffa0e8a34e3fcb24",
+    "lines": 16
+  },
+  {
+    "path": "scripts/run_supplementary.sh",
+    "sha256": "00dbdaf83b8af5e16cb75cd632d431147dce97f0682a631d50f2fba6ea30c52e",
+    "lines": 8
+  },
+  {
+    "path": "scripts/summarize_gamma_test.py",
+    "sha256": "4134ff28c9c05d68fa65265122d759b3186add4cf79b7aa7a5e300c0b46c0182",
+    "lines": 68,
+    "definitions": [
+      "require",
+      "main"
+    ]
+  },
+  {
+    "path": "scripts/supplementary.py",
+    "sha256": "60ce7ffe142b3d54acabfecc1d098fce94585347af75201cf407bc7a1df16ee5",
+    "lines": 168,
+    "definitions": [
+      "holm",
+      "baseline",
+      "ood",
+      "load_core",
+      "agents",
+      "diagnostics",
+      "latency",
+      "main",
+      "digest"
+    ]
+  },
+  {
+    "path": "scripts/validate_report_numbers.py",
+    "sha256": "4df8432b4259425cdcd376b956c7cb27691ed9848c01bc3eeb173add80efd6f8",
+    "lines": 66,
+    "definitions": [
+      "main",
+      "case",
+      "number"
+    ]
+  },
+  {
+    "path": "scripts/verify_review_artifacts.py",
+    "sha256": "0048f52b2b4e95c37f055c902404ebf227b029fda2bbe7de58a120c68173ba1b",
+    "lines": 64,
+    "definitions": [
+      "sha"
+    ]
+  },
+  {
+    "path": "tests/test_hand_cases.py",
+    "sha256": "b3363999f9c32885c95018a01a9db07ba731bb94608a1ba57ea1d6f7b39f485c",
+    "lines": 125,
+    "definitions": [
+      "HandCases",
+      "FeatureCases",
+      "sim",
+      "test_fifo_and_reward",
+      "test_reschedule_delay_penalty_and_fallback",
+      "test_nstep_terminal_tail",
+      "test_masked_vanilla_double_and_terminal_targets",
+      "test_group_transform"
+    ]
+  },
+  {
+    "path": "tests/test_independent_reference.py",
+    "sha256": "feec144880212cc760b4c8df2d6a8c94cdab5208577de49832ed4e85af29ec9c",
+    "lines": 76,
+    "definitions": [
+      "fixture",
+      "IndependentReference",
+      "test_runtime_feasibility_proxy_and_mask_from_synthetic_inputs",
+      "test_retry_dispatcher_carryover_and_independent_episode_accounting"
+    ]
+  },
+  {
+    "path": "tests/test_invariants.py",
+    "sha256": "09f450a6d52ce975b2ef1286832bab96df8be64d52cbb1343fc1901158ba3fa7",
+    "lines": 38,
+    "definitions": [
+      "Invariants",
+      "test_split",
+      "test_determinism",
+      "test_lexicographic",
+      "test_reward_monotonic",
+      "test_clock_and_reward",
+      "test_no_mutation",
+      "test_feasible_policies",
+      "test_observation_space"
+    ]
+  },
+  {
+    "path": "tools/check_data.py",
+    "sha256": "5f2771adc2195b1263510ef53f9ff0839e257f2e37faca38a5545fc3077d4cee",
+    "lines": 10,
+    "definitions": []
+  },
+  {
+    "path": "tools/make_calibration.py",
+    "sha256": "59945c03186b7896602291effa62b9c7e525252faaae4972ebaf789f440b4d6f",
+    "lines": 62,
+    "definitions": [
+      "med",
+      "main"
+    ]
+  },
+  {
+    "path": "tools/package_results.py",
+    "sha256": "6668256431921803d1598aecdb289e84edd96da554aea344f182e40a1e14e18a",
+    "lines": 7,
+    "definitions": []
+  }
+]

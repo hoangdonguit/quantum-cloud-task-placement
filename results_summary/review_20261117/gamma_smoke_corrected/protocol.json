@@ -1,0 +1,343 @@
+{
+  "protocol": "paired supplemental gamma test; primary contrast gamma .99 minus .90",
+  "case": "tasks_t600",
+  "config": {
+    "env": {
+      "node_names": [
+        "washington",
+        "kolkata",
+        "hanoi",
+        "perth",
+        "lagos"
+      ],
+      "n_tasks": 600,
+      "arrival_rate": 0.2,
+      "arrival_mode": "poisson",
+      "max_width": 27,
+      "shots": 1024,
+      "beta": 1.0,
+      "t_max": 120.0,
+      "fail_penalty": 1.0,
+      "resched_delay": 1.0,
+      "max_resched": 5,
+      "mask_infeasible": true,
+      "node_mods": {},
+      "data_protocol": "circuit",
+      "reward_mode": "log1p"
+    },
+    "train": {
+      "timesteps": 100000,
+      "eval_every": 10000,
+      "n_val": 20
+    },
+    "eval": {
+      "n_workloads": 200,
+      "seed_start": 30000
+    },
+    "algos": {
+      "PPO": {
+        "kind": "ppo",
+        "learning_rate": 0.0003,
+        "gamma": 0.9,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "n_steps": 400,
+        "batch_size": 200,
+        "n_epochs": 10,
+        "net_arch": [
+          128,
+          128
+        ]
+      },
+      "DQN": {
+        "kind": "dqn",
+        "lr": 0.0005,
+        "gamma": 0.9,
+        "batch_size": 128,
+        "buffer_size": 50000,
+        "learning_starts": 1000,
+        "train_freq": 2,
+        "target_update": 500,
+        "eps_end": 0.05,
+        "eps_fraction": 0.4,
+        "hidden": [
+          128,
+          128
+        ],
+        "double": false,
+        "dueling": false,
+        "n_step": 1
+      },
+      "DDQN3": {
+        "kind": "dqn",
+        "lr": 0.0005,
+        "gamma": 0.9,
+        "batch_size": 128,
+        "buffer_size": 50000,
+        "learning_starts": 1000,
+        "train_freq": 2,
+        "target_update": 500,
+        "eps_end": 0.05,
+        "eps_fraction": 0.4,
+        "hidden": [
+          128,
+          128
+        ],
+        "double": true,
+        "dueling": true,
+        "n_step": 3
+      }
+    },
+    "ladder": {
+      "axes": {
+        "width": [
+          {
+            "label": "w07",
+            "env": {
+              "max_width": 7
+            }
+          },
+          {
+            "label": "w16",
+            "env": {
+              "max_width": 16
+            }
+          },
+          {
+            "label": "w50",
+            "env": {
+              "max_width": 50
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "label": "n3",
+            "env": {
+              "node_names": [
+                "washington",
+                "kolkata",
+                "perth"
+              ]
+            }
+          },
+          {
+            "label": "n10",
+            "env": {
+              "node_names": [
+                "sherbrooke",
+                "washington",
+                "kolkata",
+                "mumbai",
+                "cairo",
+                "hanoi",
+                "guadalupe",
+                "perth",
+                "lagos",
+                "nairobi"
+              ]
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "label": "t20",
+            "env": {
+              "n_tasks": 20
+            }
+          },
+          {
+            "label": "t120",
+            "env": {
+              "n_tasks": 120
+            }
+          },
+          {
+            "label": "t300",
+            "env": {
+              "n_tasks": 300
+            }
+          },
+          {
+            "label": "t600",
+            "env": {
+              "n_tasks": 600
+            }
+          }
+        ],
+        "rate": [
+          {
+            "label": "r0.05",
+            "env": {
+              "arrival_rate": 0.05
+            }
+          },
+          {
+            "label": "r0.1",
+            "env": {
+              "arrival_rate": 0.1
+            }
+          },
+          {
+            "label": "r0.5",
+            "env": {
+              "arrival_rate": 0.5
+            }
+          },
+          {
+            "label": "r1.0",
+            "env": {
+              "arrival_rate": 1.0
+            }
+          }
+        ],
+        "steps": [
+          {
+            "label": "s20k",
+            "train": {
+              "timesteps": 20000
+            }
+          },
+          {
+            "label": "s50k",
+            "train": {
+              "timesteps": 50000
+            }
+          },
+          {
+            "label": "s300k",
+            "train": {
+              "timesteps": 300000
+            }
+          }
+        ],
+        "interaction": [
+          {
+            "label": "wide_busy",
+            "env": {
+              "max_width": 50,
+              "n_tasks": 300,
+              "arrival_rate": 0.5,
+              "node_names": [
+                "sherbrooke",
+                "washington",
+                "kolkata",
+                "hanoi",
+                "perth"
+              ]
+            }
+          },
+          {
+            "label": "overload",
+            "env": {
+              "n_tasks": 600,
+              "arrival_rate": 1.0
+            }
+          }
+        ],
+        "reward": [
+          {
+            "label": "legacy",
+            "env": {
+              "reward_mode": "legacy_clip"
+            }
+          },
+          {
+            "label": "linear",
+            "env": {
+              "reward_mode": "linear"
+            }
+          }
+        ]
+      }
+    },
+    "case": "tasks_t600"
+  },
+  "config_sha256": "1910db4adf8e5832fe52cf34917bc2f6773c38098d6d9afd657a147035ac48b2",
+  "source_fingerprint": "5c124a96c56706344b1d74a342802cc712633518efd717e84635548051d56c1a",
+  "checkpoint_selection": "final checkpoints from validation pilot; gamma .99 locked by validation; seeds 0-2 participated in gamma selection",
+  "checkpoints": {
+    "0.90/seed0": {
+      "path": "results/gamma_t600_pilot/gamma_0.90/DQN_seed0/model.pt",
+      "sha256": "3a4aa5e67e7f348306688cf3afda0c080ca29d1c8f8040343af6c0e73b290364",
+      "config_fingerprint": "5c124a96c56706344b1d74a342802cc712633518efd717e84635548051d56c1a"
+    },
+    "0.90/seed1": {
+      "path": "results/gamma_t600_pilot/gamma_0.90/DQN_seed1/model.pt",
+      "sha256": "e0536554478c81904435da4ac51d7421dbd01d982405f76b482af29ea64f58f7",
+      "config_fingerprint": "5c124a96c56706344b1d74a342802cc712633518efd717e84635548051d56c1a"
+    },
+    "0.90/seed2": {
+      "path": "results/gamma_t600_pilot/gamma_0.90/DQN_seed2/model.pt",
+      "sha256": "9cc4cee4a93d2d0071d47ed33bb1890c8c78dfe171d2faf5a36ca23ab652e238",
+      "config_fingerprint": "5c124a96c56706344b1d74a342802cc712633518efd717e84635548051d56c1a"
+    },
+    "0.99/seed0": {
+      "path": "results/gamma_t600_pilot/gamma_0.99/DQN_seed0/model.pt",
+      "sha256": "e32b1668971cc33740a0c08523a9cf8d757f002d2bc6df0662824b6f591157c6",
+      "config_fingerprint": "f3e2120afc32b9728bf2a83d3eb6c97d49697b86785cdcdf15c39e9edaa4958c"
+    },
+    "0.99/seed1": {
+      "path": "results/gamma_t600_pilot/gamma_0.99/DQN_seed1/model.pt",
+      "sha256": "54385d2a83c01770cbb7bc39f3e13559c8808d0d9394dbd9b02678221f9cae06",
+      "config_fingerprint": "f3e2120afc32b9728bf2a83d3eb6c97d49697b86785cdcdf15c39e9edaa4958c"
+    },
+    "0.99/seed2": {
+      "path": "results/gamma_t600_pilot/gamma_0.99/DQN_seed2/model.pt",
+      "sha256": "0a501f27a7570577be994eae5c26586c05d811c7414c31254804ffe8bdc21fd4",
+      "config_fingerprint": "f3e2120afc32b9728bf2a83d3eb6c97d49697b86785cdcdf15c39e9edaa4958c"
+    }
+  },
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "gammas": [
+    0.9,
+    0.99
+  ],
+  "test_split": "val",
+  "test_workload_seeds": [
+    5000,
+    5001
+  ],
+  "workload_hashes": {
+    "5000": "c14d64dd2719973d596d1f56b39447bea2d77858f4a67ddbbac1692fed8acb67",
+    "5001": "be43d9d12a4e120ed02faeb67b52aa71339d997437f2529edf61a5b445466dea"
+  },
+  "n_workloads": 2,
+  "metrics": [
+    "score",
+    "mean_T",
+    "mean_wait",
+    "mean_exec",
+    "mean_frel",
+    "resched"
+  ],
+  "paired_by": [
+    "train_seed",
+    "workload_seed"
+  ],
+  "primary_difference": "gamma .99 minus gamma .90",
+  "family": "supplementary, outside Holm63",
+  "selected_baseline": "not included unless independently verified; gamma contrast is primary",
+  "smoke_only": true,
+  "test_evaluated": false,
+  "code": {
+    "scripts/evaluate_gamma_test.py": "22f397a84996194e3bd8780ff525d902adabcbcae533aa72cad54064b144cc4b",
+    "experiments/evaluate.py": "511e5953ab146e490ee8caa6e425fad7769a5e841083b878d95dbb75f3f25502",
+    "algorithms/dqn.py": "63fc9e7e47ede73e1bedd6ed9875d1a075507d7933f7f4f3f7afa6085e1559d6",
+    "src/env.py": "1a31618fd60b1c283206bdd2df3650fc03f496870340f5b00ca2114b7935d721"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "torch": "2.15.0+cpu",
+      "gymnasium": "1.4.0"
+    }
+  }
+}

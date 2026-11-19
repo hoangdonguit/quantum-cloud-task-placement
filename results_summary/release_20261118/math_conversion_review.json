@@ -1,0 +1,28 @@
+{
+  "PDF_accepted": false,
+  "reason": "LibreOffice25.2.3.2 changes math operators; count-only validation was insufficient",
+  "issues": [
+    {
+      "equation": 9,
+      "source_tokens": "j*=argmaxj∈Aifrel,ij−mβcTij−λeijtmax",
+      "renderer_tokens": "j=argmaxj∈Aifrel,ij−mβcTij−λeijtmax"
+    },
+    {
+      "equation": 15,
+      "source_tokens": "Rtk=h=0k−1γhrt+hy=Rtk+γk1−dQθ−​st+k,argmaxa∈Ast+kQθst+k,a",
+      "renderer_tokens": "Rtkh=0k−1γhrt+hyRtk+γk1−dQθ−st+k,argmaxa∈Ast+kQθst+k,a"
+    },
+    {
+      "equation": 17,
+      "source_tokens": "Lclipθ=Etmin​ρtθAt,clipρtθ,1−ϵ,1+ϵAtρtθ=πθat∣stπoldat∣st",
+      "renderer_tokens": "LclipθEtminρtθAt,clipρtθ,1−ϵ,1+ϵAtρtθπθat∨stπoldat∨st"
+    }
+  ],
+  "release_DOCX_math_restored_from_authoring_source": true,
+  "native_equations": 17,
+  "all17_c14n_equal_to_source": true,
+  "fields_in_DOCX": "TOC/PAGE updated by LibreOffice before native math restoration; repagination/refresh required in Word",
+  "release_docx_sha256": "b7a15a9a0bcbad5c38084183bf87d8ebb5cd1d6a6139c3d5b875f5cc7ffca9e0",
+  "rejected_pdf_location": "results/release_render_debug_20261118",
+  "page_review": "33 pages reviewed visually; TOC47 entries matched and A4/PAGE checked in rejected candidate; operator failures prevent acceptance of PDF or final pagination"
+}

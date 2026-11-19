@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/xuandong/miniforge3/envs/nt409-v2/bin/python",
+    "-u",
+    "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/algorithms/train.py",
+    "--validation-only",
+    "--case-config",
+    "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/gamma_t600_pilot_smoke_20261113/gamma_0.99/case_config.json",
+    "--algo",
+    "DQN",
+    "--seed",
+    "0",
+    "--out-dir",
+    "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/gamma_t600_pilot_smoke_20261113/gamma_0.99/DQN_seed0"
+  ],
+  "pilot_fingerprint": "0eeb0fb59fdd91f5a1aa1ade71a6cd82f6031d7dd267b275d99595328916a911"
+}

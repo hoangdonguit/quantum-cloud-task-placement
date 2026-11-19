@@ -1,0 +1,31 @@
+ M .vscode/settings.json
+ M README.md
+ M docs/DEMO_GUIDE.md
+ M docs/Project6_24520820_24521147_23520297_working.docx
+ M docs/VALIDATION_AND_GAMMA_PILOT.md
+ M docs/demo/demo.html
+ M docs/demo/provenance.json
+ M docs/demo/replay.json
+ M docs/demo_viewer.html
+ M scripts/demo_saved_models.py
+ M scripts/evaluate_gamma_test.py
+?? docs/FINALIZATION_CHECKLIST.md
+?? docs/NT409_Project6_bao_cao_chinh_ly.docx
+?? docs/NT409_Project6_bao_cao_chinh_ly_hoan_thien.docx
+?? docs/finalization_20261118/
+?? docs/review_20261117/
+?? requirements-report.txt
+?? results_summary/finalization_20261118/
+?? results_summary/gamma_pilot_smoke_20261113/
+?? results_summary/review_20261117/
+?? scripts/audit_model_provenance.py
+?? scripts/benchmark_aer_review.py
+?? scripts/build_review_report.py
+?? scripts/build_review_tables.py
+?? scripts/check_delivery.py
+?? scripts/check_speed_sensitivity.py
+?? scripts/finalize_report_docx.py
+?? scripts/package_delivery.py
+?? scripts/validate_report_numbers.py
+?? scripts/verify_review_artifacts.py
+?? tests/test_independent_reference.py

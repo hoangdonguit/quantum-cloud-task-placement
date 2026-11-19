@@ -1,0 +1,122 @@
+{
+  "logs/aer_diagnostic.txt": {
+    "files": 1,
+    "bytes": 416,
+    "weights": 0
+  },
+  "logs/aer_repair.log": {
+    "files": 1,
+    "bytes": 29959,
+    "weights": 0
+  },
+  "logs/beta_console.log": {
+    "files": 1,
+    "bytes": 1483,
+    "weights": 0
+  },
+  "logs/gamma_t600_pilot_console_20261113_094622.log": {
+    "files": 1,
+    "bytes": 2815,
+    "weights": 0
+  },
+  "logs/gamma_test_gamma099_vs_090_20261113_100621.log": {
+    "files": 1,
+    "bytes": 362,
+    "weights": 0
+  },
+  "logs/gamma_test_smoke_20261113.log": {
+    "files": 1,
+    "bytes": 595,
+    "weights": 0
+  },
+  "logs/gamma_test_smoke_20261113_retry.log": {
+    "files": 1,
+    "bytes": 377,
+    "weights": 0
+  },
+  "logs/official_console.log": {
+    "files": 1,
+    "bytes": 59017,
+    "weights": 0
+  },
+  "logs/supplementary_console.log": {
+    "files": 1,
+    "bytes": 7531,
+    "weights": 0
+  },
+  "logs/supplementary_smoke.log": {
+    "files": 1,
+    "bytes": 3592,
+    "weights": 0
+  },
+  "results/beta_study_20261109_152008": {
+    "files": 112,
+    "bytes": 3086484,
+    "weights": 20
+  },
+  "results/demo_20261109_151841": {
+    "files": 4,
+    "bytes": 4943688,
+    "weights": 0
+  },
+  "results/finalization_demo_20261118": {
+    "files": 4,
+    "bytes": 4947723,
+    "weights": 0
+  },
+  "results/finalization_documents_20261118": {
+    "files": 2,
+    "bytes": 2666369,
+    "weights": 0
+  },
+  "results/gamma_t600_pilot": {
+    "files": 74,
+    "bytes": 982835,
+    "weights": 9
+  },
+  "results/gamma_t600_pilot_smoke_20261113": {
+    "files": 32,
+    "bytes": 325591,
+    "weights": 3
+  },
+  "results/gamma_test_gamma099_vs_090": {
+    "files": 7,
+    "bytes": 290698,
+    "weights": 0
+  },
+  "results/gamma_test_smoke_20261113": {
+    "files": 6,
+    "bytes": 14357,
+    "weights": 0
+  },
+  "results/gamma_test_smoke_20261113_retry": {
+    "files": 7,
+    "bytes": 14549,
+    "weights": 0
+  },
+  "results/gamma_validation_audit_20261113": {
+    "files": 3,
+    "bytes": 15048,
+    "weights": 0
+  },
+  "results/official": {
+    "files": 4575,
+    "bytes": 261121819,
+    "weights": 738
+  },
+  "results/post_submission_20261113_054813": {
+    "files": 243,
+    "bytes": 12741157,
+    "weights": 33
+  },
+  "results/post_submission_audit_20261113": {
+    "files": 63,
+    "bytes": 5699525,
+    "weights": 6
+  },
+  "results/supplementary_20261109_135101": {
+    "files": 13,
+    "bytes": 18011220,
+    "weights": 0
+  }
+}

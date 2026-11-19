@@ -1,0 +1,1241 @@
+{
+  "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/historical_tools_and_render_v2.tar.gz",
+  "archive_sha256": "9e4784d18c48a29574bbfae58494f8bb706f7c309478c1cb61239868e4b43ac2",
+  "verified_every_archived_file": true,
+  "entries": [
+    {
+      "path": "scripts/build_release_docx.py",
+      "bytes": 11204,
+      "sha256": "bd4fcf4352d30eedff34d5a5e192fdcad915217b371a9b1c16ee21cebcd60f6c",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "scripts/render_release_uno.py",
+      "bytes": 5090,
+      "sha256": "470cce45e565830b7e1c9f7717657e2c0a5e5ebb0cfc61afe0c70e79fb62ff6e",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "scripts/repair_release_math.py",
+      "bytes": 2508,
+      "sha256": "aa83b1a622f0bea0a95a830add66bb63646570eeadd59114d8349b520528b7aa",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_01_04.png",
+      "bytes": 566003,
+      "sha256": "fd5ed3e19e571a5e98ae90b1d2353261ee5a82666a07fab04da05bec2c130784",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_05_08.png",
+      "bytes": 671062,
+      "sha256": "2ddb8d94f689e3e596ed743e79d4047fb16a54e13bf1c8d202d6c71a0200cf31",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_09_12.png",
+      "bytes": 564347,
+      "sha256": "80554c085b273c84b12e98c1c763530a2cd58a7b9973efb3df4611880533858e",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_13_16.png",
+      "bytes": 339725,
+      "sha256": "0c43036003ad986874ef6053897d27ad378b210dd43bba47fdf53f5dd04a62c2",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_17_20.png",
+      "bytes": 587840,
+      "sha256": "55ebf7f3cd1f478d93f88a7db0d4a3b6bb76c4f476573c38f35cedbd01323cd0",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_21_24.png",
+      "bytes": 590893,
+      "sha256": "de06eb3f813646615f0e35fbe21c2d9e3b22f92e17c3adf6c450540a009bf389",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_25_28.png",
+      "bytes": 389303,
+      "sha256": "751f753f1e12331da873a427f686f9bb1cf58d0bdb502e69c2e28c9086c43d5d",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_29_32.png",
+      "bytes": 491096,
+      "sha256": "a3be7b28e4fe447a9d3d7a1ef807fbead938502253e4ed3270faac3eaf7d3156",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/contact_33_33.png",
+      "bytes": 116813,
+      "sha256": "b8d86834544ea5cd257b7c7b97dc9ec5f34d1eda558e4a166151ecb4ce9d6fb6",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-01.png",
+      "bytes": 60307,
+      "sha256": "3229f59f9b1885b54577d9cbbe42e4145888e11f3ca7c81978d1aa06ea751665",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-02.png",
+      "bytes": 213740,
+      "sha256": "cc1ae72e533dc076fe221519b0b537297df319764e433b66d280663fae389d41",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-03.png",
+      "bytes": 288374,
+      "sha256": "86dff92df539aff06a200e6789b7b9bd03698f407ebd520c88ec88eb46f8203c",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-04.png",
+      "bytes": 275400,
+      "sha256": "9ba7d91cdbda0745c9f71306c4a03d7b417d6ca01df2abe693cdacf82ccc31f6",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-05.png",
+      "bytes": 245248,
+      "sha256": "0f215dce60988ae1e8a9b45923afe2db3efb8836db72559ee2799608a605d9f6",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-06.png",
+      "bytes": 263454,
+      "sha256": "8d9b508d18cab0ce3d551ac3cac9794c7886f41decd7b4368ff21e40e4c67bd1",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-07.png",
+      "bytes": 235221,
+      "sha256": "bc13501aa3761ebc699a632ec87fb38b8bd1efd3e2393f19334a995a12602a03",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-08.png",
+      "bytes": 258408,
+      "sha256": "97270207070e860a4e0b345523824fc03a41d27f7e76fbadb8e7cbaa3f9b833d",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-09.png",
+      "bytes": 149271,
+      "sha256": "f41449ba1109c01b77da788e38332cc926761e9eb66335a137a877c90f6441c3",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-10.png",
+      "bytes": 244232,
+      "sha256": "5e89d18d45ce4bac27eccd9a93907f60c542ecc755e5034c291c59cf5893b971",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-11.png",
+      "bytes": 281346,
+      "sha256": "816abf330822030da79239a5ff37da7873321fe7080fe011254095656dd79c5e",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-12.png",
+      "bytes": 169132,
+      "sha256": "c15679d5af68b4794c0802c7465bd788e9aacbf874ff66b9aa533c49848b30f6",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-13.png",
+      "bytes": 119998,
+      "sha256": "d6cf2985b5a0a84332415b24a72223d9b7262d6bcc1a169263445a239bd1ed0f",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-14.png",
+      "bytes": 120193,
+      "sha256": "2739716febc9d5b47275b1de78d7e1a27a85d431a9fbf646188a23752fcb2b2f",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-15.png",
+      "bytes": 143864,
+      "sha256": "6ea786e8f89cac0d3ea175e0fdb539af06449df7d5cb080478194d2b0b7b9747",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-16.png",
+      "bytes": 177458,
+      "sha256": "72d182ebaf0a21550dff5fc30d858addb4eafb5f595d607af18cd9ac0a3d50e3",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-17.png",
+      "bytes": 230227,
+      "sha256": "fb5ce5e1cc34e19aedc460558e09191e1bbb9f185066942eebc3d62fbdee7d13",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-18.png",
+      "bytes": 236967,
+      "sha256": "b8b5e75fe45ba8834f9cf1505be63e54a126093374bddd88cc115138be95d2b3",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-19.png",
+      "bytes": 154234,
+      "sha256": "c3a4eb295d9015773fa7e72305a28f77c9bd990343c2aa7cd65a58c43d61804b",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-20.png",
+      "bytes": 261129,
+      "sha256": "3f87491d071f5724e04e758e343839b59ae244b5557e7b793b13f2d3c78feb3b",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-21.png",
+      "bytes": 309709,
+      "sha256": "a34f79f1eba9faffc33d8712a46fa2ca1d4fcdfa86498fbac9b72f40f48a467c",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-22.png",
+      "bytes": 251553,
+      "sha256": "bf5bceebe104bfb2424c5c10fd7880f52763bc60d0bb6e20326e885ed074462a",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-23.png",
+      "bytes": 169954,
+      "sha256": "d87bc9d63374bf698adab2d35d7d2e1b1128e5dd70653a00a5ffb1be884ceb6d",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-24.png",
+      "bytes": 155936,
+      "sha256": "b1e4d9488f09740d211d9821bfe71c5a9e7fa78fe3df2328297854b98298f0e6",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-25.png",
+      "bytes": 154174,
+      "sha256": "964f505c4dfdc5b65935d379303f3fc27210c6a6422451def731aefc2e7a9530",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-26.png",
+      "bytes": 161195,
+      "sha256": "4a8485f1777edbcdbff957bcc1eb5ee32295c5c7cd11619a05b5bfc4f8a9d083",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-27.png",
+      "bytes": 144061,
+      "sha256": "f9d5026b4e0fa055adc3c6cce4ccf746717114a5c07dcd96ffb6c2f600d6e702",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-28.png",
+      "bytes": 115765,
+      "sha256": "5a6d31df20c04f9ab6710fa777eb34eab8d59f809569c52fd888ecbdae5df570",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-29.png",
+      "bytes": 249767,
+      "sha256": "803dc38f0512e6066404683c243f6b9483478b391ca5df3f82355eabacbe1155",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-30.png",
+      "bytes": 172677,
+      "sha256": "f5454c666c854ec8db1f027ce00fbac4f7d80b6c1654e8092cfdf7bf26496ab7",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-31.png",
+      "bytes": 210026,
+      "sha256": "7ee40c08224141cd5291a41a01c13ea1629701316cd19b1d19be2211f7ead09b",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-32.png",
+      "bytes": 154413,
+      "sha256": "02b383c9254f7b5a6ee1776a4e54ef165836063a8c03dad5a9efdbe8f52d2f07",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_pdf_pages_20261118/page-33.png",
+      "bytes": 163476,
+      "sha256": "dd1e4aace24ef643e679b140d3f8f6980e5833e750053c071684b21ed4233966",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_render_debug_20261118/NT409_Project6_bao_cao_chinh_ly_hoan_thien.pdf",
+      "bytes": 983296,
+      "sha256": "c8fdbebe84fd0fbb2c95f0930143a099ec5abe86ef2246247cbbd8bbd32f8c1c",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_render_debug_20261118/NT409_Project6_phat_hanh_source.pdf",
+      "bytes": 1045228,
+      "sha256": "5c1e04c12e75bf8163f8f65dca1f770807802d64e5874dfa61e5d00bc41416fa",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_render_debug_20261118/RENDERER_READY",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_render_debug_20261118/rejected_no_math/NT409_Project6_ban_phat_hanh.docx",
+      "bytes": 166612,
+      "sha256": "8ef843560bf00ab7978770f68e9e885edcf192a5a2ec9c087b5cf93ff8bff625",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_render_debug_20261118/rejected_no_math/NT409_Project6_ban_phat_hanh.pdf",
+      "bytes": 1052646,
+      "sha256": "a2b83897ec330130025b446360b6a87d04511bcb56e02283d52de039b9715c0d",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_render_debug_20261118/rejected_operator_loss_NT409_Project6_ban_phat_hanh.docx",
+      "bytes": 172226,
+      "sha256": "bada7a5130ba655d046acd1fd723f32d76abbf9b6f7405dd21e2c47cb62b3c4e",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "results/release_render_debug_20261118/rejected_operator_loss_NT409_Project6_ban_phat_hanh.pdf",
+      "bytes": 1139702,
+      "sha256": "e3d4346a711fb7feebde0b01bc5b37dcddf7c71fe73ddedf7425451f3b040aa4",
+      "action": "archive",
+      "reason": "one-off report builder/failed renderer/repair or superseded render output; active DOCX validator and source reference retained"
+    },
+    {
+      "path": "algorithms/__pycache__",
+      "bytes": 12786,
+      "files": 2,
+      "action": "delete_cache",
+      "reason": "CPython bytecode regenerated from .py; not training/evaluation evidence"
+    },
+    {
+      "path": "src/__pycache__",
+      "bytes": 43237,
+      "files": 6,
+      "action": "delete_cache",
+      "reason": "CPython bytecode regenerated from .py; not training/evaluation evidence"
+    },
+    {
+      "path": "tests/__pycache__",
+      "bytes": 34725,
+      "files": 3,
+      "action": "delete_cache",
+      "reason": "CPython bytecode regenerated from .py; not training/evaluation evidence"
+    },
+    {
+      "path": "experiments/__pycache__",
+      "bytes": 7843,
+      "files": 3,
+      "action": "delete_cache",
+      "reason": "CPython bytecode regenerated from .py; not training/evaluation evidence"
+    },
+    {
+      "path": "scripts/__pycache__",
+      "bytes": 79592,
+      "files": 7,
+      "action": "delete_cache",
+      "reason": "CPython bytecode regenerated from .py; not training/evaluation evidence"
+    },
+    {
+      "path": "scripts/commit_update.sh",
+      "bytes": 1920,
+      "sha256": "1fea7317b69dd0ee981a28e8638887c3912a35f64753ffe09eef415746c1e958",
+      "action": "archive_tracked_deletion",
+      "reason": "No external code/CLI/docs references found; obsolete broad git-add/commit/push helper and stale root paths replaced by explicit COMMIT_FILES/manual Git instructions"
+    },
+    {
+      "path": "algorithms/__pycache__",
+      "action": "delete_regenerated_cache",
+      "files": 2,
+      "bytes": 12786,
+      "reason": "regenerated by tests; removed before snapshot"
+    },
+    {
+      "path": "src/__pycache__",
+      "action": "delete_regenerated_cache",
+      "files": 5,
+      "bytes": 41075,
+      "reason": "regenerated by tests; removed before snapshot"
+    },
+    {
+      "path": "tests/__pycache__",
+      "action": "delete_regenerated_cache",
+      "files": 3,
+      "bytes": 34784,
+      "reason": "regenerated by tests; removed before snapshot"
+    },
+    {
+      "path": "experiments/__pycache__",
+      "action": "delete_regenerated_cache",
+      "files": 2,
+      "bytes": 2766,
+      "reason": "regenerated by tests; removed before snapshot"
+    },
+    {
+      "path": "scripts/__pycache__",
+      "action": "delete_regenerated_cache",
+      "files": 1,
+      "bytes": 2256,
+      "reason": "regenerated by tests; removed before snapshot"
+    },
+    {
+      "path": "docs/DEMO_GUIDE.md",
+      "bytes": 3351,
+      "sha256": "48cffc296e8225008d7986f31aa1cfbf08b7b85cc26de4748a4f6040dd2d95c7",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/FINALIZATION_CHECKLIST.md",
+      "bytes": 8817,
+      "sha256": "3ea1798db9b31e39d39e430e884c5226ab03db50147a854b4449a871704048bc",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/FINAL_ACCEPTANCE.md",
+      "bytes": 19944,
+      "sha256": "d91784281838c9460e6e5dd7dd085ef020cb8c9dc80f38db6b32f33c7355cf04",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/NT409_Project6_bao_cao_chinh_ly.docx",
+      "bytes": 185655,
+      "sha256": "eaaa3bb01d9eab95f435586e264e7ba8756a0f117c41564db1c5ec0a4fe46cf6",
+      "action": "archive_remove",
+      "reason": "historical DOCX source/intermediate",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/NT409_Project6_bao_cao_chinh_ly_hoan_thien.docx",
+      "bytes": 185875,
+      "sha256": "6d6d4064c70a7e313f54d5776bbdd42240bb6c0e1c5e0d3e7d59481a636e56b5",
+      "action": "archive_remove",
+      "reason": "historical DOCX source/intermediate",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/POST_SUBMISSION_20261113.md",
+      "bytes": 11907,
+      "sha256": "7559260bf55e223297fe6891ffa0437be9c2d8e5845f9a0c6817ae9c97f675dd",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/POST_SUBMISSION_RESULTS_20261113.md",
+      "bytes": 11090,
+      "sha256": "29d61342cb226e85eb8251b6b21ad0a0a9128cbc3268aedc27a89692018daff4",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/Project6_24520820_24521147_23520297.docx",
+      "bytes": 993890,
+      "sha256": "0fbd1c16f0ec74500bd3a9735543e313687da104b05672d13fc9077ad6bc16ef",
+      "action": "archive_remove",
+      "reason": "preserved original DOCX; actual submitted PDF is separately retained in evidence, no claim of byte-equivalence",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/Project6_24520820_24521147_23520297_working.docx",
+      "bytes": 1002809,
+      "sha256": "832ea93ba60d1dfbf06866fc04c01a69d99fb92e43d177cf8dee4d6021e3c1cd",
+      "action": "archive_remove",
+      "reason": "latest group working source including uncommitted edits; exact bytes archived",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/REPOSITORY_LAYOUT.md",
+      "bytes": 1064,
+      "sha256": "0d5d6624984a289945e797fa60642f5648e4eb6e8c28b3ae359594aac9ba5068",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/VALIDATION_AND_GAMMA_PILOT.md",
+      "bytes": 13699,
+      "sha256": "935e0a3b915b2820c29a1509682d0288381de322d9c99b43668712bb23afe9bc",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/demo/COMPLETE.json",
+      "bytes": 87,
+      "sha256": "116437486b3078a0938a158c6ad8edbf6dc4add3d9aa630c9451d3ce1d6269a5",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/demo/demo.html",
+      "bytes": 2479274,
+      "sha256": "e8d2caf339c3a5261025ef5ac05f81043258b6c443b9bcad326b3a41cd8c4f43",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/demo/provenance.json",
+      "bytes": 1510,
+      "sha256": "772f1651116992693fbb1095df456cd07fa8bc01ed9e1e6ab392fdf3dedb9fc9",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/demo/replay.json",
+      "bytes": 2471669,
+      "sha256": "1e0e96abdbeea62728992c438d755e50fbedca242a831df3d7b5db02178bd091",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/demo_viewer.html",
+      "bytes": 7664,
+      "sha256": "7cc11585519b4a077b417ecde709c4944fa881cd274718d29ca9c488b5203b5a",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/finalization_20261118/COMMIT_FILES.txt",
+      "bytes": 1278,
+      "sha256": "de4d695bb50e8dc6050e62f1928820a48fa65f7c9c0e40d5f01a6ffc55d49ddc",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/finalization_20261118/CONFIRMATION_DECISION.md",
+      "bytes": 1270,
+      "sha256": "7fe3b3e0a09b62f7fa2148eabb52f1c60b9cfb07398394f03e30ecabf0ebeedb",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/finalization_20261118/HANDOFF.md",
+      "bytes": 9871,
+      "sha256": "3f51c1bb90be9aaa2417ce5c57345dac68813a56d4e2c84337ccac4a986abee0",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/finalization_20261118/MODEL_PROVENANCE.md",
+      "bytes": 6243,
+      "sha256": "d4f3ebad3c851d8e6d45556fae8156551e832ddde468e93581946209e36bdad3",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/release_20261118/NT409_Project6_ban_phat_hanh.docx",
+      "bytes": 173716,
+      "sha256": "372ccc881f95aa228f807bfe4e6dd580c1e7253dea6cb4b8aea30a668c35bcb3",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/release_20261118/NT409_Project6_phat_hanh_source.docx",
+      "bytes": 188354,
+      "sha256": "54e7434c1fb20f9b143010f1db6cd19982ae444b8b0b0f153c4374f5dd0db1a4",
+      "action": "archive_remove",
+      "reason": "historical authoring reference; minimal independent reference replaces runtime dependency",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/release_20261118/README_RELEASE.md",
+      "bytes": 3711,
+      "sha256": "4ac3bfe7d5d7c6e70fecc99099ff261145160eac352fbfb8cd2b8388d76f4812",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/release_20261118/RELEASE_ACCEPTANCE.md",
+      "bytes": 2566,
+      "sha256": "28c9d1a5386944d8f3194265872eb2193ca862966550a7c7da5d503126b04f72",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/release_20261118/RESTORE.md",
+      "bytes": 2769,
+      "sha256": "41bdf65783495836a2f410b2445682164a30cb500963e1b69b214967f81eef5e",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/AUDIT.md",
+      "bytes": 11938,
+      "sha256": "7d4d4e0f69674d169fa5e0e39429d5be657254cfddeac38e6cc8d273648acc08",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/Project6_24520820_24521147_23520297_restructured_review.docx",
+      "bytes": 132800,
+      "sha256": "a205eac3e9dd7c1f5205751d53fce8b62f045b9ecc69ade93aa08c4ef5b6138d",
+      "action": "archive_remove",
+      "reason": "historical DOCX source/intermediate",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/REPRODUCE.md",
+      "bytes": 1890,
+      "sha256": "80e8187a71cfe7d65beec08aeae2b1d9a64250515242307f530d5559f385cb1b",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/REVIEW_CHECKLIST.md",
+      "bytes": 1973,
+      "sha256": "178c3a758a1c0e0d7f5d1a6b6d7ccbd1dba89290626ff090ad09ebf7fee66651",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/TECHNICAL_LOG.md",
+      "bytes": 1338,
+      "sha256": "d9135b9a80862207be8236c1decb660696b1c7895ff94e3364bb6b2f5eac2f92",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/archive_moves.csv",
+      "bytes": 32,
+      "sha256": "700a849b1b5edc90960a221c5a8c95d89bc72386656b5c32691bde1755abc1a9",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/archive_review.csv",
+      "bytes": 1833,
+      "sha256": "acae0e44fb854568f91c8144868ab507a9280d3ac60321cccd72ff568d3d12a2",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/docx_validation.json",
+      "bytes": 348,
+      "sha256": "f1837afb8679e05d07ad850a7dbd22961694cd9c545e7a1eaf2defea038b0687",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/report.md",
+      "bytes": 62010,
+      "sha256": "498c3ebe93325cc287a62615a5a433e5ba2e6a9eefc518c5ef33d0043e702d46",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/source_documents.json",
+      "bytes": 1235,
+      "sha256": "85b9e796f08b68e6b44bad8a8a3126e7051f985b8fa84f0c5abe5215523352e8",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/review_20261117/source_inventory.json",
+      "bytes": 17165,
+      "sha256": "55bbd175681e9cb6a49acf9e0d4ee1f7e5cfd5af5d2dfb87fb9141cba2174b7d",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/system.dot",
+      "bytes": 917,
+      "sha256": "434f892902745bc011ba6c527837187a69f38cda07e1121cf893195d913edf4a",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "docs/system.png",
+      "bytes": 137322,
+      "sha256": "4984f27248e4b8f64d0120c645f059908eecf554cab1833cb378c00a9d869e62",
+      "action": "archive_remove",
+      "reason": "historical audit/checklist/review, replaced by current HANDOFF and protocol",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "docs/HANDOFF.md; docs/STUDY_PROTOCOL.md; docs/reference/report_reference.json; historical archive via this catalog"
+    },
+    {
+      "path": "docs/system.svg",
+      "bytes": 6550,
+      "sha256": "5258d98652fe1c8e4d636905c1de346848e34971a9088688497d48751637cd80",
+      "action": "keep",
+      "reason": "current user/demo/documentation source",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz"
+    },
+    {
+      "path": "scripts/build_review_report.py",
+      "bytes": 48273,
+      "sha256": "d1510a8fa71cf01ceaba9a2d0ab4dc5d80c1e5a030880330659940b42d51935c",
+      "action": "archive_remove",
+      "reason": "one-off historical report builder/auditor tied to removed DOCX paths; active validators retained",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "scripts/validate_release_artifacts.py; scripts/validate_report_numbers.py; scripts/check_delivery.py"
+    },
+    {
+      "path": "scripts/finalize_report_docx.py",
+      "bytes": 9079,
+      "sha256": "4cf3594da157f5037fdad3c90970bd9ff7abd9b01a273ed7434ef01e48d9d4dd",
+      "action": "archive_remove",
+      "reason": "one-off historical report builder/auditor tied to removed DOCX paths; active validators retained",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "scripts/validate_release_artifacts.py; scripts/validate_report_numbers.py; scripts/check_delivery.py"
+    },
+    {
+      "path": "scripts/verify_review_artifacts.py",
+      "bytes": 6587,
+      "sha256": "0048f52b2b4e95c37f055c902404ebf227b029fda2bbe7de58a120c68173ba1b",
+      "action": "archive_remove",
+      "reason": "one-off historical report builder/auditor tied to removed DOCX paths; active validators retained",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "scripts/validate_release_artifacts.py; scripts/validate_report_numbers.py; scripts/check_delivery.py"
+    },
+    {
+      "path": "scripts/audit_acceptance_delivery.py",
+      "bytes": 7280,
+      "sha256": "0c9056b27562b89f89294197cf6d4f1b87d140249ad8428fabc3a672d477f299",
+      "action": "archive_remove",
+      "reason": "one-off historical report builder/auditor tied to removed DOCX paths; active validators retained",
+      "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+      "replacement": "scripts/validate_release_artifacts.py; scripts/validate_report_numbers.py; scripts/check_delivery.py"
+    },
+    {
+      "path": "data/cache_synds_800_sub_60_trainset.npz",
+      "bytes": 744808,
+      "sha256": "60a09e8c45e167056a3e9fc51e60522383381072a8e3160ae2bb355969b557a9",
+      "action": "delete_cache",
+      "reason": "All arrays and parser fingerprint reproduced exactly from unchanged canonical CSV in isolated temporary directory; automatically rebuilt on load",
+      "replacement": "src/data.py:_parse_csv; data/README.md"
+    },
+    {
+      "path": "data/cache_synds_200_sub_60_testset.npz",
+      "bytes": 190755,
+      "sha256": "93c283f2a45811ea508081b2d03f71b259bb779f737c9c13a84f1cfbf697f83a",
+      "action": "delete_cache",
+      "reason": "All arrays and parser fingerprint reproduced exactly from unchanged canonical CSV in isolated temporary directory; automatically rebuilt on load",
+      "replacement": "src/data.py:_parse_csv; data/README.md"
+    }
+  ],
+  "kept": "raw/checkpoint/smoke/retry/logs and other historical tools retained where referenced by provenance, README, CLI or unique evidence; no removal based on name alone",
+  "scope_notes": {
+    "tracked_deletions": [
+      "scripts/commit_update.sh"
+    ],
+    "archived_untracked_scripts": [
+      "scripts/build_release_docx.py",
+      "scripts/render_release_uno.py",
+      "scripts/repair_release_math.py"
+    ],
+    "kept_historical_tools": "Other audit/review/finalization scripts remain because historical docs/provenance call them; do not use to overwrite the current DOCX. Unique raw/checkpoint/logs/smoke/retry are retained.",
+    "reference_check": "CLI/dynamic imports/shell/config/README/docs/demo/manifests checked by rg/AST; references in historical manifests are immutable evidence, resolved through this catalog, not active runtime dependencies.",
+    "active_tools": [
+      "scripts/validate_release_artifacts.py",
+      "scripts/build_review_tables.py",
+      "scripts/build_speed_table.py",
+      "scripts/check_delivery.py",
+      "scripts/demo_saved_models.py",
+      "scripts/check_demo_viewer.cjs",
+      "scripts/package_release.py",
+      "scripts/restore_release.py"
+    ],
+    "dependency_limit": "report imports pass. pip check still fails pre-existing netmiko/rich dependencies; no batch upgrades or unrelated package repair.",
+    "HTML_limit": "Payload, terminology, source comparison and interaction smoke checked; browser visual layout not reviewed.",
+    "DOCX_limit": "Only three requested prose fixes; 22tables and17OMML identical; no field update/PDF render."
+  },
+  "previous_archive_preserved": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/historical_tools_and_render.tar.gz",
+  "active_snapshot": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_20261119_docs_data_v1",
+  "report_sha256": "372ccc881f95aa228f807bfe4e6dd580c1e7253dea6cb4b8aea30a668c35bcb3",
+  "before": {
+    "files": 5753,
+    "bytes": 377308505
+  },
+  "after": {
+    "files": 5693,
+    "bytes": 361744290
+  },
+  "deep_docs_data": {
+    "before": {
+      "docs": {
+        "files": 39,
+        "bytes": 8165434
+      },
+      "data": {
+        "files": 5,
+        "bytes": 17619124
+      }
+    },
+    "canonical_before": {
+      "data/calibration.json": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+      "data/synds_800_sub_60_trainset.csv": "ca028ed847dbc65d4c649ad1b630f38017f65ecf7af316b1b71b8aab559742b4",
+      "data/synds_200_sub_60_testset.csv": "5e43df6539f78b622dfde34d0a8c83f419ebaf02d23ba749a7ed80a09daf0394"
+    },
+    "archive": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/cleanup_20261119/docs_data_history_20261119.tar.gz",
+    "data_before": [
+      {
+        "path": "data/cache_synds_200_sub_60_testset.npz",
+        "bytes": 190755,
+        "sha256": "93c283f2a45811ea508081b2d03f71b259bb779f737c9c13a84f1cfbf697f83a",
+        "symlink": false,
+        "role": "derived parser-v2 cache; reproduction to be checked"
+      },
+      {
+        "path": "data/cache_synds_800_sub_60_trainset.npz",
+        "bytes": 744808,
+        "sha256": "60a09e8c45e167056a3e9fc51e60522383381072a8e3160ae2bb355969b557a9",
+        "symlink": false,
+        "role": "derived parser-v2 cache; reproduction to be checked"
+      },
+      {
+        "path": "data/calibration.json",
+        "bytes": 4089,
+        "sha256": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+        "symlink": false,
+        "role": "canonical input"
+      },
+      {
+        "path": "data/synds_200_sub_60_testset.csv",
+        "bytes": 3314172,
+        "sha256": "5e43df6539f78b622dfde34d0a8c83f419ebaf02d23ba749a7ed80a09daf0394",
+        "symlink": false,
+        "role": "canonical input"
+      },
+      {
+        "path": "data/synds_800_sub_60_trainset.csv",
+        "bytes": 13365300,
+        "sha256": "ca028ed847dbc65d4c649ad1b630f38017f65ecf7af316b1b71b8aab559742b4",
+        "symlink": false,
+        "role": "canonical input"
+      }
+    ],
+    "archive_sha256": "6d4890353e4315366281b96639be32b8474643b6a98e48b5593efefece36296f",
+    "archive_files_verified": 43,
+    "cache_reproduction": [
+      {
+        "cache": "data/cache_synds_800_sub_60_trainset.npz",
+        "arrays_equal": [
+          "width",
+          "orig_depth",
+          "algo",
+          "depth",
+          "cx",
+          "g1",
+          "meas"
+        ],
+        "parser_fingerprint": "4406709cf1ee2673b9ef6fc18b877b16d0de5ed7863806fef110024a29fc0824",
+        "rebuilt_from": "exact CSV copies in temporary directory, production parser-v2, not regenerated dataset"
+      },
+      {
+        "cache": "data/cache_synds_200_sub_60_testset.npz",
+        "arrays_equal": [
+          "width",
+          "orig_depth",
+          "algo",
+          "depth",
+          "cx",
+          "g1",
+          "meas"
+        ],
+        "parser_fingerprint": "48751e99846fc43f22e40f0d7a0c4da79a28d79794d4684de1c0b25ccc54858c",
+        "rebuilt_from": "exact CSV copies in temporary directory, production parser-v2, not regenerated dataset"
+      }
+    ],
+    "data_symlinks": [],
+    "commit_list": "docs/COMMIT_FILES.txt",
+    "tracked_deletions": [
+      "docs/POST_SUBMISSION_20261113.md",
+      "docs/POST_SUBMISSION_RESULTS_20261113.md",
+      "docs/Project6_24520820_24521147_23520297.docx",
+      "docs/Project6_24520820_24521147_23520297_working.docx",
+      "docs/VALIDATION_AND_GAMMA_PILOT.md",
+      "docs/system.png",
+      "scripts/commit_update.sh"
+    ],
+    "canonical_after": {
+      "data/calibration.json": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+      "data/synds_800_sub_60_trainset.csv": "ca028ed847dbc65d4c649ad1b630f38017f65ecf7af316b1b71b8aab559742b4",
+      "data/synds_200_sub_60_testset.csv": "5e43df6539f78b622dfde34d0a8c83f419ebaf02d23ba749a7ed80a09daf0394"
+    },
+    "verification": {
+      "tests": [
+        "----------------------------------------------------------------------",
+        "Ran 15 tests in 2.991s",
+        "",
+        "OK"
+      ],
+      "checkpoint_checker": {
+        "status": "PASS",
+        "cases": 21,
+        "checkpoints": 630,
+        "checkpoint_hashes_checked": true,
+        "main_holm63": [
+          3,
+          22,
+          38
+        ],
+        "report_equations": 17,
+        "historical_report_scalar_checks": 980,
+        "current_table_reference_checks": 22,
+        "current_sensitivity_rows_checked": 18,
+        "scope": "read-only artifact/runtime/metadata checks; run unittest separately for current test execution"
+      },
+      "docx": {
+        "native_equations_unchanged": 17,
+        "table_contents_unchanged": 22,
+        "sensitivity_rows_verified": 18,
+        "docx_sha256": "372ccc881f95aa228f807bfe4e6dd580c1e7253dea6cb4b8aea30a668c35bcb3",
+        "PDF_accepted": false
+      },
+      "numeric_tables": {
+        "report": "docs/release_20261118/NT409_Project6_ban_phat_hanh.docx",
+        "scalar_checks": 980,
+        "matrix_cells": 315,
+        "winner_markers_match_all15": true,
+        "error_count": 0,
+        "errors": [],
+        "scope": "numeric matrix,base/tasks diagnostics,selected baseline+parameters,63 deltas/CI/p/labels,DRL SD,OOD6; no claim of visual rendering"
+      },
+      "demo": {
+        "cases": 3,
+        "traces_checked": 15,
+        "cached_template_match": true,
+        "controls_passed": true,
+        "browser_visual_review": false
+      },
+      "reference_negative_controls": [
+        {
+          "mutation": "equation",
+          "rejected": true
+        },
+        {
+          "mutation": "table",
+          "rejected": true
+        }
+      ],
+      "split_json_identical_to_official": true,
+      "speed_csv_byte_identical": true,
+      "imports": {
+        "lxml": "6.1.3",
+        "python-docx": "1.2.0"
+      },
+      "runtime_or_fingerprint_code_changed": false,
+      "new_inference_training_or_PDF": false,
+      "active_markdown_broken_links": []
+    },
+    "current_files": [
+      {
+        "path": "docs/COMMIT_FILES.txt",
+        "action": "keep",
+        "bytes": 12993,
+        "sha256": "da545947633a49eda51283a342793c1183ca038eb6869b41602af3f3758b90f6",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/DEMO_GUIDE.md",
+        "action": "keep",
+        "bytes": 3325,
+        "sha256": "d94edb0ea096559ff9ac302f69da4afbb2b41f9fd9075e7b249426fcad68a6a2",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/HANDOFF.md",
+        "action": "keep",
+        "bytes": 5752,
+        "sha256": "431b4b4fe20119ec1670928bdf45a24c49e3e7d3a5acfabcb986eff0c97bb412",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/MODEL_PROVENANCE.md",
+        "action": "keep",
+        "bytes": 6413,
+        "sha256": "582719a23329e4839752d38d685599e70ca0001231355f13f19bd1933a222c53",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/REPOSITORY_LAYOUT.md",
+        "action": "keep",
+        "bytes": 1984,
+        "sha256": "99dbed7f30054292419cbb8d9156cb8f02c2d3b7ca36d0e72cab1d422de8cc3b",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/STUDY_PROTOCOL.md",
+        "action": "keep",
+        "bytes": 6788,
+        "sha256": "463b5b86ddb43a44def11c49784e7e74ef22dd676d9140845acb784fc4993825",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/demo/COMPLETE.json",
+        "action": "keep",
+        "bytes": 87,
+        "sha256": "116437486b3078a0938a158c6ad8edbf6dc4add3d9aa630c9451d3ce1d6269a5",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/demo/demo.html",
+        "action": "keep",
+        "bytes": 2479274,
+        "sha256": "e8d2caf339c3a5261025ef5ac05f81043258b6c443b9bcad326b3a41cd8c4f43",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/demo/provenance.json",
+        "action": "keep",
+        "bytes": 1510,
+        "sha256": "772f1651116992693fbb1095df456cd07fa8bc01ed9e1e6ab392fdf3dedb9fc9",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/demo/replay.json",
+        "action": "keep",
+        "bytes": 2471669,
+        "sha256": "1e0e96abdbeea62728992c438d755e50fbedca242a831df3d7b5db02178bd091",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/demo_viewer.html",
+        "action": "keep",
+        "bytes": 7664,
+        "sha256": "7cc11585519b4a077b417ecde709c4944fa881cd274718d29ca9c488b5203b5a",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/reference/report_reference.json",
+        "action": "keep",
+        "bytes": 50416,
+        "sha256": "e8cc888ea12dbeea1c530058a0f250f0609668c1b50d0404cf0c317eb7124fc1",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/release_20261118/NT409_Project6_ban_phat_hanh.docx",
+        "action": "keep",
+        "bytes": 173716,
+        "sha256": "372ccc881f95aa228f807bfe4e6dd580c1e7253dea6cb4b8aea30a668c35bcb3",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/system.dot",
+        "action": "keep",
+        "bytes": 937,
+        "sha256": "e888efa9baadba50d18a2ff9668a75ea94f44dc172ad8c03caaabc565b081d03",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "docs/system.svg",
+        "action": "keep",
+        "bytes": 6605,
+        "sha256": "83aa78f8119f40cf1c6357e5915e81a9d6d2ba5a8b717712d56ce5105d3550b7",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "data/README.md",
+        "action": "keep",
+        "bytes": 2421,
+        "sha256": "7966c284f1aa0be60b7fb0e484d5b57d98d1602d26af78fc72038207b918c41d",
+        "reason": "current report/demo/protocol/reference/source or handoff documentation"
+      },
+      {
+        "path": "data/calibration.json",
+        "action": "keep",
+        "bytes": 4089,
+        "sha256": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+        "reason": "canonical input unchanged"
+      },
+      {
+        "path": "data/synds_200_sub_60_testset.csv",
+        "action": "keep",
+        "bytes": 3314172,
+        "sha256": "5e43df6539f78b622dfde34d0a8c83f419ebaf02d23ba749a7ed80a09daf0394",
+        "reason": "canonical input unchanged"
+      },
+      {
+        "path": "data/synds_800_sub_60_trainset.csv",
+        "action": "keep",
+        "bytes": 13365300,
+        "sha256": "ca028ed847dbc65d4c649ad1b630f38017f65ecf7af316b1b71b8aab559742b4",
+        "reason": "canonical input unchanged"
+      }
+    ],
+    "after": {
+      "docs": {
+        "files": 15,
+        "bytes": 5229118
+      },
+      "data": {
+        "files": 4,
+        "bytes": 16685982
+      }
+    }
+  },
+  "staged_whitespace_revision": {
+    "normalized_files": [
+      {
+        "path": "results_summary/finalization_20261118/archive_moves.csv",
+        "before_sha256": "6ccb72aac44560acc855b1c1c677c1f75285d647ce75f4f75d3a62ab2caeca1f",
+        "after_sha256": "2fbeef5f81a4ff5c098ee210bbfb54b85398db03cc0b9800ac267c5344ead0fd",
+        "change": "CRLF to LF only; every parsed CSV cell identical"
+      },
+      {
+        "path": "results_summary/finalization_20261118/cleanup_inventory.csv",
+        "before_sha256": "aa35687d50b7aca5e256cdf5901d7a3b0cccce0ae1be0250cba04a221cba53db",
+        "after_sha256": "5a0df5dbe91d5c6ebaacfb51cdbcef9a7b07699c1a96781f78c869fee57cfa5c",
+        "change": "CRLF to LF only; every parsed CSV cell identical"
+      },
+      {
+        "path": "results_summary/release_20261118/pdf_page_review.csv",
+        "before_sha256": "eab69b103ee0e1828b0954198b44f8cae5a6e21ca0eea23402110dd3c2487400",
+        "after_sha256": "f0af4bf3c310991b300a103f806fdaac39983346f6ffff51e1454ac472dc78c5",
+        "change": "CRLF to LF only; every parsed CSV cell identical"
+      },
+      {
+        "path": "results_summary/finalization_20261118/course_requirements_excerpt.txt",
+        "before_sha256": "e6f3a9e85778ba9c384632cfdd446182c419945d5f7bc971b1452131858a09d3",
+        "after_sha256": "c377d77d4167631b7eb5573a2d07cd90bada3b15f68945937f545d77a08a107f",
+        "change": "remove blank lines at EOF; excerpt content unchanged"
+      }
+    ],
+    "byte_preserved_exceptions": [
+      {
+        "path": "results_summary/finalization_20261118/upstream/gymenv_qsimpy.py",
+        "sha256": "219f52287dd991fca288bf366220aca68e27ed84b2ca39a4aaf61c5533a5e0a2"
+      },
+      {
+        "path": "results_summary/finalization_20261118/upstream/qsimpy/tasks/QTask.py",
+        "sha256": "3b481a8f6a29417a450ba2b70374d79f35836231ef633dfa3f876e338053a8cb"
+      },
+      {
+        "path": "results_summary/release_20261118/render_math_install.txt",
+        "sha256": "8b5682c94c1630006a7565dea6fea44996b0396d9ad54f499d7a7aaa05c9f94f"
+      }
+    ],
+    "attributes_file": ".gitattributes",
+    "scope": "Exact-path whitespace exceptions only; default checks elsewhere unchanged. No DOCX/data/model/metric modifications. Historical snapshots and their checksums remain immutable.",
+    "generators": "These four audit/excerpt outputs were produced by one-off tooling, not a maintained generator. Exact-path text/eol=lf attributes govern their indexed EOL. No archived generator is rewritten.",
+    "commit_list": {
+      "path": "docs/COMMIT_FILES.txt",
+      "sha256": "da545947633a49eda51283a342793c1183ca038eb6869b41602af3f3758b90f6"
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "runtime_package": "0.51.0",
+  "upstream_commit": "a1b2b84f1c96ff1289be0ef2067a3779f656ac8f",
+  "calibration_sha256": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+  "checks": [
+    {
+      "name": "sherbrooke",
+      "backend_class": "FakeSherbrooke",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/sherbrooke/fake_sherbrooke.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/sherbrooke/conf_sherbrooke.json": "8e8f2caa2cbf63738f2b8de4b2ed273ef3d70e250e227a62e4294fcacccd3110",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/sherbrooke/props_sherbrooke.json": "544c882d5df1fa23861808cce72af051ce4e962560f4f33f803b7335334c1a15"
+      },
+      "median_values": {
+        "e_2q": 0.00778809624800933,
+        "e_1q": 0.0002362269001245515,
+        "e_ro": 0.019775390625,
+        "t1_us": 278.41972084544125,
+        "t2_us": 170.0127424244177,
+        "dur_2q_ns": 533.3333333333333
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "washington",
+      "backend_class": "FakeWashingtonV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/washington/fake_washington.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/washington/props_washington.json": "7c30d6c731810719438df47fc7695d5e1275f156221fe28d4bbeb7c74c9b5190",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/washington/conf_washington.json": "bb40aae075936a74422e3661c9d135f01d0d4aca20ee05911848cf2161a91561"
+      },
+      "median_values": {
+        "e_2q": 0.011459520267936146,
+        "e_1q": 0.0002811181702834337,
+        "e_ro": 0.014699999999999935,
+        "t1_us": 98.6340242740176,
+        "t2_us": 89.75397339293048,
+        "dur_2q_ns": 455.1111111111111
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "kolkata",
+      "backend_class": "FakeKolkataV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/kolkata/fake_kolkata.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/kolkata/props_kolkata.json": "93edd5e190cea17fb950f9c163f036f9e07737c32aa26faf6ab9fa61065e0b62",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/kolkata/conf_kolkata.json": "654242cc65fd7b182a62c6cb2931edcc216236ec848e5908fd6a90b1e0687b03"
+      },
+      "median_values": {
+        "e_2q": 0.007542471410836901,
+        "e_1q": 0.00019798931961037083,
+        "e_ro": 0.009600000000000053,
+        "t1_us": 111.48198580190842,
+        "t2_us": 82.6760048552031,
+        "dur_2q_ns": 380.4444444444444
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "mumbai",
+      "backend_class": "FakeMumbaiV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/mumbai/fake_mumbai.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/mumbai/props_mumbai.json": "f5cdf6c7a9914d1e3923c76c4f8ac1ed7757c89e39c909f435364feaacb8cb4b",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/mumbai/conf_mumbai.json": "f8b8ed4f557336a785a1826a6591fbb35aa4fe9dc5187eb3cac5d36d0741eba7"
+      },
+      "median_values": {
+        "e_2q": 0.006541043433724872,
+        "e_1q": 0.00023570754161126,
+        "e_ro": 0.021600000000000064,
+        "t1_us": 111.93014813922707,
+        "t2_us": 123.99765778639733,
+        "dur_2q_ns": 401.7777777777777
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "cairo",
+      "backend_class": "FakeCairoV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/cairo/fake_cairo.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/cairo/conf_cairo.json": "dd14c18da64efea0c8a093df369ee6590bfe596bb56c3bf3c127ada82b244587",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/cairo/props_cairo.json": "870187e95b07b0c7dffce5d97726c79bfed7587c3c1315ee8c7491f55dc4f498"
+      },
+      "median_values": {
+        "e_2q": 0.007751541548267293,
+        "e_1q": 0.00026734887416663084,
+        "e_ro": 0.013900000000000023,
+        "t1_us": 96.95052344739105,
+        "t2_us": 81.4307356942292,
+        "dur_2q_ns": 236.44444444444446
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "hanoi",
+      "backend_class": "FakeHanoiV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/hanoi/fake_hanoi.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/hanoi/props_hanoi.json": "17db2080056d895f74012ed0f45ae2cb8e93be564641640fadbd0ae4c28a5211",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/hanoi/conf_hanoi.json": "9345ac086f406de1a3cc4684a93b1171aecebc82c7c0188ead165cfc158c44ea"
+      },
+      "median_values": {
+        "e_2q": 0.006332908669511417,
+        "e_1q": 0.00018346691755565607,
+        "e_ro": 0.010199999999999987,
+        "t1_us": 137.5359798523607,
+        "t2_us": 117.35470601558472,
+        "dur_2q_ns": 346.66666666666663
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "guadalupe",
+      "backend_class": "FakeGuadalupeV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/guadalupe/fake_guadalupe.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/guadalupe/props_guadalupe.json": "d937e2349009a67452c5c2e80a1e4a128f2c90cc39197bd38d464fca06454719",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/guadalupe/conf_guadalupe.json": "b03d0ee9768a9dd2926ce290fa818c75feae5077ab77063e2fd53ca06e3ef886"
+      },
+      "median_values": {
+        "e_2q": 0.010136906670553988,
+        "e_1q": 0.0003064381944393186,
+        "e_ro": 0.016249999999999987,
+        "t1_us": 71.85938619384919,
+        "t2_us": 88.30072288497774,
+        "dur_2q_ns": 380.44444444444446
+      },
+      "max_absolute_error": 5.684341886080802e-14,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "perth",
+      "backend_class": "FakePerth",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/perth/fake_perth.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/perth/conf_perth.json": "c8e57d759f162a66e36b628c4ce4bae086a99e3dd335c92249ed20b4f8118c5a",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/perth/props_perth.json": "b4a382621fc454dd57ee17e2e0c9336fbd757777c752775fb4db90d43fcf89c8"
+      },
+      "median_values": {
+        "e_2q": 0.00826074205056175,
+        "e_1q": 0.00039718582145923835,
+        "e_ro": 0.028999999999999915,
+        "t1_us": 123.0191042902877,
+        "t2_us": 95.06662329992108,
+        "dur_2q_ns": 508.4444444444444
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "lagos",
+      "backend_class": "FakeLagosV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/lagos/fake_lagos.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/lagos/conf_lagos.json": "94f6becf0d32d7caf5ca0eaed770123af80555a7e465af57fade6a2f36e9c718",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/lagos/props_lagos.json": "55514b9331e1df2f06ac3f7494c112e3ea0c90a333f9363f47f62b4be13d8f66"
+      },
+      "median_values": {
+        "e_2q": 0.010493822919656226,
+        "e_1q": 0.0002528425052139458,
+        "e_ro": 0.16900000000000004,
+        "t1_us": 105.43661157788414,
+        "t2_us": 72.3991910306952,
+        "dur_2q_ns": 469.3333333333333
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    },
+    {
+      "name": "nairobi",
+      "backend_class": "FakeNairobiV2",
+      "backend_module": "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/nairobi/fake_nairobi.py",
+      "snapshot_files": {
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/nairobi/props_nairobi.json": "92fc39e0c04e994d282e7494f7cc380d1a62907c00c3494a4fcae22c91f3fa75",
+        "/home/xuandong/miniforge3/envs/nt409-v2/lib/python3.12/site-packages/qiskit_ibm_runtime/fake_provider/backends/nairobi/conf_nairobi.json": "744b70045055b06e85624a9bf6b7e7ea435ca408d2d09764a52c182981b3fe2a"
+      },
+      "median_values": {
+        "e_2q": 0.007799500991426844,
+        "e_1q": 0.0003964904233122214,
+        "e_ro": 0.022299999999999986,
+        "t1_us": 87.26538034205313,
+        "t2_us": 106.13173001967968,
+        "dur_2q_ns": 309.3333333333333
+      },
+      "max_absolute_error": 0.0,
+      "upstream_systems_match": true,
+      "fallback_used": false
+    }
+  ],
+  "physical_measurement_in_this_study": false,
+  "unresolved": "Upstream hard-coded speeds/QV/factor match; independent per-device measurement provenance and exact physical derivation of19.95 unverified."
+}

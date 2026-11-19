@@ -1,0 +1,1896 @@
+NT409 • Project 6
+
+
+              NT409 QUANTUM COMPUTING AND APPLICATIONS
+Project 6: Task Placement Policies Heuristics versus Deep Reinforcement Learning
+Thành viên:
+       Tên thành viên                     MSSV                Mức độ hoàn thành công việc
+     Nguyễn Đăng Khoa                    24520820                           100%
+    Nguyễn Thành Nghĩa                   24521147                           100%
+      Hoàng Xuân Đồng                    23520297                           100%
+
+
+Kết quả thực nghiệm ngày 09 tháng 11 năm 2026
+Link Github: https://github.com/hoangdonguit/quantum-cloud-task-placement
+
+
+
+
+                                          Trang 1
+NT409 • Project 6
+
+
+                                                                       Mục Lục
+1. Câu hỏi và kết quả nổi bật.............................................................................................................................3
+2. Một ví dụ hai node và bài toán quyết định....................................................................................................3
+3. Dữ liệu, thuật toán, thông số và nguồn gốc...................................................................................................3
+   3.1 Dữ liệu và giới hạn vật lý........................................................................................................................3
+   3.2 Công thức và ý nghĩa của từng đại lượng...............................................................................................4
+      Luật GreedyScoreTuned và cách chọn baseline....................................................................................... 5
+   3.3 Các policy và vai trò...............................................................................................................................5
+   3.4 Thông số và đơn vị..................................................................................................................................7
+      Cách phân biệt điều kiện tải và ngân sách học.........................................................................................8
+      β điều chỉnh mục tiêu còn γ điều chỉnh quá trình học...............................................................................9
+      Các siêu tham số học đã chọn trên validation........................................................................................... 9
+      Các thuật ngữ cần dùng khi đọc kết quả.................................................................................................10
+4. Giao thức và cách đọc thống kê.................................................................................................................. 10
+   Trung bình được tính qua model và workload............................................................................................11
+   Ngân sách train và cách tính thời gian........................................................................................................ 11
+5. Kết quả tổng trước khi phân tích từng câu hỏi............................................................................................12
+   5.1 So với đúng ba heuristic trong đề......................................................................................................... 16
+   5.2 So với SelectedBaseline đã tinh chỉnh.................................................................................................. 16
+6. Phân tích theo câu hỏi................................................................................................................................. 16
+   6.1 Base score gần nhau có cùng đánh đổi không......................................................................................17
+   6.2 tasks_t600 chậm do chờ hay do thực thi............................................................................................... 17
+   6.3 Rate 0,5 lợi thế cục bộ trước baseline mạnh.........................................................................................18
+   6.4 OOD0,4 baseline frozen và retuned có đổi kết luận.............................................................................18
+   6.5 Width7/50 giới hạn sức chứa thay đổi ý nghĩa chọn node....................................................................18
+   6.6 Agent dùng đặc trưng nào..................................................................................................................... 19
+   6.7 Độ nhạy beta được báo cáo riêng..........................................................................................................19
+   6.8 Độ nhạy với giả định tốc độ.................................................................................................................. 20
+7. Aer mục đích, thiết lập, kết quả và giới hạn............................................................................................... 20
+8. Giới hạn và kết luận.................................................................................................................................... 21
+Tài liệu tham khảo...........................................................................................................................................22
+Phụ lục A. Đối chứng chọn trên validation và độ phân tán............................................................................23
+   A.3 Đường học trên validation tại base.......................................................................................................29
+Phụ lục B. Truy vết công thức và mức bằng chứng........................................................................................29
+      B1. Runtime từ đặc trưng mạch — công thức (3)...................................................................................29
+      B2. Quy đổi CLOPS sang D1CPS — công thức (3)...............................................................................29
+      B3. Proxy chất lượng F — công thức (4)................................................................................................29
+      B4. Chuẩn hóa chất lượng tương đối — công thức (5)...........................................................................30
+      B5. Chi phí thời gian — công thức (6)................................................................................................... 30
+      B6. Reward của task — công thức (7).................................................................................................... 30
+      B7. Phạt thử lại — công thức (8)............................................................................................................ 30
+      B8. Score episode — công thức (8)........................................................................................................30
+      B9. Luật hybrid và tham số tuned — Bảng 1, công thức (9)..................................................................30
+      B10. Mục tiêu học của DQN và DDQN3............................................................................................... 31
+      B11. Kiến trúc Dueling........................................................................................................................... 31
+      B12. Mục tiêu PPO và action masking...................................................................................................31
+Phụ lục C. Đối chiếu đề và gói tái tạo.............................................................................................................32
+   C.2 Các thư mục và điểm bắt đầu đọc code................................................................................................ 33
+
+
+
+
+                                                                         Trang 2
+NT409 • Project 6
+
+
+1. Câu hỏi và kết quả nổi bật
+      Khi một mạch lượng tử đến hệ thống, chọn node nhanh nhất có đủ để tối ưu kết quả không?
+Đồ án xét đồng thời thời gian hoàn thành và chất lượng ước lượng, rồi kiểm tra liệu policy học từ
+tương tác có cải thiện hơn luật thủ công khi tải, chiều rộng mạch hoặc tài nguyên thay đổi. Hai câu
+hỏi tiếp theo là agent sử dụng thông tin nào và lợi thế có còn khi phân phối thay đổi hay không.
+      Bộ chính gồm 21 case, 12 heuristic cố định và ba DRL, mỗi DRL có 10 training seed và 200
+workload test ghép cặp. Trong 19 case dùng cùng reward log1p, mỗi DRL có score mean cao hơn
+cả ba heuristic nêu trong đề ở 18 case; ngoại lệ chung là width_w07 trước BestFidelity. Đây là kết
+quả mô tả theo mean, chưa phải kết luận kiểm định.
+     Khi so với SelectedBaseline chọn trên validation từ 42 ứng viên, 63 phép so chính cho 3
+thắng, 22 thua và 38 chưa bác bỏ H 0 sau Holm. Hai chiến thắng trong mục tiêu log1p thuộc
+DQN/DDQN3 tại rate_r0.5; chiến thắng còn lại là DQN ở legacy_clip. Đề gốc yêu cầu heuristic
+mạnh được tinh chỉnh, nên đây là phép đối chiếu cốt lõi. Kết quả hiện tại hỗ trợ lợi thế cục bộ,
+chưa hỗ trợ ưu thế tổng quát của DRL trước đối chứng này.
+
+2. Một ví dụ hai node và bài toán quyết định
+      Ví dụ minh họa, không phải số đo thực nghiệm: một mạch 5 qubit có thể chạy ở cả hai node.
+Node A không phải chờ, chạy 2 s và đạt f_rel = 0,9. Node B phải chờ 3 s, chạy 1 s và đạt f_rel = 1.
+Với β = 1 và thang thời gian 120 s, score đặt task ở A khoảng 0,87615 và ở B khoảng 0,95269,
+theo công thức mục 3.2. FastestNode chọn B do runtime ngắn; GreedyFlow chọn A do hoàn thành
+sớm; GreedyScore chọn B do reward cao. Quyết định này cũng thay đổi hàng đợi mà task tiếp theo
+gặp.
+      Mỗi node phục vụ một task tại một thời điểm theo FIFO: vào trước được xử lý trước. Task
+chỉ bắt đầu khi đã đến dispatcher và node đã rảnh. Nếu chọn node thiếu qubit, simulator giữ task
+hiện tại, tăng thời gian dispatcher và phạt reward; sau giới hạn thử lại sẽ dùng node lớn nhất. Các
+policy có mask thường tránh nhánh này. Mô hình hiện tại chưa bao gồm truyền mạng, thời gian
+biên dịch trong cloud hoặc chia sẻ qubit đồng thời cho nhiều người dùng.
+      Action là chỉ số node rời rạc. Observation gồm 5 đặc trưng task (width, original depth, CX ở
+lớp127, shots, retry) và 10 đặc trưng/node (feasible, qubits, CLOPS, lỗi 2q, lỗi readout, T 2, wait,
+queue length, exec, f_rel). Base có 55 chiều; các số được chuẩn hóa trong obs(). Queue length gồm
+task đang chạy và đang chờ. Agent không quan sát task tương lai; exec và f_rel là ước lượng chính
+xác theo simulator, chưa có bất định dự báo phần cứng. Tóm tắt này chưa được chứng minh là
+trạng thái Markov đầy đủ.
+
+3. Dữ liệu, thuật toán, thông số và nguồn gốc
+
+3.1 Dữ liệu và giới hạn vật lý
+     Hai CSV QSimPy có 60.000 bản ghi đặc trưng MQT Bench, đã transpile theo lớp
+ibmq7/16/27/127. Gộp rồi chia bằng hash theo cặp (họ thuật toán,width), phân tầng theo họ và dải
+width; mọi bản ghi của một cặp nằm cùng split. Train 45.236 bản ghi/444 nhóm; validation
+7.334/72; test 7.430/72. Các nhóm không giao nhau. Đây là held-out cặp family-width, chưa phải
+họ thuật toán mới; bản ghi lặp không phải ứng dụng độc lập. Nguồn khái niệm: QSimPy, III–IV
+[1].
+
+
+
+
+                                              Trang 3
+NT409 • Project 6
+
+
+      Workload lấy mẫu task có hoàn lại từ pool, giữ cùng danh sách mạch/arrival giữa policy.
+Width≤27 chỉ lọc mạch; sức chứa washington127/kolkata27/hanoi27/perth7/lagos7 cố định. Bảng
+tốc độ/QV khớp upstream QSimPy [12]; lỗi cổng/readout, T1/T2 và duration được tính lại từ fake
+backend của qiskit-ibm-runtime 0.51.0, khớp calibration của cả 10 node, không dùng fallback. Đây
+là snapshot ngoại tuyến, không phải phép đo QPU mới. Đặc trưng depth/counts theo lớp tài
+nguyên, chưa theo topology riêng từng node.
+
+3.2 Công thức và ý nghĩa của từng đại lượng
+   – Thời điểm bắt đầu và hoàn thành một task:
+      Với task i đến tại ai, đặt ci là thời điểm dispatcher thực sự xử lý task và d i=ci−ai≥0. di bao
+gồm cả trì hoãn carry-over do retry task trước, không chỉ retry riêng task i. u j là thời điểm node
+rảnh tiếp theo; bi=max(ci,uj), fi=bi+eij. Ví dụ retry task đầu làm dispatcher tới giây 2; task sau đã
+đến giây 0,5 vẫn chỉ được dispatch từ giây 2, dù node của nó đang rảnh.
+                                          bi =max ( ai +d i , u j ) , f i =bi +e i j (1)
+
+                                         W i =bi − ai , T i =f i − ai =W i +e i j (2)
+
+      Wi đo thời gian từ lúc đến tới lúc bắt đầu. T i đo thời gian từ lúc đến tới lúc hoàn thành. Ví dụ
+hai task đến ở giây 0 và 1, mỗi task chạy 2 giây trên cùng node, có thời điểm kết thúc 2 và 4 giây.
+T lần lượt bằng 2 và 3 giây, còn W bằng 0 và 1 giây. FIFO nghĩa là các task được thực hiện theo
+thứ tự đã vào node.
+   – Runtime từ đặc trưng mạch:
+                                                       Di j Si
+                                              ei j =           , v j =19.95 C j (3)
+                                                        vj
+       Dij là độ sâu mạch theo lớp tài nguyên của node; Si là số shots; vj là D1CPS; Cj là CLOPS.
+Dạng runtime kế thừa DRLQ, mục III-B [2]. Giữ các biến khác cố định, tăng shots hai lần làm
+runtime mô hình tăng hai lần. Sức chứa qubit chỉ quyết định tính khả thi, không thay thế biến tốc
+độ vj.
+      Hệ số 19,95 và toàn bộ 10 bộ qubit/QV/CLOPS đã được đối chiếu khớp QSimPy tại commit
+a1b2b84f1c96ff1289be0ef2067a3779f656ac8f:           qsimpy/resources/IBMQNode.py,        bảng
+ibmq_systems và dòng 72 [12]. Đây là nguồn kế thừa trong code; chưa xác minh độc lập phép suy
+ra vật lý chính xác của hệ số và hồ sơ đo từng tốc độ. CLOPS là thông lượng lớp QV theo
+benchmark, D1CPS là thông lượng lớp độ sâu một trong mô hình; không coi 19,95 là hệ số phổ
+quát cho mọi thiết bị/mạch [11]. Bộ chính giữ nguyên.
+      Kiểm độ nhạy tốc độ bổ sung giữ checkpoint và baseline cố định trên validation; bảng kết
+quả, delta cùng mức và thay đổi thứ hạng được trình bày tại mục 6.8. Phép đo này không xác minh
+hệ số vật lý 19,95 hoặc robustness tổng quát.
+   – Proxy chất lượng tuyệt đối và tương đối:
+                log F i j =N 2 ,i j log ( 1− ε 2 , j ) + N 1 ,i j log ( 1− ε 1 , j ) + N m ,i j log ( 1− ε r o , j ) (4)
+
+      N2, N1 và Nm lần lượt đếm cổng hai qubit, cổng một qubit được bộ đọc hỗ trợ và phép đo. ε 2,
+ε1 và εro là lỗi median tương ứng của node. Công thức tính trong log-space để tránh mất độ chính
+xác khi tích nhiều xác suất nhỏ. Nó thích nghi ý tưởng tích xác suất không lỗi của QFOR [3], với
+lỗi median và đặc trưng theo lớp tài nguyên thay cho lỗi trên từng qubit vật lý.
+
+
+                                                             Trang 4
+NT409 • Project 6
+
+
+
+                                                   (
+                               f r e l ,i j =exp log F i j − max log F i k
+                                                                  k ∈ Ai            ) (5)
+      Ai là tập node khả thi của task i. Nhóm định nghĩa f_rel bằng cách chia F của node đang xét
+cho F lớn nhất trong tập này, thực hiện qua hiệu log trong (5). Với F tốt nhất bằng 0,20 và node
+được chọn có F = 0,18, f_rel bằng 0,90. Nếu chọn node tốt nhất thì f_rel bằng 1 dù F chỉ bằng
+0,20. F và f_rel là proxy scheduler; state fidelity từ ma trận mật độ được đo riêng trong phần Aer.
+   – Reward của một task và score của một episode:
+                                         ln ( 1+T i /t max )
+                            c ( T i )=                       =log 2 ( 1+T i /t max ) (6)
+                                               ln 2
+                                             r i =f r e l ,i j − β c ( T i ) (7)
+
+      β là trọng số của chi phí thời gian; t_max = 120 s là thang chuẩn hóa của cấu hình chính.
+log1p(x) là tên hàm tính ln(1+x). Chia cho ln 2 chuyển sang log cơ số 2. Cost tăng theo T, bằng 1
+tại 120 s và tiếp tục tăng sau mốc đó. Với f_rel = 0,90 và β = 1, T = 0/120/360 s cho reward lần
+lượt 0,90/−0,10/−1,10. Dạng cost, β và mốc 120 s là lựa chọn mô hình của nhóm, chưa được
+chứng minh là ngưỡng SLA hoặc tối ưu qua tuning.
+                                                                  N
+
+                                                                 ∑ r i − ∑ p ℓ (8)
+                                                                            ℓ∈ R
+                              p κ = p 0 ( 1+0.1 κ ) , J = i=1
+                                                                           N
+       p0 = 1 là hệ số phạt gốc. κ bắt đầu từ 0 trước khi tăng bộ đếm retry, nên hai lần sai đầu chịu
+phạt 1 và 1,1. R là tập các lần thử lại và N là số task của episode. J dùng tổng reward đặt task trừ
+toàn bộ penalty rồi chia N. Ví dụ hai task có reward 0,8 và 0,6, kèm một penalty 1, thì J = 0,2. Khi
+test, J được tính theo công thức này; γ không chiết khấu score báo cáo.
+      Các đối chứng reward dùng cost min(T/t_max, 1) cho legacy_clip và T/t_max cho linear.
+Với legacy_clip, thời gian vượt mốc chuẩn hóa chịu cùng cost bằng 1; log1p và linear tiếp tục
+phân biệt các mức thời gian lớn. Mỗi reward mode là một mục tiêu riêng, nên so score giữa policy
+trong cùng mode.
+
+Luật GreedyScoreTuned và cách chọn baseline
+
+
+                                               [
+                            j❑=argmax f r e l ,i j − m β c ( T i j ) − λ
+                                    j ∈ Ai
+                                                                                    ei j
+                                                                                   t max   )   (9)
+
+
+      GreedyScoreTuned là họ luật do nhóm xây dựng. Nó dùng m để tăng giá thời gian hoàn
+thành trong quyết định và λ để phạt thêm runtime chiếm node. T ij là dự báo T nếu chọn node j ở
+trạng thái hiện tại. Lưới m gồm 1; 1,5; 2; 3; 4; 6 và λ gồm 0; 0,25; 0,5; 1; 2, cho 30 cấu hình. Các
+mức là lưới khảo sát của nhóm. Chúng được chọn cùng 12 heuristic cố định theo mean validation.
+      SelectedBaseline là nhãn ứng viên tốt nhất trên validation của từng case. Ví dụ base chọn m
+= 3, λ = 0; rate 0,5 chọn m = 1, λ = 2; tasks_t600 chọn m = 6, λ = 0. Sau khi chọn node bằng (9),
+tất cả policy vẫn được đánh giá theo cùng score (8) trong case đó. m và λ không thay hàm chấm
+điểm cuối.
+
+3.3 Các policy và vai trò
+      Maskable Proximal Policy Optimization (MaskablePPO, viết tắt PPO trong các bảng) dùng
+actor-critic categorical với mask từ sb3-contrib [4,5]. Deep Q-Network (DQN) là đối chứng học
+
+                                                        Trang 5
+NT409 • Project 6
+
+
+giá trị bằng replay và target network [6]. DDQN3 là tổ hợp thử Double Q-learning [7], Dueling [8]
+và return ba bước trong code nhóm. Cả ba nhận hành động rời rạc là node nên phù hợp cấu trúc bài
+toán; PPO cho góc nhìn policy gradient, DQN cho góc nhìn value-based, DDQN3 khảo sát một tổ
+hợp mở rộng. Chưa có ablation từng thành phần DDQN3 nên không quy hiệu quả cho riêng
+Double, Dueling hay 3-step; đây không phải tái hiện đầy đủ Rainbow/DRLQ. Lựa chọn này còn
+bám hai hướng trong tài liệu: QFOR dùng PPO cho đánh đổi chất lượng–thời gian [3], còn DRLQ
+dùng DQN với các mở rộng Rainbow cho placement [2]. Nhóm dùng hai họ làm đối chứng có cơ
+sở và thêm DDQN3 để khảo sát mở rộng trong cùng ngân sách; kết quả phản ánh các thuật toán và
+siêu tham số đã thử.
+     GreedyScoreTuned là họ luật do nhóm thiết kế với 30 cấu hình m×lambda. SelectedBaseline
+là nhãn của ứng viên được chọn riêng cho từng case từ 12 heuristic+30 cấu hình này; bản thân
+nhãn không phải một thuật toán mới. Tie trên validation theo thứ tự ứng viên xuất hiện trong code;
+không dùng max test. Các heuristic đều dùng thông tin sim.view() hiện tại, với ngoại lệ
+DRLQ_GreedyWait cố ý không xét sức chứa để chẩn đoán retry. Chi tiết 16 dòng gồm 12 luật, họ
+tuned và ba DRL như sau.
+Bảng 1. Cơ chế chọn node và nguồn của các policy. Công thức trọng tâm ở mục 3.2; W là wait và e là exec.
+
+        Policy                         Cơ chế lựa chọn                            Nguồn và triển khai
+
+                                                                                       Luật cơ sở;
+       Random               Chọn ngẫu nhiên đều một node khả thi.
+                                                                                src/heuristics.py:Random
+
+                          Chọn lần lượt theo vòng node, bỏ qua node
+     RoundRobin          không khả thi; bắt đầu lại đầu danh sách ở mỗi          Luật cơ sở; RoundRobin
+                                            episode.
+
+                        Chọn node có thời gian chờ ngắn nhất trên toàn      Biến thể chẩn đoán gợi từ DRLQ,
+  DRLQ_GreedyWait        bộ node, kể cả node thiếu qubit; có thể bị thử           không tái hiện DRLQ;
+                                              lại.                                 DRLQ_GreedyWait
+
+                                                                             Tên theo đề; thích nghi ý tưởng
+                          Chọn node khả thi có runtime của task ngắn
+      FastestNode                                                           FDF, không đồng nhất FDF QFOR;
+                          nhất. Bỏ qua thời gian chờ khi xếp ưu tiên.
+                                                                                      FastestNode
+
+                         Ưu tiên ít task chưa hoàn thành nhất; nếu hòa      Tên theo đề; chi tiết hòa do nhóm;
+      LeastQueue
+                               thì so thời gian chờ, rồi runtime.                     LeastQueue
+
+                                                                             Tên theo đề; khác SEF dùng lỗi
+                        Chọn node khả thi có proxy F cao nhất. Không
+      BestFidelity                                                              trung bình trong QFOR;
+                                    cân đối chi phí chờ.
+                                                                                      BestFidelity
+
+                        Ưu tiên thời gian chờ ngắn nhất; nếu hòa thì so       Thích nghi ý tưởng availability;
+      GreedyWait
+                              runtime. Có kiểm tra tính khả thi.             không tái hiện FAN; GreedyWait
+
+                        Chọn node khả thi làm task hiện tại hoàn thành
+      GreedyFlow                                                              Luật nhóm dùng; GreedyFlow
+                              sớm nhất, xét cả chờ và runtime.
+
+                           Chia tốc độ D1CPS cho số task chưa hoàn
+  HybridQueueSpeed                                                          Thiết kế nhóm; HybridQueueSpeed
+                            thành cộng một, rồi chọn tỷ số lớn nhất.
+
+                          Giữ node có F ít nhất bằng 90% F trung bình        Thiết kế nhóm; hằng 0,9 chưa có
+ HybridFidelityQueue    trên tập khả thi, rồi ưu tiên chờ ngắn và runtime            tuning rationale;
+                                               ngắn.                               HybridFidelityQueue
+
+
+
+
+                                                  Trang 6
+NT409 • Project 6
+
+
+         Policy                           Cơ chế lựa chọn                               Nguồn và triển khai
+
+                          Ưu tiên tỷ số F trên tổng thời gian chờ và
+                                                                                          Thiết kế nhóm;
+ HybridEfficiencyRatio runtime. Tính trong log-space, cộng số nhỏ 10−9
+                                                                                       HybridEfficiencyRatio
+                                      để tránh log của 0.
+
+                            Tối đa reward dự báo cho task hiện tại, theo             Thiết kế nhóm theo reward;
+     GreedyScore
+                             công thức (7). Luật tham lam một bước.                         GreedyScore
+
+                                                                                         Họ luật nhóm;
+                             Điều chỉnh giá thời gian bằng m và λ trong
+  GreedyScoreTuned                                                              experiments/baseline_tuning.py:Gr
+                            công thức (9); chọn tham số bằng validation.
+                                                                                        eedyScoreTuned
+
+                           Actor học xác suất chọn node; critic ước lượng
+                            return. PPO giới hạn mức thay đổi policy qua          Schulman 2017; sb3-contrib
+  MaskablePPO (PPO)
+                           clipping. Mask loại action sai; test lấy action có   MaskablePPO; algorithms/train.py
+                                         xác suất cao nhất.
+
+                            Mạng Q ước lượng giá trị từng node; học từ
+                                                                                   Mnih 2015, điều chỉnh mask và
+         DQN               replay buffer và mạng target. Test chọn Q cao
+                                                                                     MLP; algorithms/dqn.py
+                                       nhất trong tập khả thi.
+
+                             Mở rộng DQN bằng Double target, mạng               Tổ hợp thử của nhóm; van Hasselt
+        DDQN3               Dueling và return ba bước; chọn bằng mạng                  2015; Wang 2016;
+                                online, định giá bằng mạng target.                     algorithms/dqn.py
+
+
+
+3.4 Thông số và đơn vị
+      Thông số của case là điều kiện thí nghiệm; siêu tham số được chọn qua validation là kết quả
+tuning. Base budget 100k không lấy từ configs/base.json lịch sử: nguồn chính là
+selected_config.json/case_config.json của bộ official. Tuning 108 lượt dùng 4 ứng
+viên/algorithm×3 seed 100–102×3 anchor, mỗi lượt 20k bước; chọn hyperparameter bằng mean
+validation trên ba anchor, không test. Cấu hình chọn PPO lr 3e−4/clip 0,2; DQN/DDQN3 lr
+5e−4/gamma 0,90, MLP 128×128. Lưới nhỏ và tuning ngắn là giới hạn.
+Bảng 2. Thông số cấu hình, nguồn trong repo và tác động lên thí nghiệm.
+
+  Định nghĩa và đơn vị         Giá trị base / các mức             Lấy từ đâu          Đổi thông số làm thay đổi gì
+
+                                base washington127,                                   Thay số lựa chọn/mask và tốc
+   Node: tên, sức chứa                                         calibration.json;
+                             kolkata27, hanoi27, perth7,                               độ/chất lượng; sức chứa cố
+         (qubit)                                             configs/official.json
+                                 lagos7; 3/5/10 node                                          định theo tên
+
+                                                                                        Lọc tập mạch đủ sức chứa;
+                                                               env.max_width;
+  Width: số qubit mạch         base ≤27; mức ≤7/16/50                                   không sinh sức chứa ngẫu
+                                                                 pool.width
+                                                                                                  nhiên
+
+                                                                                        Thay chiều dài episode và
+ Task: một mạch cần đặt      60/episode; 20/120/300/600           env.n_tasks
+                                                                                            tích tụ hàng đợi
+
+                                                               env.arrival_rate;
+                                                                                      Thay độ tải; mean interarrival
+      Arrival: task/s        Poisson 0,2; 0,05/0,1/0,5/1         exponential
+                                                                                                base=5 s
+                                                                 interarrival
+
+                               1024; không quét trong                                   Nhân runtime; không phải
+   Shots: số lần đo/task                                           env.shots
+                                       ladder                                              step hoặc số task
+
+
+
+
+                                                     Trang 7
+NT409 • Project 6
+
+
+  Định nghĩa và đơn vị        Giá trị base / các mức            Lấy từ đâu         Đổi thông số làm thay đổi gì
+
+                                                          train.timesteps;
+  Environment step: lần                                                             Đổi budget tương tác; retry
+                            base 100.000; 20k/50k/300k run_meta.actual_time
+     gọi chọn node                                                                         cũng là step
+                                                                steps
+
+                            0–9 bộ chính; tuning 100–          official.py;          10 lần train; không phải
+ Training seed: RNG học
+                                       102                tuning_selection.json           workload seed
+
+                             test 30000–30199; curve             eval config;
+  Workload seed: danh                                                              Ghép cặp cùng input nhưng
+                              val5000–5019; baseline          report.py; hashes
+   sách mạch/arrival                                                                queue theo từng policy
+                                   val5000–5099                    review
+
+                                                                                   Đổi mục tiêu; không so raw
+  β: trọng số thời gian,                                      official env; beta
+                             base1; bổ sung DQN0,5/2                               score khác β như cùng mục
+       không đơn vị                                                protocol
+                                                                                              tiêu
+
+                                                               selected_config/
+   γ: hệ số chiết khấu       0,90 cả ba chính; pilot                                Đổi return train, không đổi
+                                                              tuning_selection;
+    reward tương lai        DQN0,90/0,95/0,99, 3 seed                              score test; chọn từ validation
+                                                                pilot protocol
+
+ F: proxy tích không lỗi,     Tính từng task-node từ       calibration.json +      Thay lỗi/counts làm thay chất
+      không đơn vị              counts/lỗi median             QCloudSim             lượng; không state fidelity
+
+                              (0,1] trên feasible,0 nếu    QCloudSim._prep;        So chất lượng tương đối cùng
+  f_rel: F/max F khả thi
+                                        không               tính log space           task; có thể cao khi F nhỏ
+
+                                                                 GRID;             Tăng giá thời gian trong hành
+ m: hệ số thời gian tuned   {1;1,5;2;3;4;6}; base chọn3    baseline_selection      động, không thay reward báo
+                                                             của từng case                      cáo
+
+                                                                 GRID;
+                              {0;0,25;0,5;1;2}; base                                Phạt chiếm node lâu; chọn
+    λ: giá exec tuned                                      baseline_selection
+                                      chọn0                                          cùng m trên validation
+                                                             của từng case
+
+  t_max: thang thời gian                                  env.t_max; không có Mẫu số cost; không deadline;
+                                120, mọi case chính
+           (s)                                                hồ sơ tuning        T>120 vẫn bị phạt
+
+       Retry: giới                                             official env;        Ảnh hưởng step, clock và
+                                 5;1×(1+0,1κ);1 s
+    hạn/penalty/delay                                         QCloudSim.step         score nếu không mask
+
+
+
+Cách phân biệt điều kiện tải và ngân sách học
+     Base gồm năm hồ sơ node cố định: Washington 127 qubit, Kolkata và Hanoi 27 qubit, Perth
+và Lagos 7 qubit. Width ≤27 giới hạn số qubit mạch được lấy mẫu. Ví dụ mạch 20 qubit có thể
+được giao Washington, Kolkata hoặc Hanoi nếu thỏa điều kiện dữ liệu; Perth và Lagos bị mask.
+Tên backend là hồ sơ tài nguyên, còn năm node là lựa chọn cấu hình tham chiếu.
+      Một task là một mạch cần đặt; một episode là một chuỗi task cho tới khi reset simulator.
+Base đặt 60 task mỗi episode. Với rate 0,2 task/s, khoảng cách đến trung bình là 5 s. Rate 0,5 cho
+khoảng cách trung bình 2 s. Arrival được sinh theo mô hình Poisson qua khoảng cách exponential
+nên từng khoảng có thể dài hoặc ngắn hơn trung bình.
+     1024 shots/task nghĩa là một nghìn không trăm hai mươi tư lần lặp thực thi và đo của mạch.
+100 000 bước train nghĩa là một trăm nghìn lần gọi env.step(action). Một lần chọn node sai vẫn
+tốn một bước retry. Với mask và không retry, 10 bước đặt 10 task; 100 bước đặt 100 task, tương
+
+
+                                                    Trang 8
+NT409 • Project 6
+
+
+ứng một episode 60 task và 40 task của episode tiếp theo. Trong simulator, shots đi vào runtime
+mô hình; vòng train không gọi Aer 1024 lần cho từng task.
+      60 task, 1024 shots và ngân sách 100 000 bước là các mức tham chiếu cấu hình của nhóm.
+Vai trò của chúng là xác định độ dài chuỗi quyết định, khối lượng thực thi mỗi task và số tương tác
+để học. Thí nghiệm quét task và budget khảo sát độ nhạy quanh mức tham chiếu; chưa có bằng
+chứng rằng các mức base là tối ưu. 600 task với cùng rate kéo dài episode, còn tăng rate làm task
+đến dồn hơn.
+
+β điều chỉnh mục tiêu còn γ điều chỉnh quá trình học
+                                            H −1
+                                       G t = ∑ γ k r t +k (10)
+                                            k=0
+
+      Gt minh họa return chiết khấu hữu hạn mà agent hướng tới, H là số bước còn lại. Khi γ =
+0,90, reward sau 10 bước có trọng số khoảng 0,349; khi γ = 0,99, trọng số khoảng 0,904. γ lớn
+tăng ảnh hưởng reward ở các quyết định xa hơn. β trong (7) tăng mức phạt thời gian của từng task.
+Tăng β thay mục tiêu đánh giá; đổi γ vẫn giữ công thức score test. Kết quả gamma ở mục 6.2 là
+phép đánh giá riêng trên ba training seed.
+
+Các siêu tham số học đã chọn trên validation
+      Mạng MLP có hai tầng 128 neuron. Learning rate quyết định độ lớn cập nhật trọng số, chọn
+3 × 10−4 cho PPO và 5 × 10−4 cho DQN/DDQN3. PPO thu rollout 400 bước, chia minibatch 200 và
+dùng clip 0,2 trong mục tiêu cập nhật. DQN có replay buffer để lấy lại tương tác quá khứ và target
+network tạo mục tiêu học. Một optimizer update có thể dùng nhiều transition; số bước tương tác
+không phải số lần cập nhật mạng. Các giá trị được chọn bằng đợt tuning 108 lượt nêu trên, nên kết
+luận chỉ áp dụng cho ngân sách và lưới đã thử.
+
+
+
+
+                                             Trang 9
+NT409 • Project 6
+
+
+Các thuật ngữ cần dùng khi đọc kết quả
+
+Thuật ngữ                                                 Nghĩa trong đồ án
+
+                        CLOPS (Circuit Layer Operations per Second) đếm lớp QV mỗi giây trong một
+                        benchmark có overhead [11]. D1CPS đếm lớp độ sâu một mỗi giây và được dùng cho
+CLOPS; D1CPS
+                        runtime [2]. Repo kế thừa phép nhân 19,95 từ QSimPy [12]; nguồn code đã kiểm, tính
+                        chuyển giao vật lý vẫn là giả định mô hình.
+
+                        Quantum Volume là một thước đo khả năng thực hiện mạch benchmark. Nó khác số
+QV                      qubit và khác thông lượng CLOPS. QV có trong hồ sơ calibration nhưng không xuất
+                        hiện trực tiếp trong công thức reward.
+
+                        T2 là thời gian đặc trưng mất kết hợp pha, ghi theo microsecond. Lỗi cổng và lỗi đọc là
+T2; lỗi cổng; lỗi đọc   các xác suất. T2 có trong observation; proxy F hiện tại chỉ tích các lỗi cổng và đọc,
+                        không có hạng suy giảm T2 riêng.
+
+                      q_len đếm task chưa hoàn thành, gồm cả đang chạy và đang chờ. Feasible chỉ node đủ
+q_len; feasible; mask sức chứa và có dữ liệu mạch phù hợp. Mask loại action không khả thi khỏi tập chọn của
+                      agent.
+
+                        Mean là trung bình. SD là độ lệch chuẩn, mô tả phân tán của mẫu. CI là confidence
+Mean; SD; CI            interval, khoảng tin cậy của đại lượng ước lượng; cách lấy mẫu lại quyết định nguồn
+                        bất định được thể hiện.
+
+                        Inference là dùng model đã học để chọn node. Checkpoint là trạng thái model đã lưu để
+Inference; checkpoint
+                        nạp lại. Đánh giá checkpoint không huấn luyện thêm.
+
+                        Aer là bộ mô phỏng mạch lượng tử của Qiskit. ISA chỉ mạch sau biến đổi về tập
+Aer; ISA; MPS           lệnh/ánh xạ của backend. MPS là Matrix Product State, một biểu diễn trạng thái khác
+                        density matrix; bộ kiểm chứng báo cáo ở đây dùng density matrix.
+
+
+
+4. Giao thức và cách đọc thống kê
+      Luồng logic một case: lấy pool train/val/test theo split → sinh workload từ seed và
+fingerprint → dựng observation/mask → policy chọn node → cập nhật FIFO/reward → lặp tương
+tác và cập nhật model trong train → ghi curve validation định kỳ → lưu checkpoint cuối → chọn
+và khóa baseline bằng 100 workload validation → test checkpoint và baseline trên cùng 200
+workload → ghép khóa (case,policy,training seed,workload seed) → tính metric và so sánh.
+Không chọn checkpoint tốt nhất theo test. Learning curve dùng 20 workload validation 5000–
+5019, đường baseline trên hình cũng dùng đúng 20 workload này. Việc chọn baseline dùng 100
+workload 5000–5099 là bước riêng.
+      Trong code bộ chính, mỗi model được đánh giá test sau train; bước chọn baseline bằng
+validation được thực hiện trong report.py. File baseline_selection.json được ghi sau khi đánh giá
+baseline test. Việc chọn ứng viên trong code dùng mean validation, nhưng artifact này chưa chứng
+minh một quy trình mù với test. Test đã được xem trong phát triển. Nhánh OOD 0,4 bổ sung lưu
+lựa chọn trước đánh giá test.
+
+
+
+
+                                                   Trang 10
+NT409 • Project 6
+
+
+Trung bình được tính qua model và workload
+
+                                                       (                    )
+                                                  10            200
+                                           1      1
+                                      J́ = ∑         ∑J                         (11)
+                                          10 s=1 200 w=1 s , w
+
+     Js,w là score của một episode test dùng model từ training seed s và workload w. Mỗi model
+được chấm trên 200 workload, rồi lấy trung bình 10 mean của model. Vì số workload bằng nhau,
+kết quả cũng bằng tổng 2000 ô chia 2000. SD giữa training seed được tính trên 10 mean của
+model. Heuristic cố định được chấm trên cùng 200 workload và có biến động giữa workload.
+     Mỗi metric được tính trung bình riêng: mean_T lấy trên các T, mean_F lấy trên các F, không
+cộng chung thời gian và chất lượng rồi chia số cột. Score được tính từ reward từng task trước khi
+tổng hợp. Do cost log1p phi tuyến, lấy cost của mean_T thường khác mean cost; không thể tái
+dựng chính xác score chỉ bằng các cột mean_T và mean_f_rel.
+      Training seed 0–9 quy định 10 lần học, ảnh hưởng khởi tạo và lấy mẫu. Workload seed
+30000–30199 quy định 200 chuỗi task và arrival. Dãy số seed là quy ước tái lập của nhóm; seed
+lớn hơn không biểu diễn tải nặng hơn. Pool train/validation/test được tách theo cặp họ mạch–độ
+rộng trong dữ liệu trước khi tạo workload.
+                            Δ s , w =J sD, wR L − J bwa s e l i n e , H 0 : E s [ Δ́ s ) =0 (12)
+
+      Ghép cặp nghĩa là trừ score DRL và baseline trên đúng cùng workload w. H 0 trong (12) đặt
+mean chênh lệch theo training seed bằng 0 trên bộ workload đã cố định. Kiểm định t đo chênh lệch
+theo đơn vị sai số chuẩn. Holm hiệu chỉnh p-value cho nhiều phép so để kiểm soát xác suất có ít
+nhất một lần bác bỏ sai trong họ kiểm định. Thắng hoặc thua cần cả dấu Δ và p_Holm < 0,05. Với
+các trường hợp khác, nhãn là “chưa bác bỏ H0”.
+      Họ chính có 63 phép so vì có 21 case × 3 DRL, mỗi phép so dùng baseline đã chọn của case
+đó. Nếu bỏ hiệu chỉnh khi xét nhiều phép so, nguy cơ có kết quả dương giả tăng. p-value không
+biểu diễn mức cải thiện; độ lớn cải thiện nằm ở Δ score. Chưa bác bỏ H 0 cũng không chứng minh
+hai policy tương đương.
+      CI 95% chính dùng crossed bootstrap, lấy mẫu lại cả training seed và workload ghép cặp.
+Các CI chưa hiệu chỉnh đa so sánh. T-test dùng 10 trung bình chênh lệch theo training seed, có
+điều kiện trên 200 workload test cố định; p-value được hiệu chỉnh Holm trong đúng họ so sánh. Vì
+phạm vi bất định và hiệu chỉnh khác nhau, CI loại 0 và p_Holm ≥ 0,05 có thể cùng xuất hiện. CI
+gamma chỉ resample workload và điều kiện trên ba checkpoint mỗi mức đã tham gia chọn gamma.
+Test đã được xem trong phát triển; đây là phân tích hồi cứu, không phải xác nhận trên tập test hoàn
+toàn chưa từng xem.
+
+Ngân sách train và cách tính thời gian
+                                      108 × 20 000
+                           65.10+                  =67.26 triệu bước (13)
+                                          106
+      630 lượt chính bằng 21 case × 3 DRL × 10 training seed. Tổng 65,10 triệu bước gồm 18 case
+ở 100 000 bước, một case 20 000, một case 50 000 và một case 300 000, mỗi case có 30 model.
+Tuning thêm 108 lượt × 20 000 bước = 2,16 triệu. Tổng hai phần bằng 67,26 triệu bước. Các lượt
+beta, ablation và pilot gamma được tính riêng.
+     50 826,7 s, tương đương 14,12 giờ, là tổng train_seconds của 630 lượt chính cộng dồn qua
+từng worker. Nó gồm validation định kỳ và lưu model theo đoạn đo của runner. Thời gian từ lúc
+
+
+                                                       Trang 11
+NT409 • Project 6
+
+
+bắt đầu tới khi pipeline xong còn phụ thuộc chạy song song, đánh giá test, tuning, Aer và gián
+đoạn. Các đoạn đo thời gian ở runner bổ sung có phạm vi khác, nên cần đối chiếu trước khi so tốc
+độ train.
+
+5. Kết quả tổng trước khi phân tích từng câu hỏi
+      Đọc tên case: width_w… đổi giới hạn qubit của mạch; nodes_n… đổi số node; tasks_t… đổi
+số task/episode; rate_r… đổi task/s; steps_s… đổi ngân sách train. Case int_ thay đồng thời tài
+nguyên và tải. Hai case reward đổi hàm mục tiêu, nên chỉ so policy trong cùng hàng. Các giá trị cụ
+thể và đơn vị ở Bảng 2.
+Bảng 3A. Score trung bình của 15 policy cố định, phần 1/4.
+Các bảng 3A–3D có cùng thứ tự 21 case. * đánh dấu mean cao nhất trong toàn bộ 15 policy của
+một case; đây là so sánh mô tả.
+
+      Case              Random            RoundRobin           DRLQ_GW               Fastest
+
+       base              0,3614              0,3461              -0,2360             0,5652
+
+    width_w07            0,8138              0,8126              0,8578              0,8600
+
+    width_w16            0,6736              0,6678              0,5980              0,8704
+
+    width_w50           -1,3674              -1,0340             -4,0646             -0,7891
+
+    nodes_n3             0,1137              0,0868              -2,0137             0,4783
+
+    nodes_n10            0,4711              0,4879              0,4950              0,3325
+
+    tasks_t20            0,4377              0,4459              -0,0696             0,7331
+
+    tasks_t120           0,2907              0,2418              -0,2836             0,4005
+
+    tasks_t300           0,1644              0,0376              -0,3114             0,0508
+
+    tasks_t600           0,0189              -0,1755             -0,3510             -0,3407
+
+    rate_r0.05           0,5206              0,5226              0,4101              0,8562
+
+     rate_r0.1           0,4713              0,4748              0,3319              0,7987
+
+     rate_r0.5           0,1637              0,1625              -1,9486             0,2679
+
+     rate_r1.0           0,0434              0,0387              -2,3210             0,1761
+
+    steps_s20k           0,3614              0,3461              -0,2360             0,5652
+
+    steps_s50k           0,3614              0,3461              -0,2360             0,5652
+
+   steps_s300k           0,3614              0,3461              -0,2360             0,5652
+
+  int_wide_busy         -2,7543              -2,6215             -5,8207             -2,2184
+
+   int_overload         -1,4687              -1,4497             -4,2486             -1,4025
+
+  reward_legacy          0,4285              0,4169              -0,2043             0,6225
+
+  reward_linear          0,3700              0,3411              -0,2113             0,5891
+
+
+
+
+                                            Trang 12
+NT409 • Project 6
+
+
+Bảng 3B. Score trung bình của 15 policy cố định, phần 2/4.
+Các bảng 3A–3D có cùng thứ tự 21 case. * đánh dấu mean cao nhất trong toàn bộ 15 policy của
+một case; đây là so sánh mô tả.
+
+Case                            BestF              GWait        LeastQ            GFlow
+
+base                           0,3782              0,6576       0,6525            0,6896
+
+width_w07                      0,9820              0,8162       0,8162            0,8182
+
+width_w16                      0,8909              0,8153       0,8152            0,8407
+
+width_w50                      -0,7563             -0,7761      -0,7765           -0,7713
+
+nodes_n3                       0,2270              0,5469       0,5120            0,5460
+
+nodes_n10                      0,3782              0,5732       0,5732            0,5756
+
+tasks_t20                      0,6814              0,6652       0,6593            0,7058
+
+tasks_t120                     0,0734              0,6578       0,6525            0,6878
+
+tasks_t300                     -0,5411             0,6545       0,6496            0,6842
+
+tasks_t600                     -1,1939             0,6529       0,6473            0,6798
+
+rate_r0.05                     0,8833              0,7962       0,7963            0,8185
+
+rate_r0.1                      0,7857              0,7323       0,7315            0,7689
+
+rate_r0.5                      -0,0680             0,4802       0,4436            0,4602
+
+rate_r1.0                      -0,2003             0,3346       0,2627            0,3173
+
+steps_s20k                     0,3782              0,6576       0,6525            0,6896
+
+steps_s50k                     0,3782              0,6576       0,6525            0,6896
+
+steps_s300k                    0,3782              0,6576       0,6525            0,6896
+
+int_wide_busy                  -2,1308             -1,6266      -1,6355           -1,6322
+
+int_overload                   -2,6057             -0,8053      -0,8886           -0,8287
+
+reward_legacy                  0,4699              0,6832       0,6781            0,7149
+
+reward_linear                  0,4012              0,6830       0,6778            0,7149
+
+
+
+
+                                               Trang 13
+NT409 • Project 6
+
+
+Bảng 3C. Score trung bình của 15 policy cố định, phần 3/4.
+Các bảng 3A–3D có cùng thứ tự 21 case. * đánh dấu mean cao nhất trong toàn bộ 15 policy của
+một case; đây là so sánh mô tả.
+
+Case                          HQSpeed             HFQueue      HERatio            GScore
+
+base                           0,6893              0,7329       0,7435            0,7522
+
+width_w07                      0,8005              0,8808       0,9289           0,9841 *
+
+width_w16                      0,8338              0,8537       0,8867           0,9297 *
+
+width_w50                      -0,7738             -0,7527      -0,7410          -0,7264 *
+
+nodes_n3                       0,5552              0,5139       0,5884            0,5774
+
+nodes_n10                      0,5708              0,7184       0,7819            0,8055
+
+tasks_t20                      0,7041              0,7722       0,7807           0,8111 *
+
+tasks_t120                     0,6881              0,7122       0,7307            0,7265
+
+tasks_t300                     0,6840              0,6864       0,7230            0,7088
+
+tasks_t600                     0,6795              0,6637      0,7151 *           0,6976
+
+rate_r0.05                     0,8091              0,8473       0,8737           0,9014 *
+
+rate_r0.1                      0,7632              0,8110       0,8339           0,8629 *
+
+rate_r0.5                      0,4746              0,5729       0,5638            0,5717
+
+rate_r1.0                      0,3326              0,4693       0,4647            0,4831
+
+steps_s20k                     0,6893              0,7329       0,7435            0,7522
+
+steps_s50k                     0,6893              0,7329       0,7435            0,7522
+
+steps_s300k                    0,6893              0,7329       0,7435            0,7522
+
+int_wide_busy                  -1,6271             -1,6463      -1,4263           -1,5391
+
+int_overload                   -0,8067             -0,5943     -0,4858 *          -0,6344
+
+reward_legacy                  0,7160              0,7611       0,7709            0,7812
+
+reward_linear                  0,7159              0,7585       0,7707            0,7801
+
+
+
+
+                                               Trang 14
+NT409 • Project 6
+
+
+Bảng 3D. Score trung bình của 15 policy cố định, phần 4/4.
+Các bảng 3A–3D có cùng thứ tự 21 case. * đánh dấu mean cao nhất trong toàn bộ 15 policy của
+một case; đây là so sánh mô tả.
+
+Case                                PPO                       DQN             DDQN3
+
+base                               0,7541                    0,7625 *          0,7591
+
+width_w07                          0,9803                    0,9788            0,9748
+
+width_w16                          0,9238                    0,9231            0,9247
+
+width_w50                         -0,7442                    -0,7435           -0,7389
+
+nodes_n3                           0,5836                    0,5915 *          0,5823
+
+nodes_n10                          0,7937                    0,8060 *          0,8044
+
+tasks_t20                          0,8051                    0,7983            0,7993
+
+tasks_t120                         0,7223                    0,7448 *          0,7350
+
+tasks_t300                         0,7012                    0,7275 *          0,7142
+
+tasks_t600                         0,6956                    0,7046            0,7047
+
+rate_r0.05                         0,8943                    0,8955            0,8972
+
+rate_r0.1                          0,8558                    0,8592            0,8588
+
+rate_r0.5                          0,5631                    0,5798           0,5802 *
+
+rate_r1.0                          0,4721                    0,4892 *          0,4875
+
+steps_s20k                         0,7367                    0,7565           0,7574 *
+
+steps_s50k                         0,7457                    0,7635 *          0,7608
+
+steps_s300k                        0,7561                    0,7649 *          0,7630
+
+int_wide_busy                    -1,3977 *                   -1,5669           -1,5418
+
+int_overload                      -0,6174                    -0,6097           -0,5881
+
+reward_legacy                      0,7842                    0,7965 *          0,7881
+
+reward_linear                      0,7850                    0,7949 *          0,7907
+
+
+Tên cột rút gọn: DRLQ_GW = DRLQ_GreedyWait; Fastest = FastestNode; BestF = BestFidelity;
+GWait = GreedyWait; LeastQ = LeastQueue; GFlow = GreedyFlow; HQSpeed =
+HybridQueueSpeed; HFQueue = HybridFidelityQueue; HERatio = HybridEfficiencyRatio;
+GScore = GreedyScore. int_wide_busy và int_overload là hai case interaction. Hai hàng reward
+dùng mục tiêu riêng; đọc chênh lệch giữa các policy trong cùng hàng.
+
+
+
+
+                                               Trang 15
+NT409 • Project 6
+
+
+5.1 So với đúng ba heuristic trong đề
+Bảng 4. Số case log1p có mean DRL cao hơn / thấp hơn / bằng ba heuristic của đề.
+
+DRL                       FastestNode                  LeastQueue                  BestFidelity
+
+PPO                         19 / 0 / 0                    19 / 0 / 0                 18 / 1 / 0
+
+DQN                         19 / 0 / 0                    19 / 0 / 0                 18 / 1 / 0
+
+DDQN3                       19 / 0 / 0                    19 / 0 / 0                 18 / 1 / 0
+
+
+      Mỗi ô ghi số case cao hơn / thấp hơn / bằng. Hai case reward còn lại có kết quả 1 / 0 / 0 cho
+cả ba DRL trước từng heuristic; chúng được đọc riêng theo mục tiêu.
+     Trong 19 case dùng log1p, mỗi DRL có mean score cao hơn FastestNode ở 19/19 case,
+LeastQueue ở 19/19 case và BestFidelity ở 18/19 case. Ngoại lệ width_w07 có BestFidelity
+0,981981, PPO 0,980275, DQN 0,978784 và DDQN3 0,974822. Đây là đếm mô tả theo mean;
+chưa áp kiểm định từng cặp với ba heuristic gốc. Ở hai mục tiêu legacy_clip và linear, mỗi DRL
+đều có mean cao hơn ba luật ở case tương ứng.
+
+5.2 So với SelectedBaseline đã tinh chỉnh
+Bảng 5. Tổng hợp 63 phép so chính sau Holm 63; baseline chọn trên validation từng case.
+
+DRL                                 Thắng                       Thua               Chưa bác bỏ H0
+
+DDQN3                                    1                        6                       14
+
+DQN                                      2                        5                       14
+
+PPO                                      0                        11                      10
+
+
+      Kết quả 3/22/38 giữ nguyên. Một policy đứng đầu bảng 15 cố định vẫn có thể thấp hơn
+SelectedBaseline vì đối chứng này có thêm 30 cấu hình tuned. SelectedBaseline không lấy ứng
+viên tốt nhất trên test: tại interaction_overload ứng viên được chọn là HybridFidelityQueue mặc dù
+HybridEfficiencyRatio có test mean cao hơn. Không đổi baseline sau khi thấy ô test thuận lợi hơn.
+Bảng chi tiết63 dòng ghi tên ứng viên, m/lambda nếu áp dụng, mean, delta, CI và p_Holm tại Phụ
+lục A.
+
+6. Phân tích theo câu hỏi
+      Score cao hơn là tốt hơn theo mục tiêu đã chọn. T, W và e thấp hơn lần lượt nghĩa là hoàn
+thành sớm hơn, chờ ít hơn và runtime ngắn hơn. F và f_rel cao hơn biểu thị proxy chất lượng tốt
+hơn theo hai thang khác nhau. Một policy có thể giảm T nhưng giảm f_rel nhiều đến mức score
+thấp hơn; cần đọc cùng các cột thay vì dùng một chỉ số để kết luận.
+
+
+
+
+                                               Trang 16
+NT409 • Project 6
+
+
+6.1 Base score gần nhau có cùng đánh đổi không
+Bảng 6. Base: phân rã thời gian và chất lượng; T/W/e tính bằng giây mô phỏng.
+
+Policy                      Score         T (s)       W (s)         e (s)         F      f_rel
+
+BestFidelity                0,3782      71,8599      65,2035       6,6564       0,3884   1,0000
+
+DDQN3                       0,7591      16,1227       9,2048       6,9180       0,3687   0,9237
+
+DQN                         0,7625      15,1690       8,1777       6,9913       0,3676   0,9191
+
+GreedyFlow                  0,6896       9,3241       1,9664       7,3577       0,3412   0,7926
+
+PPO                         0,7541      16,1353       9,2283       6,9070       0,3698   0,9191
+
+SelectedBaseline            0,7630      12,0738       5,0507       7,0231       0,3670   0,8930
+
+
+      DQN score 0,762462 gần SelectedBaseline 0,762967 nhưng T 15,169007 s so với 12,073814
+s; f_rel 0,919093 so với 0,893005. Đây là đánh đổi chất lượng tương đối lấy thời gian, không phải
+cùng hành vi. GreedyFlow nhanh hơn (T 9,324065) nhưng f_rel 0,792639 nên score thấp hơn;
+BestFidelity giữ f_rel 1 song wait 65,203475 s làm score chỉ 0,378224. F tuyệt đối của DQN
+0,367570 và baseline0,367038 cũng nhắc rằng tăng f_rel không thể diễn giải trực tiếp thành tăng
+mạnh fidelity trạng thái.
+
+6.2 tasks_t600 chậm do chờ hay do thực thi
+Bảng 7. tasks_t600, bộ chính10 seed. Nguồn metrics_from_raw.csv.
+
+Policy                      Score         T (s)       W (s)         e (s)         F      f_rel
+
+DDQN3                       0,7047      20,4959      13,4640       7,0319       0,3675   0,9042
+
+DQN                         0,7046      19,7082      12,6756       7,0325       0,3628   0,8985
+
+GreedyFlow                  0,6798       9,7477       2,2902       7,4575       0,3432   0,7871
+
+PPO                         0,6956      16,8415       9,9183       6,9232       0,3492   0,8633
+
+SelectedBaseline            0,7346      11,0455       3,7914       7,2541       0,3637   0,8549
+
+
+      DQN mean wait 12,675629 s và exec 7,032534 s, trong khi baseline wait 3,791443 s và exec
+7,254069 s. Chênh T chủ yếu nằm ở queue trong giao thức này; không đủ cơ sở đổ cho QPU thực
+thi chậm. Đây là tương quan của hai quỹ đạo policy, không phải counterfactual cùng hàng đợi.
+Gamma bổ sung kiểm tra một giả thuyết về return dài hạn, nhưng không khẳng định đó là nguyên
+nhân duy nhất.
+      Bộ chính DQN tại tasks_t600 dùng γ = 0,90 và mean score 0,704626 qua 10 model. Nghiên
+cứu gamma bổ sung dùng ba seed 0–2 cho mỗi mức 0,90 / 0,95 / 0,99, chọn 0,99 trên validation
+rồi đánh giá test. Mean của γ = 0,90 trên ba model là 0,719555 và của γ = 0,99 là 0,702939. Dữ
+liệu ba seed và dữ liệu bộ chính có mẫu model khác nhau nên cần ghi rõ phạm vi.
+     Tăng γ lên 0,99 giảm wait 6,076921 s, tăng exec 1,872664 s và giảm T 4,204257 s. f_rel
+giảm 0,058339, score giảm 0,016617 và chỉ 1/3 seed tăng score. CI lấy mẫu lại workload, giữ cố
+
+
+
+                                              Trang 17
+NT409 • Project 6
+
+
+định ba checkpoint ở mỗi mức gamma; các checkpoint này đã tham gia chọn gamma trên
+validation. Phép đánh giá này thuộc nghiên cứu bổ sung ngoài Holm63.
+
+6.3 Rate 0,5 lợi thế cục bộ trước baseline mạnh
+Bảng 8. Score tại rate 0,5 và chênh lệch so với SelectedBaseline.
+
+DRL            Score BL      Score DRL        Δ score                  CI 95%            p Holm63
+
+PPO             0,5724         0,5631         -0,0093             [-0,0133; -0,0054]         0,0172
+
+DQN             0,5724         0,5798         0,0074                [0,0052; 0,0098]         0,0021
+
+DDQN3           0,5724         0,5802         0,0079                [0,0050; 0,0105]         0,0115
+
+
+     DQN và DDQN3 thắng sau Holm 63 với delta khoảng 0,00742 và 0,00785. T DQN
+33,239380 s, DDQN3 33,830888 s, baseline33,533609 s: điểm tăng nhỏ không đồng nghĩa cả hai
+đều nhanh hơn baseline. Đây là vùng tải cụ thể, không mở rộng thành kết luận thắng mọi mức rate.
+Rate 0,5 train riêng khác OOD0,4 dùng model base 0,2.
+
+6.4 OOD0,4 baseline frozen và retuned có đổi kết luận
+Bảng 9. Model base đánh giá tại rate 0,4. F là FrozenBase, R là Retuned04; p đã qua Holm6.
+
+DRL             BL          Δ score                          CI 95%                    p Holm6
+
+PPO              F          -0,00532                   [-0,01526; 0,00496]              0,4376
+
+PPO              R          -0,03711                [-0,04709; -0,02700]               7,72e-05
+
+DQN              F          0,03894                     [0,03424; 0,04365]             4,00e-10
+
+DQN              R          0,00715                     [0,00444; 0,00959]             3,84e-04
+
+DDQN3            F          0,03387                     [0,02900; 0,03895]             2,35e-08
+
+DDQN3            R          0,00208                    [-0,00115; 0,00547]              0,4376
+
+
+       Out-of-distribution (OOD) nghĩa là thay điều kiện đánh giá so với train. Giữ30 model base;
+FrozenBase giữ m3/lambda0; Retuned04 chọn lại m1/lambda2 bằng 100 workload validation ở
+0,4, trước test. Frozen mean 0,579082, retuned0,610870. DQN thắng cả frozen (delta 0,038938) và
+retuned (0,007150, p_Holm6=0,000384). DDQN3 thắng frozen nhưng chưa bác bỏ trước retuned
+(delta 0,002078, p0,437551); PPO thua retuned. Không chọn max test và không dùng Holm 63 cho
+bảng này. Các OOD khác gồm rate 0,05, task×2, wider, bursty, drift lỗi×2 và slowdown node;
+bảng dài được giữ trong repo. Không suy một shift thuận lợi thành robustness tổng quát.
+
+6.5 Width7/50 giới hạn sức chứa thay đổi ý nghĩa chọn node
+      Ở width7, mọi node base có đủ sức chứa và thời gian nhỏ; BestFidelity đã là đối chứng mạnh
+theo mean như bảng 4. Khi width50, task>27 chỉ còn washington127 khả thi ở cấu hình base, làm
+nghẽn tài nguyên không thể giải bằng policy chọn trong nhiều node. Mean T của DQN
+679,376338 s và baseline679,523213 s gần nhau; score vẫn khác do những task còn có lựa chọn và
+chất lượng tương đối. Không kết luận mọi task width50 đều chỉ có một node; workload có hỗn hợp
+
+
+
+                                                 Trang 18
+NT409 • Project 6
+
+
+width≤50. Interaction wide_busy thêm một node 127 nên là cấu hình khác, không phải hiệu ứng
+width đơn độc.
+
+6.6 Agent dùng đặc trưng nào
+     Permutation importance thay thông tin theo nhóm trên model đóng băng, đo giảm score;
+agreement đo mức trùng action tại trạng thái agent. Đây là chẩn đoán hành vi, chưa là quan hệ
+nhân quả hoặc chứng minh agent sao chép một heuristic. Các feature dư thừa và nhiễu có thể tạo
+observation ngoài phân phối.
+Bảng 10. Retraining ablation của DQN tại base. Δ là biến thể trừ full; p đã qua Holm2.
+
+Biến thể                       Δ score                      CI 95%                       p Holm2
+
+Bỏ queue                      -0,04479                [-0,05077; -0,03881]               1,67e-08
+
+Bỏ estimates                  -0,00282                [-0,00658; 0,00059]                0,1613
+
+
+     Retraining từ đầu khi bỏ queue làm giảm score 0,044792 sau Holm 2; bỏ estimates giảm
+0,002824 nhưng chưa bác bỏ H0. Queue gồm wait/qlen; estimates gồm exec/f_rel. Giữ reward,
+mask, budget và seed; không phải chỉ xóa feature ở inference. Kết quả hỗ trợ vai trò nhóm queue
+cho DQN base; chưa chứng minh estimates vô ích, chưa tách từng feature hoặc node_static, và
+không áp sang PPO/DDQN3.
+
+6.7 Độ nhạy beta được báo cáo riêng
+      DQN beta 0,5/1/2 có mean T lần lượt 22,29/15,17/11,92 s và f_rel 0,95184/0,91909/0,89456:
+tăng trọng số thời gian đi cùng giảm T và chất lượng tương đối trong giao thức này. Hai mức mới
+có 10 seed/mức; beta 1 dùng lại main. Đây là mục tiêu khác nhau nên không so raw score xuyên
+beta; cả hai phép so với baseline tuned cùng beta đều chưa qua Holm 2 (p≈0,102754). Không gộp
+vào Holm 63, không suy sang PPO/DDQN3. Bảng nguồn beta và beta_metrics_separate.csv giữ
+trong repo.
+
+
+
+
+                                                Trang 19
+NT409 • Project 6
+
+
+6.8 Độ nhạy với giả định tốc độ
+      Bảng 11 dùng hai checkpoint DQN/DDQN3 (seed 0/1) và năm workload validation 5000–
+5004 cho mỗi case. SelectedBaseline giữ lựa chọn của case, không retune theo tốc độ. Hệ số nhân
+đồng loạt D1CPS của mọi node là 0,8/1/1,25; không đổi task/arrival hoặc lỗi cổng. Không train lại
+hoặc đánh giá test. Delta là score mean policy trừ baseline ở chính case và mức tốc độ đó; số 0 của
+baseline là chênh lệch tự so, không phải giá trị thiếu.
+Bảng 11. Speed sensitivity từ artifact cố định: score, delta cùng baseline tại cùng mức, và mean T (giây mô
+phỏng). Không có kiểm định/CI mới.
+Case              Hệ số     Policy                 Score mean       Δ so với BL       Mean T (s)
+                  tốc độ
+base              0,8       DDQN3                  0,607599         -0,008131         33,946045
+base              0,8       DQN                    0,611943         -0,003787         33,272720
+base              0,8       SelectedBaseline       0,615730         +0,000000         21,307926
+base              1         DDQN3                  0,704365         -0,002625         22,665647
+base              1         DQN                    0,708894         +0,001904         23,492710
+base              1         SelectedBaseline       0,706990         +0,000000         15,585895
+base              1,25      DDQN3                  0,776927         +0,000775         15,968977
+base              1,25      DQN                    0,784641         +0,008490         16,375020
+base              1,25      SelectedBaseline       0,776152         +0,000000         11,772790
+rate_r0.5         0,8       DDQN3                  0,440227         +0,012112         53,460877
+rate_r0.5         0,8       DQN                    0,437573         +0,009457         53,468232
+rate_r0.5         0,8       SelectedBaseline       0,428116         +0,000000         51,854752
+rate_r0.5         1         DDQN3                  0,536631         +0,015242         40,395001
+rate_r0.5         1         DQN                    0,534079         +0,012690         42,393221
+rate_r0.5         1         SelectedBaseline       0,521389         +0,000000         41,206207
+rate_r0.5         1,25      DDQN3                  0,615328         +0,009677         31,930980
+rate_r0.5         1,25      DQN                    0,616736         +0,011085         31,752870
+rate_r0.5         1,25      SelectedBaseline       0,605651         +0,000000         31,774076
+      Tại base, thứ hạng mean lần lượt là BL > DQN > DDQN3 (0,8), DQN > BL > DDQN3 (1)
+và DQN > DDQN3 > BL (1,25). Delta DQN đổi từ −0,003787 sang +0,001904 và +0,008490;
+DDQN3 từ −0,008131 sang −0,002625 và +0,000775. Như vậy cả dấu chênh lệch và thứ hạng có
+thay đổi trên subset này.
+     Tại rate 0,5, hai DRL đều có delta dương ở cả ba mức; DDQN3 đứng trên DQN tại 0,8 và 1,
+nhưng DQN đứng trên DDQN3 tại 1,25. Đây chỉ là thứ hạng theo mean, không phải thắng có ý
+nghĩa thống kê. Hai seed, năm workload validation đã dùng trong phát triển và phép nhân tốc độ
+đồng loạt không đủ suy robustness rộng, không khảo sát thay đổi tốc độ tương đối giữa node và
+không xác nhận tham số phần cứng.
+      Nguồn bảng: results_summary/finalization_20261118/speed_sensitivity/per_workload.csv và
+protocol.json;         bảng         chính          xác          cùng          script        ở
+results_summary/release_20261118/speed_sensitivity_release.csv. Runtime từng task-node đổi
+nghịch với hệ số tốc độ, nhưng queue và action cũng đổi, nên mean T hoặc mean F của episode
+không chỉ là phép nhân một hằng số.
+
+7. Aer mục đích, thiết lập, kết quả và giới hạn
+       Aer được dùng riêng để hỏi proxy tích không lỗi gần xác suất đầu ra trong cơ sở Z hay
+fidelity trạng thái đến mức nào; không dùng để tăng score scheduler. Bộ đã hoàn tất 360 cấu hình
+
+
+                                                Trang 20
+NT409 • Project 6
+
+
+Bell/GHZ logical 2–7 qubit trên Perth/Lagos/Nairobi, chain/star, optimization 0/2, seed 409–
+413,8192 shots, density_matrix. Z-success là tần suất00…0 hoặc11…1, không chứng nhận
+entanglement. MAE proxy layout/median so Z-success gộp360 lần lượt 0,01794/0,03963. Wilson
+CI chỉ gồm sai số lấy mẫu shots; kiểm hạng3 backend chỉ có tính khám phá.
+       Bộ bổ sung72 cấu hình logical 2–4 qubit so cùng ISA giữa proxy, Z-success có readout và
+squared Uhlmann state fidelity trước readout. Chain/star ở n2 là một mạch, nên bảng mô tả chính
+loại12 hàng trùng, còn60. MAE so Z-success: layout 0,010090, median 0,047801; so state
+fidelity:0,193907 và 0,188869. Các target khác nhau giải thích vì sao proxy gần success hơn
+fidelity; không dùng số60 cấu hình thay cho bộ360 khác phạm vi.
+Bảng 12. Probe tài nguyên mới, GHZ chain/FakePerth/opt0/seed 409/8192 shots, density_matrix một
+luồng. RAM là peak RSS cả process, thời gian chỉ transpile+simulation.
+
+Qubit logic    Qubit ISA     Qubit Aer       Thời gian (s)       Peak RSS (KiB)         Z-success
+
+2                   7            2              0,1374                186092             0,9424
+
+4                   7            4              0,1288                196356             0,8718
+
+7                   7            7              0,1239                196672             0,7285
+
+
+      Probe ghi nhận mạch ISA rộng 7 qubit nhưng Aer thực sự mô phỏng lần lượt 2/4/7 qubit
+hoạt động. Bộ kiểm chứng giới hạn ở mạch nhỏ để đo proxy, Z-success và fidelity trên cùng thiết
+lập noise. Density matrix có số phần tử tăng theo 4 n; với 27 qubit, riêng một ma trận số phức 128-
+bit đã cần 256 PiB. Vì vậy tên node 27/127 qubit không có nghĩa là mô phỏng được trạng thái đầy
+đủ ở độ rộng đó trên máy nhóm. Statevector hoặc MPS là hướng mở rộng cần giao thức riêng cho
+noise, tài nguyên và đại lượng đo. RAM probe là peak RSS toàn process; thời gian chỉ gồm
+transpile và simulation. Metadata, noise, phiên bản package và hash code được lưu trong
+aer_probe/benchmark.json. Aer vẫn là kiểm chứng độc lập, chưa được đưa vào reward scheduler.
+
+8. Giới hạn và kết luận
+      Các policy được so công bằng trong cùng simulator nhưng tính hiện thực bị giới hạn bởi
+runtime CLOPS, lỗi median, calibration tĩnh, đặc trưng transpile theo lớp và observation chưa
+chứng minh Markov đầy đủ. Thiếu nguồn gốc xác thực một số hằng số làm giới hạn giải thích mô
+hình, chưa phải bằng chứng metric bị tính sai. Test đã được xem trong phát triển; tuning nhỏ; kết
+quả bổ sung mang tính thăm dò. Không có QPU thật, thời gian cloud end-to-end hoặc ablation
+từng thành phần DDQN3.
+      Nhóm đã triển khai bài toán tuần tự, ba heuristic của đề cùng các đối chứng mở rộng, nhiều
+training seed và learning curve, held-out workload, độ phân tán, phân tích feature và OOD. Yêu
+cầu về ưu thế trước heuristic tinh chỉnh mới có bằng chứng ở một số điều kiện; cần phân biệt mức
+hoàn thành triển khai với mức mạnh của kết luận thực nghiệm. Về stack, QCloudSim là triển khai
+NumPy/Gymnasium riêng kế thừa ý tưởng và dataset QSimPy, thay engine SimPy/Broker; PPO
+dùng SB3-contrib, DQN/DDQN3 dùng PyTorch thay RLlib; curve được ghi CSV/Matplotlib thay
+TensorBoard. Triển khai riêng giúp thống nhất mask, workload và metric giữa các agent. Kết quả
+được gắn với QCloudSim và bộ code của nhóm, không được xem là tái hiện nguyên bản
+QSimPy/RLlib. Phụ lục C đối chiếu từng yêu cầu.
+     DRL có mean score cao hơn ba luật đơn mục tiêu trên phần lớn case log1p. Trước
+SelectedBaseline đã tinh chỉnh, bằng chứng thống kê trong bộ chính tập trung tại rate 0,5 cho
+
+                                             Trang 21
+NT409 • Project 6
+
+
+DQN/DDQN3, cùng một kết quả legacy khác mục tiêu. OOD 0,4 cho thấy chọn lại baseline trên
+validation làm giảm đáng kể lợi thế, còn phân rã wait/exec và ablation queue giúp giải thích hành
+vi. Đóng góp thực nghiệm hiện tại là xác định được điều kiện có lợi thế, điều kiện bị vượt qua và
+giới hạn sức chứa khi mạch rộng; kết quả cần được diễn giải trong phạm vi simulator và giao thức
+đã dùng.
+
+Tài liệu tham khảo
+[1] Nguyen, Usman, Buyya. QSimPy: A Learning-centric Simulation Framework for Quantum
+Cloud Resource Management. 2024. https://arxiv.org/html/2405.01021v1 ; dataset
+https://github.com/Cloudslab/qsimpy .
+[2] Nguyen, Usman, Buyya. DRLQ: A Deep Reinforcement Learning-based Task Placement for
+Quantum Cloud Computing. 2024. III-B (1),(2). https://arxiv.org/html/2407.02748v1 .
+[3] Nguyen, Usman, Buyya. QFOR: A Fidelity-aware Orchestrator for Quantum Computing
+Environments using Deep Reinforcement Learning. 2025. 3.3.1;5.2.
+https://arxiv.org/html/2508.04974v1 .
+[4] Schulman et al. Proximal Policy Optimization Algorithms. 2017.
+https://arxiv.org/abs/1707.06347 .
+[5] Stable-Baselines3 Contrib. Maskable PPO documentation, v2.9.2 đọc 17/11/2026. https://sb3-
+contrib.readthedocs.io/en/master/modules/ppo_mask.html .
+[6] Mnih et al. Human-level control through deep reinforcement learning. Nature2015.
+https://doi.org/10.1038/nature14236 .
+[7] van Hasselt, Guez, Silver. Deep Reinforcement Learning with Double Q-learning.
+https://arxiv.org/abs/1509.06461 .
+[8] Wang et al. Dueling Network Architectures for Deep Reinforcement Learning.
+https://arxiv.org/abs/1511.06581 .
+[9] NT409 Suggested Course Project Topics, Project6 trang5–6, bản đề PDF môn học2026. Bản
+lưu trên máy nhóm và SHA256 trong source_documents.json.
+[10] Artifact nhóm: configs/official.json; results/official/ladder; results_summary/;
+scripts/build_review_tables.py; scripts/analyze_post_submission.py;
+scripts/summarize_gamma_test.py. Bảng review và manifest:
+results_summary/review_20261117/.
+[11] Wack et al. Scale, Quality, and Speed: three key attributes to measure the performance of
+near-term quantum computers. arXiv:2110.14108v2, mục III.3 và Phụ lục VI.
+https://arxiv.org/abs/2110.14108v2 .
+[12] QSimPy source, commit a1b2b84f1c96ff1289be0ef2067a3779f656ac8f.
+qsimpy/resources/IBMQNode.py và QNode.py.
+https://github.com/qachub/qsimpy/tree/a1b2b84f1c96ff1289be0ef2067a3779f656ac8f . Snapshot
+và SHA tại results_summary/finalization_20261118/upstream_manifest.json; đối chiếu code, chưa
+chạy hai simulator.
+
+
+
+
+                                              Trang 22
+NT409 • Project 6
+
+
+Phụ lục A. Đối chứng chọn trên validation và độ phân tán
+Bảng A1 lấy baseline_selection.json của từng case, không tối đa test; m/λ để trống nếu ứng viên
+không thuộc tuned. p là p_Holm63, nhãn ở mức 0,05; CI95% chưa hiệu chỉnh. SD seed/workload
+có mẫu số như mục 4. Bảng mới được đối chiếu từ CSV raw bằng script dựng bảng, không cần
+train lại.
+Bảng A1a. Baseline được chọn trên validation và mean score test theo case.
+
+Case                                   Baseline                     m; λ                 Score
+
+base                              GreedyScoreTuned               3,00; 0,00              0,7630
+
+int_overload                     HybridFidelityQueue                 —                   -0,5943
+
+int_wide_busy                    HybridEfficiencyRatio               —                   -1,4263
+
+nodes_n10                         GreedyScoreTuned               2,00; 0,25              0,8184
+
+nodes_n3                         HybridEfficiencyRatio               —                   0,5884
+
+rate_r0.05                        GreedyScoreTuned               1,50; 2,00              0,9014
+
+rate_r0.1                         GreedyScoreTuned               2,00; 2,00              0,8644
+
+rate_r0.5                         GreedyScoreTuned               1,00; 2,00              0,5724
+
+rate_r1.0                         GreedyScoreTuned               1,00; 2,00              0,4869
+
+reward_legacy                     GreedyScoreTuned               1,00; 0,50              0,7810
+
+reward_linear                     GreedyScoreTuned               3,00; 0,50              0,7948
+
+steps_s20k                        GreedyScoreTuned               3,00; 0,00              0,7630
+
+steps_s300k                       GreedyScoreTuned               3,00; 0,00              0,7630
+
+steps_s50k                        GreedyScoreTuned               3,00; 0,00              0,7630
+
+tasks_t120                        GreedyScoreTuned               6,00; 0,50              0,7449
+
+tasks_t20                            GreedyScore                     —                   0,8111
+
+tasks_t300                        GreedyScoreTuned               6,00; 0,00              0,7406
+
+tasks_t600                        GreedyScoreTuned               6,00; 0,00              0,7346
+
+width_w07                            GreedyScore                     —                   0,9841
+
+width_w16                         GreedyScoreTuned               2,00; 0,00              0,9306
+
+width_w50                         GreedyScoreTuned               1,50; 1,00              -0,7256
+
+
+Bảng A1b. Chênh lệch DRL so với baseline của case. CI 95% chưa hiệu chỉnh; p đã qua Holm63.
+
+                                   Score
+Case                    DRL                   Δ score         CI 95%           p Holm63       Kết luận
+                                   DRL
+
+                                                                                             Chưa bác bỏ
+base                     PPO       0,7541     -0,0088     [-0,0142; -0,0049]    0,1054
+                                                                                                 H0
+
+
+
+
+                                               Trang 23
+NT409 • Project 6
+
+
+                            Score
+Case                DRL               Δ score         CI 95%           p Holm63    Kết luận
+                            DRL
+
+                                                                                  Chưa bác bỏ
+base                DQN     0,7625    -0,0005     [-0,0053; 0,0046]     1,0000
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+base                DDQN3   0,7591    -0,0038     [-0,0072; -0,0005]    0,4530
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+int_overload         PPO    -0,6174   -0,0232     [-0,1320; 0,0717]     1,0000
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+int_overload        DQN     -0,6097   -0,0155     [-0,0354; 0,0040]     1,0000
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+int_overload        DDQN3   -0,5881   0,0062      [-0,0243; 0,0333]     1,0000
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+int_wide_busy        PPO    -1,3977   0,0287      [-0,0125; 0,0604]     1,0000
+                                                                                      H0
+
+int_wide_busy       DQN     -1,5669   -0,1405     [-0,1704; -0,1101]   4,08e-04      Thua
+
+int_wide_busy       DDQN3   -1,5418   -0,1154     [-0,1409; -0,0914]   3,78e-04      Thua
+
+nodes_n10            PPO    0,7937    -0,0248     [-0,0301; -0,0200]   3,78e-04      Thua
+
+                                                                                  Chưa bác bỏ
+nodes_n10           DQN     0,8060    -0,0125     [-0,0193; -0,0064]    0,1778
+                                                                                      H0
+
+nodes_n10           DDQN3   0,8044    -0,0141     [-0,0198; -0,0088]    0,0329       Thua
+
+nodes_n3             PPO    0,5836    -0,0047     [-0,0065; -0,0030]    0,0172       Thua
+
+                                                                                  Chưa bác bỏ
+nodes_n3            DQN     0,5915    0,0032      [-0,0029; 0,0103]     1,0000
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+nodes_n3            DDQN3   0,5823    -0,0060     [-0,0098; -0,0026]    0,2898
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+rate_r0.05           PPO    0,8943    -0,0071     [-0,0114; -0,0036]    0,2702
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+rate_r0.05          DQN     0,8955    -0,0059     [-0,0090; -0,0030]    0,1896
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+rate_r0.05          DDQN3   0,8972    -0,0042     [-0,0075; -0,0017]    0,5204
+                                                                                      H0
+
+rate_r0.1            PPO    0,8558    -0,0086     [-0,0107; -0,0063]    0,0019       Thua
+
+                                                                                  Chưa bác bỏ
+rate_r0.1           DQN     0,8592    -0,0052     [-0,0094; -0,0020]    0,5204
+                                                                                      H0
+
+                                                                                  Chưa bác bỏ
+rate_r0.1           DDQN3   0,8588    -0,0056     [-0,0083; -0,0028]    0,1378
+                                                                                      H0
+
+rate_r0.5            PPO    0,5631    -0,0093     [-0,0133; -0,0054]    0,0172       Thua
+
+rate_r0.5           DQN     0,5798    0,0074      [0,0052; 0,0098]      0,0021      Thắng
+
+rate_r0.5           DDQN3   0,5802    0,0079      [0,0050; 0,0105]      0,0115      Thắng
+
+
+
+
+                                       Trang 24
+NT409 • Project 6
+
+
+                            Score
+Case                DRL              Δ score         CI 95%           p Holm63    Kết luận
+                            DRL
+
+                                                                                 Chưa bác bỏ
+rate_r1.0            PPO    0,4721   -0,0148     [-0,0243; -0,0066]    0,2702
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+rate_r1.0           DQN     0,4892   0,0023      [-0,0004; 0,0050]     1,0000
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+rate_r1.0           DDQN3   0,4875   0,0006      [-0,0020; 0,0028]     1,0000
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+reward_legacy        PPO    0,7842   0,0033      [-0,0029; 0,0079]     1,0000
+                                                                                     H0
+
+reward_legacy       DQN     0,7965   0,0156      [0,0086; 0,0223]      0,0427      Thắng
+
+                                                                                 Chưa bác bỏ
+reward_legacy       DDQN3   0,7881   0,0072      [0,0032; 0,0108]      0,1086
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+reward_linear        PPO    0,7850   -0,0098     [-0,0167; -0,0052]    0,2702
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+reward_linear       DQN     0,7949   0,0001      [-0,0027; 0,0032]     1,0000
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+reward_linear       DDQN3   0,7907   -0,0041     [-0,0070; -0,0010]    0,2971
+                                                                                     H0
+
+steps_s20k           PPO    0,7367   -0,0262     [-0,0323; -0,0197]   9,24e-04      Thua
+
+                                                                                 Chưa bác bỏ
+steps_s20k          DQN     0,7565   -0,0065     [-0,0121; -0,0011]    0,6647
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+steps_s20k          DDQN3   0,7574   -0,0055     [-0,0086; -0,0023]    0,0646
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+steps_s300k          PPO    0,7561   -0,0068     [-0,0129; -0,0024]    0,5204
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+steps_s300k         DQN     0,7649   0,0019      [-0,0041; 0,0078]     1,0000
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+steps_s300k         DDQN3   0,7630   0,0001      [-0,0035; 0,0037]     1,0000
+                                                                                     H0
+
+steps_s50k           PPO    0,7457   -0,0172     [-0,0246; -0,0110]    0,0304       Thua
+
+                                                                                 Chưa bác bỏ
+steps_s50k          DQN     0,7635   0,0005      [-0,0027; 0,0043]     1,0000
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+steps_s50k          DDQN3   0,7608   -0,0022     [-0,0046; 0,0003]     0,2702
+                                                                                     H0
+
+tasks_t120           PPO    0,7223   -0,0227     [-0,0282; -0,0163]    0,0010       Thua
+
+                                                                                 Chưa bác bỏ
+tasks_t120          DQN     0,7448   -0,0001     [-0,0048; 0,0044]     1,0000
+                                                                                     H0
+
+                                                                                 Chưa bác bỏ
+tasks_t120          DDQN3   0,7350   -0,0099     [-0,0169; -0,0033]    0,3115
+                                                                                     H0
+
+tasks_t20            PPO    0,8051   -0,0060     [-0,0087; -0,0038]    0,0115       Thua
+
+
+
+                                      Trang 25
+NT409 • Project 6
+
+
+                                  Score
+Case                   DRL                  Δ score           CI 95%             p Holm63       Kết luận
+                                  DRL
+
+tasks_t20              DQN       0,7983     -0,0128       [-0,0176; -0,0083]      0,0058          Thua
+
+tasks_t20             DDQN3      0,7993     -0,0118       [-0,0166; -0,0072]      0,0293          Thua
+
+tasks_t300             PPO       0,7012     -0,0395       [-0,0426; -0,0366]     5,43e-10         Thua
+
+tasks_t300             DQN       0,7275     -0,0131       [-0,0191; -0,0081]      0,0347          Thua
+
+tasks_t300            DDQN3      0,7142     -0,0264       [-0,0376; -0,0182]      0,0193          Thua
+
+tasks_t600             PPO       0,6956     -0,0391       [-0,0423; -0,0361]     4,56e-08         Thua
+
+tasks_t600             DQN       0,7046     -0,0300       [-0,0405; -0,0206]      0,0159          Thua
+
+tasks_t600            DDQN3      0,7047     -0,0299       [-0,0374; -0,0223]      0,0015          Thua
+
+                                                                                               Chưa bác bỏ
+width_w07              PPO       0,9803     -0,0039       [-0,0069; -0,0022]      0,5204
+                                                                                                   H0
+
+                                                                                               Chưa bác bỏ
+width_w07              DQN       0,9788     -0,0053       [-0,0109; -0,0022]      1,0000
+                                                                                                   H0
+
+                                                                                               Chưa bác bỏ
+width_w07             DDQN3      0,9748     -0,0093       [-0,0147; -0,0044]      0,2702
+                                                                                                   H0
+
+                                                                                               Chưa bác bỏ
+width_w16              PPO       0,9238     -0,0068       [-0,0113; -0,0033]      0,2898
+                                                                                                   H0
+
+                                                                                               Chưa bác bỏ
+width_w16              DQN       0,9231     -0,0075       [-0,0108; -0,0044]      0,0620
+                                                                                                   H0
+
+                                                                                               Chưa bác bỏ
+width_w16             DDQN3      0,9247     -0,0059       [-0,0087; -0,0036]      0,0681
+                                                                                                   H0
+
+width_w50              PPO       -0,7442    -0,0185       [-0,0248; -0,0127]      0,0111          Thua
+
+width_w50              DQN       -0,7435    -0,0179       [-0,0237; -0,0126]      0,0082          Thua
+
+width_w50             DDQN3      -0,7389    -0,0133       [-0,0168; -0,0097]      0,0032          Thua
+
+
+
+Bảng A2. Score mean và hai nguồn SD, SD mẫu ddof1;10 training seed và 200 workload.
+
+Case                             DRL         Score mean                SD seed              SD workload
+
+base                           DDQN3            0,7591                  0,0044                0,0802
+
+base                             DQN            0,7625                  0,0078                0,0761
+
+base                             PPO            0,7541                  0,0070                0,0806
+
+int_overload                   DDQN3            -0,5881                 0,0496                0,1065
+
+int_overload                     DQN            -0,6097                 0,0316                0,1078
+
+int_overload                     PPO            -0,6174                 0,1690                0,1014
+
+int_wide_busy                  DDQN3            -1,5418                 0,0390                0,1818
+
+int_wide_busy                    DQN            -1,5669                 0,0481                0,1851
+
+
+                                             Trang 26
+NT409 • Project 6
+
+
+Case                DRL     Score mean   SD seed   SD workload
+
+int_wide_busy        PPO      -1,3977    0,0618      0,1803
+
+nodes_n10           DDQN3     0,8044     0,0090      0,0500
+
+nodes_n10           DQN       0,8060     0,0109      0,0472
+
+nodes_n10            PPO      0,7937     0,0084      0,0507
+
+nodes_n3            DDQN3     0,5823     0,0060      0,1337
+
+nodes_n3            DQN       0,5915     0,0109      0,1332
+
+nodes_n3             PPO      0,5836     0,0027      0,1329
+
+rate_r0.05          DDQN3     0,8972     0,0050      0,0225
+
+rate_r0.05          DQN       0,8955     0,0052      0,0220
+
+rate_r0.05           PPO      0,8943     0,0068      0,0238
+
+rate_r0.1           DDQN3     0,8588     0,0046      0,0412
+
+rate_r0.1           DQN       0,8592     0,0063      0,0392
+
+rate_r0.1            PPO      0,8558     0,0036      0,0423
+
+rate_r0.5           DDQN3     0,5802     0,0042      0,0986
+
+rate_r0.5           DQN       0,5798     0,0031      0,0983
+
+rate_r0.5            PPO      0,5631     0,0053      0,1017
+
+rate_r1.0           DDQN3     0,4875     0,0036      0,1004
+
+rate_r1.0           DQN       0,4892     0,0042      0,1016
+
+rate_r1.0            PPO      0,4721     0,0144      0,1009
+
+reward_legacy       DDQN3     0,7881     0,0057      0,0751
+
+reward_legacy       DQN       0,7965     0,0104      0,0668
+
+reward_legacy        PPO      0,7842     0,0084      0,0747
+
+reward_linear       DDQN3     0,7907     0,0042      0,0766
+
+reward_linear       DQN       0,7949     0,0040      0,0725
+
+reward_linear        PPO      0,7850     0,0093      0,0787
+
+steps_s20k          DDQN3     0,7574     0,0040      0,0798
+
+steps_s20k          DQN       0,7565     0,0087      0,0788
+
+steps_s20k           PPO      0,7367     0,0100      0,0753
+
+steps_s300k         DDQN3     0,7630     0,0047      0,0768
+
+steps_s300k         DQN       0,7649     0,0094      0,0748
+
+steps_s300k          PPO      0,7561     0,0083      0,0809
+
+
+
+                            Trang 27
+NT409 • Project 6
+
+
+Case                DRL     Score mean   SD seed   SD workload
+
+steps_s50k          DDQN3     0,7608     0,0021      0,0805
+
+steps_s50k          DQN       0,7635     0,0051      0,0768
+
+steps_s50k           PPO      0,7457     0,0109      0,0758
+
+tasks_t120          DDQN3     0,7350     0,0103      0,0675
+
+tasks_t120          DQN       0,7448     0,0061      0,0655
+
+tasks_t120           PPO      0,7223     0,0087      0,0639
+
+tasks_t20           DDQN3     0,7993     0,0074      0,0843
+
+tasks_t20           DQN       0,7983     0,0062      0,0836
+
+tasks_t20            PPO      0,8051     0,0032      0,0854
+
+tasks_t300          DDQN3     0,7142     0,0155      0,0560
+
+tasks_t300          DQN       0,7275     0,0085      0,0537
+
+tasks_t300           PPO      0,7012     0,0029      0,0514
+
+tasks_t600          DDQN3     0,7047     0,0121      0,0455
+
+tasks_t600          DQN       0,7046     0,0170      0,0420
+
+tasks_t600           PPO      0,6956     0,0046      0,0389
+
+width_w07           DDQN3     0,9748     0,0089      0,0021
+
+width_w07           DQN       0,9788     0,0083      0,0024
+
+width_w07            PPO      0,9803     0,0046      0,0028
+
+width_w16           DDQN3     0,9247     0,0043      0,0185
+
+width_w16           DQN       0,9231     0,0053      0,0179
+
+width_w16            PPO      0,9238     0,0068      0,0180
+
+width_w50           DDQN3     -0,7389    0,0060      0,3236
+
+width_w50           DQN       -0,7435    0,0091      0,3239
+
+width_w50            PPO      -0,7442    0,0099      0,3227
+
+
+
+
+                            Trang 28
+NT409 • Project 6
+
+
+A.3 Đường học trên validation tại base
+
+
+
+
+Hình 1. Mean và SD validation score giữa training seed theo số bước tương tác. Baseline trên hình dùng
+cùng 20 workload validation; hình không dùng dữ liệu test để chọn điểm dừng.
+
+Phụ lục B. Truy vết công thức và mức bằng chứng
+Đối chiếu nguồn gốc và phạm vi áp dụng của 12 nhóm công thức.
+
+B1. Runtime từ đặc trưng mạch — công thức (3)
+Nguồn và vị trí đối chiếu: DRLQ III-B, công thức (1),(2); https://arxiv.org/html/2407.02748v1
+Phạm vi áp dụng: Giữ dạng runtime; thêm delay retry vào W; dùng depth theo lớp node
+Triển khai: src/env.py:QCloudSim.__init__,step
+
+B2. Quy đổi CLOPS sang D1CPS — công thức (3)
+Nguồn và vị trí đối chiếu: QSimPy commit a1b2b84f1c96ff1289be0ef2067a3779f656ac8f,
+qsimpy/resources/IBMQNode.py dòng 40–53 (ibmq_systems), dòng 72 (hệ số 19,95);
+tools/make_calibration.py:SYSTEMS/main; data/calibration.json. Wack et al. [11] giải thích
+benchmark CLOPS/depth-1, không chứng minh chính xác hệ số chung này.
+Phạm vi áp dụng: Đã xác minh nguồn code upstream và sự khớp của toàn bộ bảng tốc độ/QV;
+chưa xác minh hồ sơ đo từng thiết bị hoặc phép suy ra chính xác 19,95. Không đổi hằng để khớp
+kết quả mong muốn. Kiểm độ nhạy bổ sung dùng checkpoint/baseline cố định trên validation, tách
+khỏi retraining và kết quả chính.
+Triển khai: tools/make_calibration.py:main
+
+B3. Proxy chất lượng F — công thức (4)
+Nguồn và vị trí đối chiếu: QFOR 3.3.1, công thức (3); https://arxiv.org/html/2508.04974v1
+Phạm vi áp dụng: Giữ ý tưởng tích không lỗi; thay lỗi physical tuple bằng median node và số cổng
+theo lớp. Không có T1/T2 trong proxy này
+
+
+                                               Trang 29
+NT409 • Project 6
+
+
+Triển khai: src/data.py:_counts; src/env.py:QCloudSim.__init__
+
+B4. Chuẩn hóa chất lượng tương đối — công thức (5)
+Nguồn và vị trí đối chiếu: Định nghĩa trong repo; QFOR 3.3.1 (4)–(7) dùng chuẩn hóa/bonus khác
+Phạm vi áp dụng: Nhóm thiết kế; không chép relative fidelity QFOR; tránh underflow khi chia hai
+F nhỏ
+Triển khai: src/env.py:QCloudSim._prep
+
+B5. Chi phí thời gian — công thức (6)
+Nguồn và vị trí đối chiếu: Định nghĩa nhóm; không xác minh được nguồn kế thừa cho dạng cụ thể
+Phạm vi áp dụng: Nhóm thiết kế, tăng không bão hòa, c(120)=1; legacy=min(T/t_max,1),
+linear=T/t_max
+Triển khai: src/env.py:time_cost
+
+B6. Reward của task — công thức (7)
+Nguồn và vị trí đối chiếu: configs/official.json; QFOR gợi ý trade-off, không phải cùng reward
+Phạm vi áp dụng: Nhóm thiết kế giá trị/cost; chưa có bằng chứng chọn 120 qua tuning hoặc SLA
+thực
+Triển khai: src/env.py:step; configs/official.json
+
+B7. Phạt thử lại — công thức (8)
+Nguồn và vị trí đối chiếu: configs/official.json, src/env.py; DRLQ III-C chỉ gợi penalty khi sai sức
+chứa
+Phạm vi áp dụng: Nhóm thiết kế hệ số 0,1/giới hạn/fallback; κ trước tăng; giữ task hiện tại
+Triển khai: src/env.py:step
+
+B8. Score episode — công thức (8)
+Nguồn và vị trí đối chiếu: Định nghĩa nhóm trong metric
+Phạm vi áp dụng: Không dùng mean reward trên số step khi có retry; không chiết khấu gamma lúc
+test
+Triển khai: src/env.py:metrics
+
+B9. Luật hybrid và tham số tuned — Bảng 1, công thức (9)
+Nguồn và vị trí đối chiếu: Code nhóm; chưa có paper xác nhận các công thức y hệt
+Phạm vi áp dụng: 0,9;10−9;m/λ là thiết kế/lưới nhóm; không gán nguồn QFOR chung
+Triển khai: src/heuristics.py; experiments/baseline_tuning.py
+
+
+
+
+                                              Trang 30
+NT409 • Project 6
+
+
+B10. Mục tiêu học của DQN và DDQN3
+                                             y=r +γ ( 1 − d ) max Q θ ( s ′ , a ) (14)
+                                                                a∈ A (s′)
+                                                                                  −
+
+
+
+
+Với DQN một bước, r là reward vừa nhận; d bằng 1 nếu kết thúc episode, còn 0 nếu chưa kết thúc.
+Qθ− là mạng target; tập action ở trạng thái kế tiếp đã được mask. Mạng online được cập nhật để giá
+trị Q của action đã chọn tiến gần mục tiêu y.
+                                                            k −1
+                        R t( k )                            ∑ γ h r t +h
+                                                            h=0                                   (15)
+                                                                (                             )
+                                      (k )       k
+                          y         R +γ ( 1− d ) Q θ s t +k , argmax Q θ ( s t +k , a )
+                                                                           a ∈ A ( s t +k )
+                                      t                     −
+
+
+
+
+Với DDQN3, R(k) là tổng k reward đã chiết khấu và k tối đa bằng 3; ở cuối episode có thể ngắn
+hơn. Mạng online Qθ chọn action có Q lớn nhất; mạng target Qθ− định giá action đó. Hạng
+bootstrap bị loại khi d = 1. Đây là khác biệt của Double target so với lấy max trực tiếp ở mạng
+target.
+Nguồn và vị trí đối chiếu: Mnih 2015 https://doi.org/10.1038/nature14236; van Hasselt
+https://arxiv.org/abs/1509.06461
+Phạm vi áp dụng: DQN lấy max target; DDQN3 chọn a bằng online. Mask, Huber, n=3 và MLP là
+triển khai repo
+Triển khai: algorithms/dqn.py:DQNAgent._emit,_update
+
+B11. Kiến trúc Dueling
+                                                                                      M
+                                                                       1
+                                   Q ( s , a ) =V ( s ) + A ( s , a ) − ∑ A ( s , b ) (16)
+                                                                       M b=1
+V ước lượng giá trị chung của trạng thái, A mô tả mức hơn hoặc kém của từng action; M là số
+node/action đầu ra của mạng. Code trừ mean A trên toàn bộ M đầu ra rồi mask khi chọn action.
+Cách trừ mean cố định quy ước phân tách V và A. A ở đây khác advantage ước lượng dùng trong
+PPO.
+Nguồn và vị trí đối chiếu: Wang et al. https://arxiv.org/abs/1511.06581
+Phạm vi áp dụng: Giữ phân tách value/advantage; chưa tách hiệu ứng từng thành phần
+Triển khai: algorithms/dqn.py:QNet.forward
+
+B12. Mục tiêu PPO và action masking
+
+                                             [
+                     Lc l i p ( θ ) E t min ( ρt ( θ ) ^                                   At ))
+                                                       A t , clip ( ρt ( θ ) , 1− ϵ ,1+ϵ ) ^
+                                                                    π θ ( at ∨s t )                 (17)
+                      ρt ( θ )
+                                                                π o l d ( at ∨s t )
+
+ρ là tỷ số xác suất action dưới policy mới và cũ; Â là advantage ước lượng từ return và critic; ε =
+0,2 là ngưỡng clipping. Đây là thành phần mục tiêu cập nhật actor trong PPO [4]; thư viện còn
+dùng loss critic và entropy. MaskablePPO áp dụng cùng ý tưởng PPO với phân phối action được
+mask theo tập node khả thi [5].
+Nguồn và vị trí đối chiếu: Schulman https://arxiv.org/abs/1707.06347; https://sb3-
+contrib.readthedocs.io/en/master/modules/ppo_mask.html
+
+                                                           Trang 31
+NT409 • Project 6
+
+
+Phạm vi áp dụng: Dùng thư viện, custom callback gọi predict có mask; không tự viết lại PPO loss
+Triển khai: algorithms/train.py:main/ValCb
+
+Phụ lục C. Đối chiếu đề và gói tái tạo
+Bảng C1. Đối chiếu riêng đề Project6; bằng chứng đáp ứng và lựa chọn stack cần giải trình.
+
+Yêu cầu đối chiếu đề       Mức đáp ứng / mở rộng / giải trình                     Bằng chứng
+
+Đặc tả tuần tự và điều kiện Đáp ứng trong simulator; obs chưa chứng    src/env.py; cùng
+tương đương                 minh Markov đầy đủ                         workload/reward/calibration, FIFO
+
+FastestNode/                                                           src/heuristics.py;
+                           Đáp ứng đủ ba; mở rộng thêm 9 heuristic
+LeastQueue/BestFidelity                                                three_original_by_case.csv
+
+DRL nhiều seed, learning   Đáp ứng 3×21×10; CSV curve và hình;         algorithms/train.py; train_log.csv;
+curves                     DQN/DDQN3 tự triển khai                     figures/learning_*.png
+
+                           Đáp ứng theo nhóm (family,width); SD       split_manifest.json;
+Held-out workload, mean
+                           seed/workload riêng, có thể bình phương SD metrics_from_raw.csv; test đã
+và variance
+                           lấy variance                               được xem khi phát triển
+
+                           Đáp ứng; permutation + agreement; mở rộng explain_*.csv; supplementary;
+Phân tích feature và OOD
+                           retraining và OOD retuned                 post_submission_full_20261113
+
+                           Gymnasium/PyTorch có; thay QSimPy
+QSimPy/Gymnasium/                                                      Lựa chọn triển khai khác stack đề
+                           engine bằng QCloudSim, RLlib bằng
+RLlib/PyTorch/                                                         xuất, được nêu ở mục 8; entry
+                           SB3/custom; curve CSV/Matplotlib thay
+TensorBoard                                                            point và thư mục ở mục C.2.
+                           TensorBoard
+
+                            Có bằng chứng cục bộ ở rate 0,5 cho   Đề Project 6 trang 6; Holm63 ở
+Ưu thế trước heuristic tinh
+                            DQN/DDQN3 và một case legacy cho DQN; Bảng 5 và Phụ lục A. OOD
+chỉnh
+                            chưa có ưu thế tổng quát.             retuned báo riêng.
+
+
+
+
+                                               Trang 32
+NT409 • Project 6
+
+
+C.2 Các thư mục và điểm bắt đầu đọc code
+Thư mục                Vai trò và file nên đọc trước
+
+                       data.py đọc và chia pool mạch; env.py sinh workload, cập nhật hàng đợi, tính
+src/                   reward/metric; heuristics.py chọn node bằng luật; config.py và provenance.py quản lý
+                       cấu hình, fingerprint.
+
+                       Mô tả môi trường và lưới thí nghiệm. Đối chiếu configs/official.json và
+configs/
+                       case_config.json đã lưu cùng kết quả để biết đúng cấu hình đã chạy.
+
+                       train.py tương tác với env để huấn luyện, ghi validation curve và lưu checkpoint; dqn.py
+algorithms/            chứa mạng, replay, target và cập nhật của DQN/DDQN3. PPO dùng thư viện SB3-
+                       contrib.
+
+                       official.py điều phối bộ chính; run_ladder.py tạo các case; evaluate.py nạp model để
+experiments/
+                       test; report.py chọn baseline bằng validation và tổng hợp phép so.
+
+                         scripts/ chứa các nghiên cứu bổ sung và script dựng bảng. tests/ kiểm các đáp án tính tay
+scripts/; tests/; tools/ và tính chất cần giữ. tools/ chuẩn bị calibration, kiểm dữ liệu và đóng gói. Test code
+                         khác với 200 workload đánh giá model.
+
+                       data/ giữ đầu vào đặc trưng mạch và calibration. results/ giữ dữ liệu theo workload,
+data/; results/
+                       metadata và checkpoint. Mốc results/official/ là căn cứ đối chiếu bộ chính.
+
+                       results_summary/ giữ bảng và hình tổng hợp từ raw; docs/ giữ báo cáo, hướng dẫn và
+results_summary/;
+                       ghi chú kỹ thuật. Bảng tổng hợp không thay thế raw/checkpoint khi cần kiểm chứng
+docs/
+                       hoặc tái lập.
+
+
+Luồng chạy và cách tính metric được trình bày ở mục 4. Để dựng lại bảng review, dùng
+scripts/build_review_tables.py với đúng đầu vào đã khóa. input_hashes.json,
+checkpoint_inventory.csv và workload_hashes.json ghi nguồn, checkpoint và workload phục vụ
+đối chiếu. Các kết quả OOD, ablation, gamma và Aer có phạm vi riêng, được tổng hợp từ artifact
+tương ứng. Việc dựng lại bảng từ artifact không đòi hỏi huấn luyện lại 630 model.
+
+
+
+
+                                                   Trang 33
+

@@ -1,0 +1,34 @@
+{
+  "prefix": "/tmp/nt409_release_env_20261118",
+  "base_prefix": "/home/xuandong/miniforge3/envs/nt409-v2",
+  "interpretation": "new venv, freshly pip-installed distributions, shared existing Python3.12.16 binary/stdlib; not a fresh OS/Python build; not conda clone",
+  "include_system_site_packages": false,
+  "user_site_enabled": false,
+  "package_origins": {
+    "numpy": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/numpy/__init__.py",
+    "pandas": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/pandas/__init__.py",
+    "scipy": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/scipy/__init__.py",
+    "matplotlib": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/matplotlib/__init__.py",
+    "torch": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/torch/__init__.py",
+    "gymnasium": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/gymnasium/__init__.py",
+    "stable_baselines3": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/stable_baselines3/__init__.py",
+    "sb3_contrib": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/sb3_contrib/__init__.py",
+    "qiskit": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/qiskit/__init__.py",
+    "qiskit_aer": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/qiskit_aer/__init__.py",
+    "qiskit_ibm_runtime": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/qiskit_ibm_runtime/__init__.py",
+    "docx": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/docx/__init__.py",
+    "lxml": "/tmp/nt409_release_env_20261118/lib/python3.12/site-packages/lxml/__init__.py"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "torch": "2.15.0+cpu",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "sb3-contrib": "2.9.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.2",
+    "qiskit-ibm-runtime": "0.51.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "smoke_only": true,
+  "test_evaluated": false,
+  "n_checkpoints": 6,
+  "n_workloads": 2,
+  "rows": 12,
+  "all_gamma_seed_workload_pairs_complete": true,
+  "primary_contrast": ".99-.90",
+  "protocol_sha256": "d1160afc72757105d073ddfa901ba78c2c63f77e0703631226d041265731b7f8"
+}

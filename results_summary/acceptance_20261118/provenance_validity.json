@@ -1,0 +1,10 @@
+{
+  "calibration_file_unchanged": true,
+  "installed_fake_snapshot_files_hash_checked": 20,
+  "upstream_snapshot_files_hash_checked": 6,
+  "commit_api_url": "https://api.github.com/repos/qachub/qsimpy/commits/a1b2b84f1c96ff1289be0ef2067a3779f656ac8f",
+  "commit_sha": "a1b2b84f1c96ff1289be0ef2067a3779f656ac8f",
+  "commit_tree_sha": "658b41db97e21e308521f0f5432c74ccdb902644",
+  "physical_measurement_provenance_verified": false,
+  "exact_universal_derivation_1995_verified": false
+}

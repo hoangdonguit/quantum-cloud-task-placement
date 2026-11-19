@@ -1,0 +1,15 @@
+{
+  "command": "python scripts/check_delivery.py --models",
+  "status": "PASS",
+  "cases": 21,
+  "checkpoints": 630,
+  "checkpoint_hashes_checked": true,
+  "report_equations": 17,
+  "report_scalar_checks": 980,
+  "test_command": "python -m unittest discover -s tests -v",
+  "tests_passed": 15,
+  "test_log": "results_summary/finalization_20261118/tests_output.txt",
+  "frozen_core_changed": false,
+  "confirmation_training_run": false,
+  "speed_diagnostic_validation_episodes": 150
+}

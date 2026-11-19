@@ -1,0 +1,205 @@
+[
+  {
+    "file": "scripts/analyze_post_submission.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/audit_acceptance.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/audit_acceptance_delivery.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/audit_model_provenance.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/benchmark_aer_review.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/build_review_report.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/build_review_tables.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/build_speed_table.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/check_delivery.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/check_speed_sensitivity.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/demo_saved_models.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/evaluate_gamma_test.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/feature_retraining.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/finalize_report_docx.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/ood_rate04.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/package_delivery.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/package_release.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/post_common.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/quantum_state_check.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/repair_quantum.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/restore_release.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/run_beta_study.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/run_gamma_pilot.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/summarize_gamma_test.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/supplementary.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/validate_release_artifacts.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/validate_report_numbers.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/verify_fresh_release_env.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  },
+  {
+    "file": "scripts/verify_review_artifacts.py",
+    "syntax": "PASS",
+    "unused_import_candidates": [],
+    "missing_top_level_module": [],
+    "method": "AST/import spec; adjacent script modules resolved, no script execution"
+  }
+]

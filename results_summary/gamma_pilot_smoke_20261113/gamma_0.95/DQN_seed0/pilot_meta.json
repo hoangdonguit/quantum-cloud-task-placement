@@ -1,0 +1,17 @@
+{
+  "gamma": 0.95,
+  "train_seed": 0,
+  "validation_score": 0.2918097301258909,
+  "mean_T": 85.10558743975818,
+  "f_rel": 0.8241081236707833,
+  "resched": 0.0,
+  "actual_timesteps": 1200,
+  "n_validation_workloads": 2,
+  "config_fingerprint": "bde2839f70cfc3ac781dcbc2ec0cb1a3772259b15493d4f36c8f2b07a46c3758",
+  "checkpoint_sha256": "d50e497897c4da8adf12f9ce63c40c4fbbea62537db4549e5697cac85cd2734a",
+  "pilot_fingerprint": "0eeb0fb59fdd91f5a1aa1ade71a6cd82f6031d7dd267b275d99595328916a911",
+  "smoke_only": true,
+  "reload_validated": true,
+  "test_evaluated": false,
+  "wall_seconds_including_validation_reload": 2.940740198995627
+}

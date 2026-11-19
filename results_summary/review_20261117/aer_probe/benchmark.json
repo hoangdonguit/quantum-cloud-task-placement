@@ -1,0 +1,63 @@
+{
+  "scope": "GHZ chain resource probe only; no state fidelity or scheduler reward validation; no claim about width>7",
+  "script_sha256": "2128552922c8ebe3765b4fd8f74e8424ff1b8c5d6c5753ddfcf51f674fc93567",
+  "packages": {
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.2",
+    "qiskit-ibm-runtime": "0.51.0"
+  },
+  "rows": [
+    {
+      "logical_n": 2,
+      "isa_qubits": 7,
+      "aer_num_qubits": 2,
+      "active_input_qubits": [
+        0,
+        1
+      ],
+      "method": "density_matrix",
+      "noise": "AerSimulator.from_backend(FakePerth), gate/thermal/readout as constructed by installed Aer",
+      "shots": 8192,
+      "Z_success": 0.9423828125,
+      "seconds_transpile_and_simulate": 0.13735520699992776,
+      "peak_process_rss_KiB": 186092
+    },
+    {
+      "logical_n": 4,
+      "isa_qubits": 7,
+      "aer_num_qubits": 4,
+      "active_input_qubits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "density_matrix",
+      "noise": "AerSimulator.from_backend(FakePerth), gate/thermal/readout as constructed by installed Aer",
+      "shots": 8192,
+      "Z_success": 0.871826171875,
+      "seconds_transpile_and_simulate": 0.12875071199960075,
+      "peak_process_rss_KiB": 196356
+    },
+    {
+      "logical_n": 7,
+      "isa_qubits": 7,
+      "aer_num_qubits": 7,
+      "active_input_qubits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "method": "density_matrix",
+      "noise": "AerSimulator.from_backend(FakePerth), gate/thermal/readout as constructed by installed Aer",
+      "shots": 8192,
+      "Z_success": 0.728515625,
+      "seconds_transpile_and_simulate": 0.12390980499912985,
+      "peak_process_rss_KiB": 196672
+    }
+  ]
+}

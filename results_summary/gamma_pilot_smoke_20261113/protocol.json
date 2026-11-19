@@ -1,0 +1,54 @@
+{
+  "case": "tasks_t600",
+  "algorithm": "DQN",
+  "smoke_only": true,
+  "gammas": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "training_seeds": [
+    0
+  ],
+  "steps_per_run": 1200,
+  "validation_split": "val",
+  "validation_seeds": [
+    5000,
+    5001
+  ],
+  "validation_workload_sha256": {
+    "5000": "c14d64dd2719973d596d1f56b39447bea2d77858f4a67ddbbac1692fed8acb67",
+    "5001": "be43d9d12a4e120ed02faeb67b52aa71339d997437f2529edf61a5b445466dea"
+  },
+  "test_evaluated": false,
+  "selection": "Highest mean final-checkpoint validation score across paired training seeds; exact tie -> smaller gamma",
+  "source_config": "results_summary/cases/tasks_t600/case_config.json",
+  "source_config_sha256": "1910db4adf8e5832fe52cf34917bc2f6773c38098d6d9afd657a147035ac48b2",
+  "source_fingerprint": "5c124a96c56706344b1d74a342802cc712633518efd717e84635548051d56c1a",
+  "script_sha256": "f5a9ee474b569d24408ce5e31af55a11e57327c0200c16b2f628c07e4bdff275",
+  "training_runner": "algorithms/train.py --validation-only",
+  "training_runner_sha256": "d86e9c28ee5992c62a6ffa6522b57a00037775d6947d528b5fe4151c9580bd78",
+  "runtime": {
+    "python": "3.12.16",
+    "executable": "/home/xuandong/miniforge3/envs/nt409-v2/bin/python",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "torch": "2.15.0+cpu",
+      "gymnasium": "1.4.0",
+      "stable-baselines3": "2.9.2",
+      "sb3-contrib": "2.9.2"
+    },
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "full_reference_gamma_retrained": true,
+  "resume_supported": false,
+  "started_utc": "2026-11-13T02:22:36.935817+00:00",
+  "scope": "Exploratory validation-only pilot, outside Holm63; smoke is pipeline verification only",
+  "pilot_fingerprint": "0eeb0fb59fdd91f5a1aa1ade71a6cd82f6031d7dd267b275d99595328916a911"
+}

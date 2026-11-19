@@ -1,16 +1,15 @@
-# Repository layout
+# Bố cục repo
 
-Root: README.md, requirements.txt and Git configuration.
+- `src/`, `algorithms/`, `experiments/`, `tools/`, `configs/`: code/config đã tạo kết quả; giữ nguyên fingerprint lịch sử.
+- `data/`: hai CSV canonical, calibration snapshot và README nguồn/hash. Cache parser bị bỏ khỏi bàn giao; tự sinh lại từ đúng CSV khi load, không làm thay dữ liệu/split.
+- `scripts/`: demo saved model, validator, dựng bảng, checker, package/restore và công cụ nghiên cứu đã chạy. Không chạy launcher train/full để kiểm cây repo.
+- `docs/release_20261118/NT409_Project6_ban_phat_hanh.docx`: **DOCX duy nhất**, đường dẫn giữ nguyên.
+- `docs/DEMO_GUIDE.md`, `docs/demo/`, `docs/demo_viewer.html`: một luồng demo chính, cached payload/HTML và template.
+- `docs/HANDOFF.md`, `docs/COMMIT_FILES.txt`: khôi phục/đóng gói/Git do nhóm thực hiện.
+- `docs/STUDY_PROTOCOL.md`, `docs/MODEL_PROVENANCE.md`: protocol và nguồn gốc còn cần để kiểm chứng báo cáo.
+- `docs/reference/report_reference.json`: reference độc lập trích từ DOCX nguồn lịch sử,17hashOMML/22bảng; không cần giữ DOCX nguồn trong repo.
+- `docs/system.dot`, `docs/system.svg`: nguồn chỉnh sửa và sơ đồ tổng quan dùng trong README. BảnPNG xuất dư đã archive.
+- `results/`: raw/checkpoint/config/protocol/log, ngoài Git; không dọn theo tên smoke/retry/final.
+- `results_summary/`: bảng/hình/manifest và bằng chứng tổng hợp. Hồ sơ lịch sử không được sửa để giả vờ cấu trúc mới đã có lúc chạy.
 
-- src/, algorithms/, experiments/, tools/: frozen core from the official study. Do not relocate Python here while preserving the historical fingerprint.
-- scripts/: launchers, saved-model demo, supplementary evaluation, beta study, Aer repair and commit helper.
-- docs/: report, system diagram, HTML template and demo guide.
-- data/, configs/: model inputs and experiment configuration.
-- results/: complete local raw outputs and checkpoints, ignored by Git.
-- results_summary/: curated tables and figures tracked in Git.
-- logs/: local console logs, ignored by Git.
-
-Launch scripts from the repo root. Example: python scripts/demo_saved_models.py; bash scripts/run_supplementary.sh.
-Generated HTML remains at its original results/demo_.../demo.html path and can still be opened.
-Aer repair retains original bytes and operates relative to the repo working directory. Its original timeout/provenance limitations still apply.
-Do not rerun historical full training merely to test layout.
+Danh mục dọn duy nhất: `results_summary/cleanup_20261119/CLEANUP_CATALOG.json`. Hồ sơ docs cũ nằm trong archive ngoài repo đã kiểm hash, cùng vị trí backup của dự án; xem HANDOFF.md. Các đường dẫn cũ trong manifest/provenance lịch sử được tra theo catalog. Mở demo không cần archive; restore/test/validator dùng reference tối thiểu trong repo.

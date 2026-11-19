@@ -3,10 +3,10 @@ rankdir=TB; graph [fontname="DejaVu Sans",bgcolor="white",pad="0.3"]; node [shap
 data[label="MQT Bench qua QSimPy\nTrain / validation / test tách nhóm"];
 cal[label="Snapshot fake backends\nMedian lỗi và tham số runtime"];
 sim[label="QCloudSim\nTask đến → kiểm tra qubit → queue FIFO"];
-policy[label="Observation và action mask\nHeuristic hoặc PPO / DQN / DDQN3"];
+policy[label="Observation và action mask\nHeuristic hoặc MaskablePPO / DQN / DDQN3"];
 eval[label="10 training seed × 200 test workload\nScore · completion time · F proxy"];
 data->sim;cal->sim;sim->policy[label="Trạng thái hiện tại"];policy->sim[label="Node được chọn; cập nhật queue"];
 sim->eval[label="Metric của episode"];
-aer[label="Aer Bell / GHZ nhỏ\nKiểm chứng riêng success và proxy"];
-cal->aer[style=dashed,label="Kiểm chứng bổ sung"];
+aer[label="Aer Bell / GHZ nhỏ\nĐối chiếu riêng Z-success / state fidelity"];
+cal->aer[style=dashed,label="Noise model ngoại tuyến"];
 }

@@ -1,0 +1,29 @@
+{
+  "cases": 21,
+  "policies": 15,
+  "cells": 315,
+  "checkpoints": 630,
+  "drl_evaluation_rows": 126000,
+  "heuristic_rows": 50400,
+  "max_metric_errors_vs_curated": {
+    "score_mean": 4.440892098500626e-16,
+    "mean_T_mean": 4.547473508864641e-13,
+    "mean_wait_mean": 4.547473508864641e-13,
+    "mean_exec_mean": 7.105427357601002e-15,
+    "mean_F_mean": 1.1102230246251565e-16,
+    "mean_frel_mean": 2.220446049250313e-16
+  },
+  "holm63_counts": {
+    "Ch\u01b0a b\u00e1c b\u1ecf H0": 38,
+    "Thua": 22,
+    "Th\u1eafng": 3
+  },
+  "main_steps": 65100000,
+  "training_seconds_sum": 50826.7,
+  "tuning_steps": 2160000,
+  "log1p_above_all_three": {
+    "DDQN3": 18,
+    "DQN": 18,
+    "PPO": 18
+  }
+}

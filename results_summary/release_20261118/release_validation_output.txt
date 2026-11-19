@@ -1,0 +1,15 @@
+{
+  "DOCX_native_equations": 17,
+  "DOCX_tables": 22,
+  "all22table_cell_contents_match_authoring_source": true,
+  "speed_table_rows": 18,
+  "speed_numeric_presentation_matches_csv": true,
+  "PDF_pages": 33,
+  "PDF_A4_all_pages": true,
+  "PAGE_footer_matches_physical_page_all33": true,
+  "TOC_entries_checked": 47,
+  "TOC_mismatches": [],
+  "pdf_sha256": "e3d4346a711fb7feebde0b01bc5b37dcddf7c71fe73ddedf7425451f3b040aa4",
+  "docx_sha256": "bada7a5130ba655d046acd1fd723f32d76abbf9b6f7405dd21e2c47cb62b3c4e",
+  "PDF_visual_review": "requires pdf_visual_review.json for this exact PDF hash; not inferred from XML"
+}

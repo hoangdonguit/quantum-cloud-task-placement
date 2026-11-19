@@ -1,0 +1,6 @@
+{
+  "AST_main_behavior_matches_previous_verified_snapshot": true,
+  "changes": "expanded statements and removed unused html/os imports; input/output docstring",
+  "new_inference_required": false,
+  "core_fingerprint_files_modified": false
+}

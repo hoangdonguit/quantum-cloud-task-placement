@@ -1,8 +1,39 @@
 # Quantum Cloud Task Placement
 
+## Bản hiện hành
+
+Báo cáo duy nhất dùng để chốt nội dung: [NT409_Project6_ban_phat_hanh.docx](docs/release_20261118/NT409_Project6_ban_phat_hanh.docx).
+Các bản chỉnh lý/source cũ giữ để truy vết, không dùng làm bản nộp. PDF chưa nghiệm thu; phiên dọn repo này không xuất PDF hoặc cập nhật mục lục.
+
+Demo chính: [mở docs/demo/demo.html](docs/demo/demo.html), có case thắng cục bộ và case thua. [Hướng dẫn demo](docs/DEMO_GUIDE.md).
+Khôi phục source → evidence → overlay: [HANDOFF.md](docs/HANDOFF.md).
+Danh mục dọn dẹp duy nhất: [CLEANUP_CATALOG.json](results_summary/cleanup_20261119/CLEANUP_CATALOG.json).
+
+T-test chính dùng 10 mean chênh lệch training seed, điều kiện trên 200 workload cố định. CI crossed bootstrap theo seed và workload chưa hiệu chỉnh; p đã Holm63. Test đã được xem trong phát triển: đây là phân tích hồi cứu, không phải xác nhận trên test mù mới. Sensitivity chỉ dùng hai seed và năm workload validation, không chứng minh robustness rộng hoặc nguồn đo vật lý.
+
+```bash
+conda activate nt409-v2
+python -m pip install -r requirements-report.txt
+python -m pip check
+python -m unittest discover -s tests -v
+python scripts/check_delivery.py --models
+python scripts/validate_release_artifacts.py
+python scripts/build_speed_table.py --output /tmp/nt409_speed_table.csv
+python scripts/build_review_tables.py --out results_summary/local_rebuild
+# Tùy chọn: inference demo mới; không train hoặc full evaluation:
+python scripts/demo_saved_models.py --cases rate_r0.5 tasks_t600 --out results/local_demo
+```
+
+Trong VS Code: **Python: Select Interpreter**, chọn môi trường có cùng `sys.executable` như terminal đã kiểm.
+Công cụ báo cáo cần distribution `python-docx==1.2.0` (import `docx`) và `lxml==6.1.3`; không cài package `docx`.
+Không commit đường dẫn interpreter cá nhân. Chưa có selector interpreter trong `.vscode/settings.json`; file riêng của nhóm được giữ nguyên.
+LibreOffice/UNO là môi trường render riêng, không phải dependency train. Các script render/repair thất bại đã chuyển sang archive ngoài repo; xem danh mục dọn dẹp. Không dùng lại để ghi đè DOCX hiện hành.
+
 Đồ án NT409 — Project 6: **Task Placement Policies: Heuristics versus Deep Reinforcement Learning**.
 
 So sánh heuristic và DRL trên cùng môi trường đặt tác vụ lượng tử trực tuyến, cùng thông tin đầu vào, reward và workload. Mục tiêu là xác định **điều kiện nào DRL có lợi**, không giả định trước DRL luôn thắng.
+
+Trong các bảng, **PPO** là tên rút gọn của **MaskablePPO**.
 
 ## Kết quả chính
 
@@ -183,26 +214,12 @@ Commit code, cấu hình và bảng/hình gọn. Giữ checkpoint đầy đủ, 
 - Lab 01 và đề Project 6, học phần NT409, UIT, 2026.
 
 
-## Kết quả bổ sung đã hoàn tất
+## Protocol, nguồn và tài liệu hiện hành
 
-Đợt supplementary_20261109_135101 hoàn tất: 25.600 lượt đánh giá trên bốn case, 10 seed DRL và 200 workload; kết quả khớp bộ chính. Có 38.400 policy call để đo latency và kiểm định OOD bổ sung với Holm24. Không phát sinh lượt train mới.
+[Protocol/bản đồ bằng chứng](docs/STUDY_PROTOCOL.md) gom bộ chính, OOD frozen/retuned, feature, beta, gamma, Aer và sensitivity. [Nguồn mô hình](docs/MODEL_PROVENANCE.md), [bố cục repo](docs/REPOSITORY_LAYOUT.md), [khôi phục/bàn giao](docs/HANDOFF.md).
 
-Bảng bổ sung: results_summary/supplementary/. Bản thảo cập nhật: docs/Project6_24520820_24521147_23520297.docx.
+Hồ sơ review/checklist/DOCX cũ đã archive ngoài repo theo CLEANUP_CATALOG.json; không cần chúng để chạy demo/test/validator. Bản PDF đã nộp và raw/checkpoint vẫn giữ trong evidence. Không dùng nguồn DOCX lịch sử để ghi đè báo cáo hiện hành.
 
-## Nghiên cứu độ nhạy beta
+![Sơ đồ tổng quan](docs/system.svg)
 
-DQN: beta 0.5 và 2, mỗi mức 10 training seed × 100k bước × 200 test workload; beta 1 dùng lại base. T trung bình lần lượt 22.29, 15.17, 11.92 giây; f_rel 0.95184, 0.91909, 0.89456. Không so sánh trực tiếp score giữa các beta. Hai so sánh mới với baseline tinh chỉnh chưa qua Holm2 (p khoảng 0.103). Bảng và metadata: results_summary/beta/. Bản thảo: docs/Project6_24520820_24521147_23520297.docx.
-
-## Tiếp tục sau bản thảo (13/11/2026)
-
-Đã xác minh fingerprint bộ chính, đủ 630 checkpoint và load thử model từ backup; 13 test qua, demo inference ba case khớp CSV gốc. Giữ nguyên kết quả 3 thắng / 22 thua / 38 chưa bác bỏ sau Holm63. `5f4ab01` là HEAD đã rà, chưa có manifest chứng minh đó là snapshot chính xác của PDF nộp.
-
-[Audit, protocol và lệnh smoke/full](docs/POST_SUBMISSION_20261113.md) ghi rõ OOD 0,4 với baseline retuned trên validation, DQN retraining ablation và kiểm chứng Aer state fidelity. Đợt `post_submission_20261113_054813` đã hoàn tất full và được xác minh: 6.400 dòng OOD, 30 lượt retraining ablation và 72 cấu hình Aer. [Kết quả đầy đủ](docs/POST_SUBMISSION_RESULTS_20261113.md), [bảng/hình/manifest](results_summary/post_submission_full_20261113/). OOD dùng Holm6 và ablation dùng Holm2 riêng, không thay Holm63. Bằng chứng gọn: [results_summary/post_submission_20261113](results_summary/post_submission_20261113/). Bản sửa nội dung sau bản thảo: [DOCX làm việc](docs/Project6_24520820_24521147_23520297_working.docx), giữ nguyên bản gốc.
-
-Demo dự phòng mở `docs/demo/demo.html` trực tiếp trong browser; đây là replay ghi sẵn. Chạy `python scripts/demo_saved_models.py` mới thực hiện inference CPU từ checkpoint rồi sinh replay. Preset là base → rate_r0.5 → tasks_t600.
-
-Kết quả bổ sung: ở OOD 0,4, DQN hơn baseline chọn lại trên validation Δscore=+0,007150 (p Holm6=0,00038363); DDQN3 chưa có bằng chứng hơn baseline này. Retraining tại base: bỏ queue giảm score 0,044792 (p Holm2≈1,67×10⁻⁸); bỏ estimates chưa bác bỏ khác biệt. Aer nhỏ mới so Z-success với state fidelity trước readout, không thay reward scheduler. Các kết luận có phạm vi riêng trong [tài liệu kết quả](docs/POST_SUBMISSION_RESULTS_20261113.md).
-
-## Pilot gamma tại tasks_t600 (validation-only)
-
-Pilot gamma tại tasks_t600 đã hoàn tất 9 lượt huấn luyện trên validation. Gamma 0,99 được chọn để đánh giá trên 200 workload test ghép cặp với gamma 0,90. Gamma 0,99 giảm thời gian chờ nhưng giảm score trung bình 0,016617 điểm và chỉ cải thiện ở 1/3 training seed. Xem [ghi chú kết quả](docs/POST_SUBMISSION_RESULTS_20261113.md) và [bảng kết quả gamma](results_summary/gamma_test_20261113_ok/).
+Nguồn chỉnh sửa: docs/system.dot. Sơ đồ tổng quan không thay thế protocol chi tiết; Aer chạy riêng, không quyết định reward scheduler.
