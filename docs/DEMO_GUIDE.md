@@ -1,3 +1,7 @@
+> Rebuild hiện hành (23/11): MQT/CSV canonical + state compact58 + replay50k; chạy terminal theo [REBUILD_HANDOFF](REBUILD_HANDOFF.md). Primary vẫn hồi cứu; external MQT mới báo riêng. Chưa có kết quả full mới; demo/báo cáo hiện có thuộc bộ lịch sử.
+
+> Demo này dùng bộ lịch sử trong results/official/ (55chiều,200workload). Đợt rebuild dùng observation/corpus mới và chưa có final score; không đổi replay hay thay số liệu demo bằng pilot. Theo dõi [REBUILD_HANDOFF.md](REBUILD_HANDOFF.md).
+
 > Luồng hiện hành: mở `docs/demo/demo.html` (self-contained, không cần server). Template là `docs/demo_viewer.html`; payload là `docs/demo/replay.json`. Bảng toàn workload đã tính sẵn, không chạy theo thanh trượt. PPO là MaskablePPO. Các lệnh bên dưới tạo inference mới chỉ khi cần, không bắt buộc để xem demo.
 
 # Demo từ checkpoint đã lưu — bản bàn giao18/11/2026

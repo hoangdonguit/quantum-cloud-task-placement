@@ -1,0 +1,10 @@
+{
+  "snapshot": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/backup/20261123T075558Z",
+  "restore_root": "/tmp/nt409_rebuild_restore_20261123",
+  "files_sha256_verified": 8562,
+  "seal_only_exit": 0,
+  "stdout": "Operations sealed; no training started.",
+  "imported_src_env": "/tmp/nt409_rebuild_restore_20261123/src/env.py",
+  "training_started": false,
+  "scope": "restored tree and sealed-source/data verification using existing nt409-v2 interpreter, not fresh dependency installation"
+}

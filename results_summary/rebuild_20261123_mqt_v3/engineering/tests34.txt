@@ -1,0 +1,39 @@
+test_group_transform (test_hand_cases.FeatureCases.test_group_transform) ... ok
+test_fifo_and_reward (test_hand_cases.HandCases.test_fifo_and_reward) ... ok
+test_masked_vanilla_double_and_terminal_targets (test_hand_cases.HandCases.test_masked_vanilla_double_and_terminal_targets) ... ok
+test_nstep_terminal_tail (test_hand_cases.HandCases.test_nstep_terminal_tail) ... ok
+test_reschedule_delay_penalty_and_fallback (test_hand_cases.HandCases.test_reschedule_delay_penalty_and_fallback) ... ok
+test_retry_dispatcher_carryover_and_independent_episode_accounting (test_independent_reference.IndependentReference.test_retry_dispatcher_carryover_and_independent_episode_accounting) ... ok
+test_runtime_feasibility_proxy_and_mask_from_synthetic_inputs (test_independent_reference.IndependentReference.test_runtime_feasibility_proxy_and_mask_from_synthetic_inputs) ... ok
+test_clock_and_reward (test_invariants.Invariants.test_clock_and_reward) ... ok
+test_determinism (test_invariants.Invariants.test_determinism) ... ok
+test_feasible_policies (test_invariants.Invariants.test_feasible_policies) ... ok
+test_lexicographic (test_invariants.Invariants.test_lexicographic) ... ok
+test_no_mutation (test_invariants.Invariants.test_no_mutation) ... ok
+test_observation_space (test_invariants.Invariants.test_observation_space) ... ok
+test_reward_monotonic (test_invariants.Invariants.test_reward_monotonic) ... ok
+test_split (test_invariants.Invariants.test_split) ... ok
+test_confirmation_and_terminal_guards (test_rebuild.RebuildCorrectness.test_confirmation_and_terminal_guards) ... ok
+test_episode_length_shift_keeps_dimension_and_exposes_absolute_horizon (test_rebuild.RebuildCorrectness.test_episode_length_shift_keeps_dimension_and_exposes_absolute_horizon) ... ok
+test_exact_dqn_and_ddqn_resume (test_rebuild.RebuildCorrectness.test_exact_dqn_and_ddqn_resume) ... ok
+test_exact_maskableppo_resume (test_rebuild.RebuildCorrectness.test_exact_maskableppo_resume) ... ok
+test_queue_completion_alias_is_resolved_without_future_leak (test_rebuild.RebuildCorrectness.test_queue_completion_alias_is_resolved_without_future_leak) ... ok
+test_all_families_lock_infer_and_summarize (test_rebuild_auxiliary_final.AuxiliaryFinal.test_all_families_lock_infer_and_summarize) ... ok
+test_missing_gate_refuses_final (test_rebuild_auxiliary_final.AuxiliaryFinal.test_missing_gate_refuses_final) ... ok
+test_same_workload_actions_rewards_and_snapshot (test_rebuild_compact.CompactAdapter.test_same_workload_actions_rewards_and_snapshot) ... ok
+test_internal_finishes_change_count_but_not_fixed_action_rewards (test_rebuild_control_core.ControlCore.test_internal_finishes_change_count_but_not_fixed_action_rewards) ... ok
+test_factory_support_rules_are_not_metric_filters (test_rebuild_external.External.test_factory_support_rules_are_not_metric_filters) ... ok
+test_primary_lock_required_before_external_policy_call (test_rebuild_external.External.test_primary_lock_required_before_external_policy_call) ... ok
+test_recover_committed_checkpoint_missing_csv (test_rebuild_recovery.Recovery.test_recover_committed_checkpoint_missing_csv) ... ok
+test_recover_target_reached_before_validation (test_rebuild_recovery.Recovery.test_recover_target_reached_before_validation) ... ok
+test_auxiliary_target_boundary_recovers_without_gradient_replay (test_rebuild_research.Research.test_auxiliary_target_boundary_recovers_without_gradient_replay) ... ok
+test_exact_resume_all_three_algorithms (test_rebuild_research.Research.test_exact_resume_all_three_algorithms) ... ok
+test_shared_noisy_estimates_and_feature_scope (test_rebuild_research.Research.test_shared_noisy_estimates_and_feature_scope) ... ok
+test_drift_changes_true_quality_and_reset_restores_snapshot (test_rebuild_variants.Variants.test_drift_changes_true_quality_and_reset_restores_snapshot) ... ok
+test_feature_and_noisy_estimates_resume (test_rebuild_variants.Variants.test_feature_and_noisy_estimates_resume) ... ok
+test_unmodified_variant_matches_main_training (test_rebuild_variants.Variants.test_unmodified_variant_matches_main_training) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 22.210s
+
+OK

@@ -1,0 +1,6 @@
+# Separate corpus-generation environment; do not bulk-upgrade the training env.
+# Use alongside the pinned project environment (see REBUILD_HANDOFF.md).
+mqt.bench==2.2.1
+scikit-learn==1.7.2
+joblib==1.6.0
+threadpoolctl==3.8.0

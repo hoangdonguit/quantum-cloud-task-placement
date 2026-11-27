@@ -1,0 +1,262 @@
+{
+  "backup_roots": [
+    "backup/20261122T170114Z",
+    "backup/20261123T005735Z"
+  ],
+  "corpus_counts": {
+    "confirmation": 384,
+    "train": 384,
+    "val": 192
+  },
+  "counts": {
+    "paused_signal": 2,
+    "pending": 25
+  },
+  "created_utc": "20261123T013530Z",
+  "driver_running": false,
+  "execution_fingerprint": "c59260b7bd1ce4be07997d41b6df8ccd65adc7d8d5d78a1954b34027f27034bb",
+  "explicit_remaining": [
+    "27pilot complete and resource/convergence assessment",
+    "324validation-only tuning,model selection,630main runs",
+    "auxiliary630train jobs plus final/stress/baseline-lock/statistics engineering+smoke",
+    "final500workload/seed paired evaluation and summaries",
+    "new DOCX/report/demo/package after verified results"
+  ],
+  "final_scores_opened": false,
+  "jobs": [
+    {
+      "checkpoint_compressed_bytes": 8235251,
+      "id": "pilot/base/DDQN3_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "paused_signal",
+      "steps": 105784,
+      "wall_seconds": 553.5178031210089
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/base/DDQN3_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/base/DDQN3_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 8236330,
+      "id": "pilot/base/DQN_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "paused_signal",
+      "steps": 120782,
+      "wall_seconds": 553.5014995780075
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/base/DQN_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/base/DQN_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/base/PPO_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/base/PPO_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/base/PPO_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/DDQN3_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/DDQN3_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/DDQN3_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/DQN_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/DQN_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/DQN_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/PPO_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/PPO_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/rate_r0.5/PPO_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/DDQN3_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/DDQN3_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/DDQN3_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/DQN_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/DQN_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/DQN_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/PPO_c0_s1000",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/PPO_c0_s1001",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    },
+    {
+      "checkpoint_compressed_bytes": 0,
+      "id": "pilot/tasks_t600/PPO_c0_s1002",
+      "requested_maximum": 1000000,
+      "status": "pending",
+      "steps": 0,
+      "wall_seconds": null
+    }
+  ],
+  "model_selection_created": false,
+  "operations_snapshot": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/rebuild_20261123_v2/operations_snapshot/20261123T013530Z",
+  "phase": "pilot budget selection; paused for user terminal",
+  "protocol_sha256": "3c7f1f3bdceac5099257fecdae61783df14ae76d1c4f55b9cc8143f67716d131",
+  "root": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/rebuild_20261123_v2",
+  "short_checks": {
+    "aer_configurations": 16,
+    "correctness_variant_tests": 23,
+    "fault_injection_tests": 2,
+    "qsimpy_real_fixtures": 3,
+    "qsimpy_task_comparisons": 9,
+    "smoke_runs": 3,
+    "smoke_steps_each": 2000,
+    "transpile_backend_layout_configurations": 48
+  },
+  "source_snapshot": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/rebuild_20261123_v2/source_snapshot",
+  "training_confirmation_complete": false,
+  "user_long_run_policy": "No long driver left running in Codex; user runs scripts/run_rebuild_pilot.sh in another terminal"
+}

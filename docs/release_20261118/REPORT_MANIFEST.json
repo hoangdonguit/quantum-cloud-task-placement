@@ -1,0 +1,15 @@
+{
+  "report": "NT409_Project6.docx",
+  "sha256": "66f12359592681bf6ee649ce3e1e3e0faf02c1bf13cdc7a1287ec3657d86b6f6",
+  "previous_sha256": "78cdc45dc9bf3d68fee85e257da7a4cf60d8ec24fd01c6162459ec06a0674e8f",
+  "backup": "backup/20261127T022232Z/docs/release_20261118/NT409_Project6.docx",
+  "tables": 22,
+  "native_equations": 17,
+  "changes": [
+    "Vietnamese cover title",
+    "Advisor: Thạc sĩ Phan Trung Phát",
+    "Repository label"
+  ],
+  "preserved": "All existing table and OMML equation XML unchanged; member names and IDs retained. Research results unchanged.",
+  "render_review": "Not performed; TOC/PDF not updated."
+}

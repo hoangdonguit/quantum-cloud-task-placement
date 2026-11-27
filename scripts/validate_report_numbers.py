@@ -6,7 +6,7 @@ from docx import Document
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--report',type=Path,default=ROOT/'docs/release_20261118/NT409_Project6_ban_phat_hanh.docx');ap.add_argument('--output',type=Path);a=ap.parse_args();d=Document(a.report);O=ROOT/'results_summary/finalization_20261118';matrix=pd.read_csv(O/'tables/matrix_21x15.csv').set_index('case');r=pd.read_csv(O/'tables/metrics_from_raw.csv').set_index(['case','policy']);c=pd.read_csv(O/'tables/selected_baseline_63.csv').set_index(['case','algo']);errors=[];checks=0
+    ap=argparse.ArgumentParser();ap.add_argument('--report',type=Path,default=ROOT/'docs/release_20261118/NT409_Project6.docx');ap.add_argument('--output',type=Path);a=ap.parse_args();d=Document(a.report);O=ROOT/'results_summary/finalization_20261118';matrix=pd.read_csv(O/'tables/matrix_21x15.csv').set_index('case');r=pd.read_csv(O/'tables/metrics_from_raw.csv').set_index(['case','policy']);c=pd.read_csv(O/'tables/selected_baseline_63.csv').set_index(['case','algo']);errors=[];checks=0
     for cs in matrix.index:
         baseline=pd.read_csv(ROOT/'results/official/ladder'/cs/'selected_baseline_test.csv')
         for metric in ['score','mean_T','mean_wait','mean_exec','mean_F','mean_frel']:
@@ -44,7 +44,9 @@ def main():
         assert row.cells[1].text==('GreedyScoreTuned' if ref.baseline.startswith('GreedyScoreTuned') else ref.baseline)
         number(row.cells[3].text,ref.baseline_score,f'baseline/{cs}')
         if ref.baseline.startswith('GreedyScoreTuned'):
-            for shown,actual in zip(row.cells[2].text.split(';'),[ref['m'],ref['lambda']]):number(shown,actual,f'baseline_parameters/{cs}')
+            shown_parameters=re.split(r'[;/]', row.cells[2].text)
+            assert len(shown_parameters)==2, (cs, row.cells[2].text)
+            for shown,actual in zip(shown_parameters,[ref['m'],ref['lambda']]):number(shown,actual,f'baseline_parameters/{cs}')
     for ti,cs_fixed in [(12,'rate_r0.5'),(17,None)]:
         for row in table_at(ti).rows[1:]:
             cells=[x.text for x in row.cells]

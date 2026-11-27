@@ -24,3 +24,7 @@ venv/
 /logs/
 
 .~lock.*#
+
+# Rebuild snapshots and generated corpus/run state
+/backup/
+/rebuild_artifacts/

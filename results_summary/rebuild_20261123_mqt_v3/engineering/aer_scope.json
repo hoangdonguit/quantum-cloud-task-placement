@@ -1,0 +1,157 @@
+{
+  "files": {
+    "PROTOCOL.json": "6a26be0f1b3be756554859b8b00bfa2b8a815afc424fe8e3f66a73d4150ea82b",
+    "lagos_bv_3.qasm": "d06589e6eaa6def4553c6034d686c17c6649b5cd631f42de2378346a6f8021f6",
+    "lagos_bv_5.qasm": "6371ce80b3ff05849ab6bd009f1ea2c9cbbace5e992a863d4dc3946606778295",
+    "lagos_bv_7.qasm": "351646456c411bfcb3d838e9321b81e2aa9e85f7f7065e015bc991995dfdddd2",
+    "lagos_ghz_3.qasm": "6c4f17a74bc5098e9f7a8911091c3619d65288b45b1d5ebec693736fcbecdcfa",
+    "lagos_ghz_5.qasm": "9f6d84eedae5d8e81bf22abed2258facc737add1a7b5ce2dde988c65dd75a509",
+    "lagos_ghz_7.qasm": "84453a786e348c4af604fd4d0d48d1ded773bb42ac890c566de8aa5b81028a93",
+    "lagos_graphstate_3.qasm": "4798b4c4728e7ad23c59390c9b2bc3c96513b4f381d81e32ff9d5117746ae0a3",
+    "lagos_graphstate_5.qasm": "26340cae3dd912832de90b34b632a8c9e9bf4ba6b214cecbdcaa858a2c6c002a",
+    "lagos_graphstate_7.qasm": "13e7159213743d4e020abba9d323cf809c94998cf2057addce6557a37bc01564",
+    "lagos_properties.json": "8dfaadfe136dd7c39cf4bdc66d8a0290c4983fbb96d9d4a2854c3468982b98bd",
+    "lagos_qaoa_3.qasm": "a3c656daad652ca5be7488e22a527d3c281a59b0820f8a355e0c79829e431286",
+    "lagos_qaoa_5.qasm": "e4f5bb5f4ef6163bb12b0693bc5d9595adff79755e1e917c259c7fb400732dde",
+    "lagos_qaoa_7.qasm": "6da505bb8c67e0b512b7226db7d341491ac4b606556c358081c0cbf9f13d1431",
+    "lagos_qft_3.qasm": "93bcc22f43a96d96e3cb8a15919be910f29c54660c3a25adb4651beb2901c266",
+    "lagos_qft_5.qasm": "1c11b9ae8a2bd86aaebf8d5bae7d0a6d03d9355ffa05a286d92295410e72a982",
+    "lagos_qft_7.qasm": "d36c37e67ebaf21d6bb69e8fa74d5c104edb8517fc0a1309544995c5f933a050",
+    "lagos_wstate_3.qasm": "1ea3e83d1e1c2d66fc7fc763e66efb31c97e352e46d47244ff01e84744325b27",
+    "lagos_wstate_5.qasm": "5ae5b745c98a9dd8f7255d580c7c4938b747f22c4571c2e2740efeaaadac5b47",
+    "lagos_wstate_7.qasm": "0058e368dd175fea5fa4e7b4cf61ae520cbac055903106278c5cb039d0827c74",
+    "perth_bv_3.qasm": "d06589e6eaa6def4553c6034d686c17c6649b5cd631f42de2378346a6f8021f6",
+    "perth_bv_5.qasm": "6371ce80b3ff05849ab6bd009f1ea2c9cbbace5e992a863d4dc3946606778295",
+    "perth_bv_7.qasm": "351646456c411bfcb3d838e9321b81e2aa9e85f7f7065e015bc991995dfdddd2",
+    "perth_ghz_3.qasm": "6c4f17a74bc5098e9f7a8911091c3619d65288b45b1d5ebec693736fcbecdcfa",
+    "perth_ghz_5.qasm": "9f6d84eedae5d8e81bf22abed2258facc737add1a7b5ce2dde988c65dd75a509",
+    "perth_ghz_7.qasm": "c3d9221162b318f4793386f93f939b1af6e7d3f391bf27213d1ff459933ed348",
+    "perth_graphstate_3.qasm": "4798b4c4728e7ad23c59390c9b2bc3c96513b4f381d81e32ff9d5117746ae0a3",
+    "perth_graphstate_5.qasm": "26340cae3dd912832de90b34b632a8c9e9bf4ba6b214cecbdcaa858a2c6c002a",
+    "perth_graphstate_7.qasm": "eb2990be17b747c69dbb6eee9e0b57fe2e049cb17d63a7af4e97ccfc799964c5",
+    "perth_properties.json": "9331e388be4da73480bcdb661c263535187477b8ca4d77d4c38162d4166fe1dc",
+    "perth_qaoa_3.qasm": "a3c656daad652ca5be7488e22a527d3c281a59b0820f8a355e0c79829e431286",
+    "perth_qaoa_5.qasm": "e4f5bb5f4ef6163bb12b0693bc5d9595adff79755e1e917c259c7fb400732dde",
+    "perth_qaoa_7.qasm": "6da505bb8c67e0b512b7226db7d341491ac4b606556c358081c0cbf9f13d1431",
+    "perth_qft_3.qasm": "93bcc22f43a96d96e3cb8a15919be910f29c54660c3a25adb4651beb2901c266",
+    "perth_qft_5.qasm": "1c11b9ae8a2bd86aaebf8d5bae7d0a6d03d9355ffa05a286d92295410e72a982",
+    "perth_qft_7.qasm": "f32c70cf8dc0728e4e942fcaa5b0375e16392a0b2f59e66653dcaebb21ea6b32",
+    "perth_wstate_3.qasm": "1ea3e83d1e1c2d66fc7fc763e66efb31c97e352e46d47244ff01e84744325b27",
+    "perth_wstate_5.qasm": "5ae5b745c98a9dd8f7255d580c7c4938b747f22c4571c2e2740efeaaadac5b47",
+    "perth_wstate_7.qasm": "7cb3700b446090dafa1a8b5d4b7324a53cbae5558125f904eb205afc1a25bcac",
+    "results.csv": "78a7109e5732bff3a318d82ba7540a8ccdfbc3b4d71b1888834c5143af349a15"
+  },
+  "limits": "Median-error analytical proxy and gate-specific fake noise differ. Rank agreement is descriptive, not physical validity. No fitting, reward change or hardware measurement.",
+  "rankings": [
+    {
+      "family": "bv",
+      "fidelity_best": "lagos",
+      "logical_qubits": 3,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "bv",
+      "fidelity_best": "perth",
+      "logical_qubits": 5,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "bv",
+      "fidelity_best": "perth",
+      "logical_qubits": 7,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "ghz",
+      "fidelity_best": "perth",
+      "logical_qubits": 3,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "ghz",
+      "fidelity_best": "perth",
+      "logical_qubits": 5,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "ghz",
+      "fidelity_best": "perth",
+      "logical_qubits": 7,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "graphstate",
+      "fidelity_best": "perth",
+      "logical_qubits": 3,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "graphstate",
+      "fidelity_best": "perth",
+      "logical_qubits": 5,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "graphstate",
+      "fidelity_best": "perth",
+      "logical_qubits": 7,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "qaoa",
+      "fidelity_best": "perth",
+      "logical_qubits": 3,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "qaoa",
+      "fidelity_best": "perth",
+      "logical_qubits": 5,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "qaoa",
+      "fidelity_best": "perth",
+      "logical_qubits": 7,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "qft",
+      "fidelity_best": "perth",
+      "logical_qubits": 3,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "qft",
+      "fidelity_best": "perth",
+      "logical_qubits": 5,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "qft",
+      "fidelity_best": "perth",
+      "logical_qubits": 7,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "wstate",
+      "fidelity_best": "perth",
+      "logical_qubits": 3,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "wstate",
+      "fidelity_best": "perth",
+      "logical_qubits": 5,
+      "proxy_best": "perth"
+    },
+    {
+      "family": "wstate",
+      "fidelity_best": "perth",
+      "logical_qubits": 7,
+      "proxy_best": "perth"
+    }
+  ],
+  "rows": 36,
+  "scope": "Local fake-backend noise only; fidelity before readout; output TV includes readout and finite-shot sampling"
+}

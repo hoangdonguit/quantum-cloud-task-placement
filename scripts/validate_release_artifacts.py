@@ -83,7 +83,7 @@ def check_pdf(pdf, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--docx', type=Path, default=REPORT_DIR / 'NT409_Project6_ban_phat_hanh.docx')
+    parser.add_argument('--docx', type=Path, default=REPORT_DIR / 'NT409_Project6.docx')
     parser.add_argument('--reference', type=Path, default=ROOT / 'docs/reference/report_reference.json')
     parser.add_argument('--pdf', type=Path)
     parser.add_argument('--output', type=Path)

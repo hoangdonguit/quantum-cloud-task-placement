@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "all_fields_and_row_order_match": true,
+      "npz_sha256": "5711033dced5318dec8ca60cdac5878c2674edfb546534d5b95f95d77b08cd30",
+      "rows": 54,
+      "split": "confirmation"
+    },
+    {
+      "all_fields_and_row_order_match": true,
+      "npz_sha256": "428c686c50619bc350be109b56372cd94e1ba866c376f3d1b4a0b81ddef57170",
+      "rows": 38,
+      "split": "val"
+    }
+  ],
+  "scope": "NPZ scheduler inputs match every regenerated per-circuit feature record, no policy calls"
+}

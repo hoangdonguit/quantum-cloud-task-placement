@@ -1,0 +1,3 @@
+# Additive to requirements.txt and requirements-report.txt; no historical package upgrade.
+simpy==4.1.1
+psutil==7.2.2

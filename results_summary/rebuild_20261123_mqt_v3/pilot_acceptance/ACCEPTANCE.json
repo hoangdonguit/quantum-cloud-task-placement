@@ -1,0 +1,16 @@
+{
+  "budget_selection_sha256": "9224280d576bad4e749da4ea289d6248d090b85e39a7fdf14dca3682f93e3380",
+  "confirmation_evaluated": false,
+  "limits": "Pilot is validation model/budget screening, not final efficacy or proof of convergence beyond1M. Validation can be nonmonotonic.",
+  "milestone_models_hash_checked_and_loaded": 81,
+  "pilot_runs_passed": 27,
+  "script_sha256": "6690a67c1e4dbb5fae3e6e136cbf35c8aeb3b90bd0b341b5a9b2466ea75a4712",
+  "selected_budget": 1000000,
+  "selection_protocol_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "total_training_steps": 27000000,
+  "training_rerun_needed": false,
+  "validation_csvs_checked": 2700,
+  "validation_rows_checked": 270000,
+  "validation_workloads_replayed_per_milestone": 1,
+  "worker_full_panel_reload_checks": 27
+}

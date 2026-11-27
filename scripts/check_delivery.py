@@ -28,7 +28,7 @@ def main():
     # Historical report correction metadata stays immutable; source DOCX bytes are archived.
     from scripts.validate_release_artifacts import check_docx
     report_check=check_docx(
-        ROOT/'docs/release_20261118/NT409_Project6_ban_phat_hanh.docx',
+        ROOT/'docs/release_20261118/NT409_Project6.docx',
         ROOT/'docs/reference/report_reference.json',
         ROOT/'results_summary/release_20261118/speed_sensitivity_release.csv')
     assert json.loads((base/'report_numbers_verification.json').read_text())['error_count']==0

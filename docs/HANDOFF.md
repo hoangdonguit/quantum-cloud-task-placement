@@ -1,8 +1,8 @@
 # Bàn giao và khôi phục NT409
 
-Báo cáo duy nhất: [NT409_Project6_ban_phat_hanh.docx](release_20261118/NT409_Project6_ban_phat_hanh.docx).
-SHA256: `372ccc881f95aa228f807bfe4e6dd580c1e7253dea6cb4b8aea30a668c35bcb3`.
-Có22 bảng/17 Equation native. Phiên dọn docs/data không sửa báo cáo, không cập nhật mục lục hoặc xuất PDF. PDF vẫn chưa nghiệm thu; nhóm cần cập nhật trường bằng Word và rà bản xuất riêng trước khi nộp.
+Báo cáo duy nhất: [NT409_Project6.docx](release_20261118/NT409_Project6.docx).
+Bản DOCX đã được nhóm đổi tên và chỉnh sửa sau snapshot bàn giao lịch sử. Checksum của snapshot không đại diện cho file hiện hành; xem `REPORT_MANIFEST.json` cạnh báo cáo.
+Cấu trúc hiện kiểm được: 22 bảng và 17 công thức Equation native. Chưa cập nhật mục lục hoặc xuất PDF trong lượt chỉnh văn phong này. PDF vẫn chưa nghiệm thu; nhóm cần cập nhật trường bằng Word và rà bản xuất riêng trước khi nộp.
 
 ## Luồng sử dụng
 

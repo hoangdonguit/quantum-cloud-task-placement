@@ -1,0 +1,69 @@
+{
+  "auxiliary": {
+    "completed": 0,
+    "planned": 720
+  },
+  "backup_after_cleanup": "backup/20261123T075558Z",
+  "backup_before_changes": "backup/20261123T044138Z",
+  "budget_selection_sha256": "9224280d576bad4e749da4ea289d6248d090b85e39a7fdf14dca3682f93e3380",
+  "checks": {
+    "auxiliary_final_fixture": "195 comparisons, separate correction families, lock/infer/resume/checker",
+    "external_regeneration": "92/92 numeric/canonical bodies reproduced;83/92 byte-identical QASM,9Draper gate aliases differ; all NPZ rows aligned",
+    "external_validation_smoke": "3 loaded smoke models x5workloads,21case input preflight",
+    "full_numeric_signature_overlap": "0 between primary splits,0 external split overlap,0 external confirmation overlap with any primary",
+    "learning_curve_fixture": "630 synthetic CSV curves, known SD,2figure outputs; no training",
+    "main_runner_smoke": "3 algorithms x2000steps with actual checkpoint reload-validation",
+    "pilot_acceptance": "2700CSV checked;81milestones hash/load/single-workload replay;27recorded full-panel reload checks;81parameter sets finite",
+    "resource_probe": "9 isolated-process runs x10000steps; real hp; replay not yet full",
+    "stress_smoke": "21conditions x7policies,1validation workload each; no efficacy claim",
+    "unit_tests_passed": 34
+  },
+  "cleanup_catalog": "results_summary/cleanup_20261119/CLEANUP_CATALOG.json",
+  "continue_scope": "unchanged full324tune+630main+720aux, user explicitly requested no reductions",
+  "created_utc": "2026-11-23T07:53:36.977064+00:00",
+  "evidence_files": {
+    "results_summary/rebuild_20261123_mqt_v3/engineering/aer36.csv": "78a7109e5732bff3a318d82ba7540a8ccdfbc3b4d71b1888834c5143af349a15",
+    "results_summary/rebuild_20261123_mqt_v3/engineering/aer_scope.json": "114301206b6dd73515dc810b5f739db9ee2ed6424450ee6468645cdd0bad0c49",
+    "results_summary/rebuild_20261123_mqt_v3/engineering/mqt_survey_profiles.csv": "05070823ca9b095698fb779e9778871954711713e1c4a418ec89b0792b0d5814",
+    "results_summary/rebuild_20261123_mqt_v3/engineering/mqt_unsupported_inputs.json": "4e6659351e83d2a4ae2529214114582423e8a6eb48bd32203fad43f8986607a5",
+    "results_summary/rebuild_20261123_mqt_v3/engineering/resource_probe.csv": "4c8aea6a882f2544d0dea0f68dbe31ce13e78bdbd31f46ae062f6b5d0cbfa40e",
+    "results_summary/rebuild_20261123_mqt_v3/engineering/tests34.txt": "ad4facc9a627651eb9d2dd1100feaf9c7bde2fecda6fb265d2ed1625172f591e"
+  },
+  "external_corpus": {
+    "confirmation_circuits": 54,
+    "confirmation_policy_calls": 0,
+    "root": "results/rebuild_20261123_external_mqt_v2",
+    "validation_circuits": 38
+  },
+  "feature_leakage_check": "FEATURE_LEAKAGE_CHECK.json",
+  "fingerprint": "34b7225cd97d5406fdf9822336362c9a5aaf24a2f9a560586f711953cf807a43",
+  "limits": [
+    "27pilot completed; full tuning/main/aux/evaluation still pending",
+    "no new final score or scientific superiority claim",
+    "primary test historically inspected; external family+compilation shift, no absolute physical identity proof",
+    "runtime19.95/calibration not independently physically verified",
+    "DOCX/demo not updated to unrun results"
+  ],
+  "main": {
+    "completed": 0,
+    "planned": 630
+  },
+  "main_source_snapshot_verified": true,
+  "no_stage_commit_push": true,
+  "operations_lock_sha256": "fb5e9512d6b0168b7dc68be9cb3e67a0e01de3d77d996b992e887b7831a6bd2c",
+  "primary_pilot": {
+    "acceptance": "pilot_acceptance/ACCEPTANCE.json",
+    "completed": 27,
+    "planned": 27,
+    "training_steps": 27000000
+  },
+  "primary_root": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/rebuild_20261123_mqt_v3",
+  "protocol_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "restore_check": "results_summary/rebuild_20261123_mqt_v3/RESTORE_CHECK.json",
+  "selected_budget": 1000000,
+  "tuning": {
+    "completed": 0,
+    "planned": 324
+  },
+  "updated_utc": "2026-11-23T14:43:58.177964+00:00"
+}

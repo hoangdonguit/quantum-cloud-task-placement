@@ -1,0 +1,32 @@
+[
+  {
+    "error": "ValueError('num_qubits must be an even integer \u2265 4.')",
+    "family": "cdkm_ripple_carry_adder",
+    "requested_size": 3
+  },
+  {
+    "error": "ValueError('num_qubits must be an even integer \u2265 4.')",
+    "family": "cdkm_ripple_carry_adder",
+    "requested_size": 7
+  },
+  {
+    "error": "ValueError('num_qubits must be an even integer \u2265 4.')",
+    "family": "cdkm_ripple_carry_adder",
+    "requested_size": 27
+  },
+  {
+    "error": "ValueError('num_qubits must be an even integer \u2265 2.')",
+    "family": "draper_qft_adder",
+    "requested_size": 3
+  },
+  {
+    "error": "ValueError('num_qubits must be an even integer \u2265 2.')",
+    "family": "draper_qft_adder",
+    "requested_size": 7
+  },
+  {
+    "error": "ValueError('num_qubits must be an even integer \u2265 2.')",
+    "family": "draper_qft_adder",
+    "requested_size": 27
+  }
+]

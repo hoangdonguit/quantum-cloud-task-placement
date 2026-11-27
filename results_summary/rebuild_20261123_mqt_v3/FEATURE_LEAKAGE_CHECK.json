@@ -1,0 +1,22 @@
+{
+  "external_confirmation_overlap_any_primary": 0,
+  "external_val_confirmation_numeric_overlap": 0,
+  "primary_pairs": [
+    {
+      "first": "train",
+      "identical_full_numeric_signatures": 0,
+      "second": "val"
+    },
+    {
+      "first": "train",
+      "identical_full_numeric_signatures": 0,
+      "second": "confirmation"
+    },
+    {
+      "first": "val",
+      "identical_full_numeric_signatures": 0,
+      "second": "confirmation"
+    }
+  ],
+  "scope": "Exact equality of all logical/class feature values; not physical circuit identity, no policy evaluation"
+}

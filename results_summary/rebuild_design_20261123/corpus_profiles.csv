@@ -1,0 +1,5 @@
+source,split,rows,eligible_rows_base,families,family_width_groups,unique_feature_signatures,eligible_depth_median,eligible_depth_p95
+MQT,train,45236,24528,12,444,444,45.0,203.0
+MQT,val,7334,3688,12,72,72,35.0,156.0
+synthetic,train,384,320,4,24,206,16.0,25.0
+synthetic,val,192,192,4,12,105,16.0,25.0

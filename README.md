@@ -1,9 +1,27 @@
 # Quantum Cloud Task Placement
 
+Đồ án học phần **NT409 — Quantum Computing and Applications**, Project 6: **Task Placement Policies: Heuristics versus Deep Reinforcement Learning**.
+
+**Giảng viên hướng dẫn:** Thạc sĩ Phan Trung Phát.
+
+| Thành viên | MSSV |
+|---|---|
+| Nguyễn Đăng Khoa | 24520820 |
+| Nguyễn Thành Nghĩa | 24521147 |
+| Hoàng Xuân Đồng | 23520297 |
+
+Nhóm nghiên cứu bài toán phân bổ tác vụ lượng tử trực tuyến, so sánh heuristic với học tăng cường sâu trên cùng điều kiện mô phỏng. Mục tiêu là xác định điều kiện áp dụng và các đánh đổi giữa thời gian hoàn thành và chất lượng ước lượng.
+
+## Trạng thái thực nghiệm
+
+Báo cáo và demo hiện hành trình bày **bộ kết quả lịch sử**. Bộ thực nghiệm mở rộng bắt đầu ngày 23/11/2026 đang được thực hiện; chưa dùng các kết quả tạm thời để thay thế kết luận trong báo cáo. Hướng dẫn chạy, dừng an toàn và tiếp tục bộ mới nằm trong [REBUILD_HANDOFF.md](docs/REBUILD_HANDOFF.md). Chỉ cập nhật nội dung thực nghiệm sau khi hoàn tất kiểm tra artifact và tổng hợp kết quả.
+
+Bộ mới sử dụng dữ liệu CSV canonical, observation compact58 và replay buffer 50.000 phần tử. Đánh giá trên nhóm dữ liệu lịch sử vẫn mang tính hồi cứu; tập mạch MQT bổ sung được báo cáo riêng, không gọi toàn bộ nghiên cứu là đánh giá trên một tập test chưa từng được xem.
+
 ## Bản hiện hành
 
-Báo cáo duy nhất dùng để chốt nội dung: [NT409_Project6_ban_phat_hanh.docx](docs/release_20261118/NT409_Project6_ban_phat_hanh.docx).
-Các bản chỉnh lý/source cũ giữ để truy vết, không dùng làm bản nộp. PDF chưa nghiệm thu; phiên dọn repo này không xuất PDF hoặc cập nhật mục lục.
+Báo cáo duy nhất dùng để chốt nội dung: [NT409_Project6.docx](docs/release_20261118/NT409_Project6.docx).
+Các bản báo cáo trước được lưu trong archive/snapshot lịch sử ngoài cây tài liệu hiện hành. Bản PDF tương ứng chưa được nghiệm thu; cần cập nhật mục lục, trường tham chiếu và rà bản xuất trước khi nộp.
 
 Demo chính: [mở docs/demo/demo.html](docs/demo/demo.html), có case thắng cục bộ và case thua. [Hướng dẫn demo](docs/DEMO_GUIDE.md).
 Khôi phục source → evidence → overlay: [HANDOFF.md](docs/HANDOFF.md).
@@ -29,13 +47,11 @@ Công cụ báo cáo cần distribution `python-docx==1.2.0` (import `docx`) và
 Không commit đường dẫn interpreter cá nhân. Chưa có selector interpreter trong `.vscode/settings.json`; file riêng của nhóm được giữ nguyên.
 LibreOffice/UNO là môi trường render riêng, không phải dependency train. Các script render/repair thất bại đã chuyển sang archive ngoài repo; xem danh mục dọn dẹp. Không dùng lại để ghi đè DOCX hiện hành.
 
-Đồ án NT409 — Project 6: **Task Placement Policies: Heuristics versus Deep Reinforcement Learning**.
-
 So sánh heuristic và DRL trên cùng môi trường đặt tác vụ lượng tử trực tuyến, cùng thông tin đầu vào, reward và workload. Mục tiêu là xác định **điều kiện nào DRL có lợi**, không giả định trước DRL luôn thắng.
 
 Trong các bảng, **PPO** là tên rút gọn của **MaskablePPO**.
 
-## Kết quả chính
+## Kết quả chính của bộ lịch sử
 
 Đợt thực nghiệm ngày 09/11/2026 đã hoàn thành **108 lượt tuning + 630 lượt train chính**. Có 21 kịch bản, 3 DRL, 10 training seed/cặp case–thuật toán, 200 test workload/model; tổng cộng 126.000 dòng đánh giá DRL chính.
 
@@ -59,7 +75,7 @@ Các bảng truy vết ở [`results_summary/`](results_summary/). Hình learnin
 
 ![Learning curve base](results_summary/figures/learning_base.png)
 
-## Bài toán và giả định
+## Bài toán và giả định của bộ được báo cáo
 
 - FIFO trên từng QPU, một tác vụ được đặt ở mỗi quyết định; action masking loại node không đủ qubit.
 - Observation có `5 + 10N` chiều (55 chiều khi N=5), gồm task, sức chứa/chất lượng node, hàng đợi và ước lượng exec/fidelity tương đối.
@@ -122,7 +138,7 @@ OFAT tái sử dụng base một lần, cộng interaction và reward thành 21 
 
 360 cấu hình: Perth/Lagos/Nairobi × n=2..7 × GHZ chain/star × optimization0/2 × seed409..413, 8192 shots. n=2 là Bell, chain/star khi đó trùng mạch.
 
-Đợt Aer cũ bị dừng, nguyên nhân gốc chưa xác định. **Chỉ phân tích `quantum_validation_repaired/`**: density_matrix, một luồng, timeout 120s/cấu hình, checkpoint riêng; xác minh cổng native và lỗi theo physical tuple. `scripts/repair_quantum.py` giữ ở repo root.
+Bộ số liệu Aer được phân tích là ** `quantum_validation_repaired/`**: density_matrix, một luồng, timeout 120s/cấu hình, checkpoint riêng; xác minh cổng native và lỗi theo physical tuple. `scripts/repair_quantum.py` giữ ở repo root.
 
 Success trong cơ sở Z là tần suất `00...0` hoặc `11...1`; **không đồng nhất fidelity trạng thái hay chứng nhận entanglement**. Wilson CI chỉ bao gồm nhiễu lấy mẫu shots. MAE so với success: layout .01794, median .03963 gộp 360 cấu hình; median tốt hơn tại Perth/Nairobi, layout tốt rõ ở Lagos. Kiểm tra hạng trên 3 backend chỉ có tính khám phá. Aer nhỏ chưa thay mô hình median trong scheduler.
 
@@ -189,7 +205,7 @@ Timing dùng cùng trạng thái trên quỹ đạo baseline, xáo thứ tự đ
 
 ## Tái tạo từ đầu khi cần
 
-Không chạy lại toàn bộ trước hạn nộp nếu đã có bộ kết quả hoàn chỉnh. `scripts/run_experiments.sh`/`experiments/official.py` lưu giao thức lịch sử, có stage Aer cũ; stage đó chưa được thay đổi để bảo toàn fingerprint. Đường Aer hoàn tất thực tế là script sửa độc lập tại root.
+Phần này mô tả cách tái tạo bộ lịch sử, tách biệt với bộ mở rộng đang chạy. Không ghi kết quả tái tạo vào thư mục kết quả gốc. `scripts/run_experiments.sh`/`experiments/official.py` lưu giao thức lịch sử, có stage Aer cũ; stage đó chưa được thay đổi để bảo toàn fingerprint. Đường Aer hoàn tất thực tế là script sửa độc lập tại root.
 
 Có thể tái tạo phần classical với cấu hình siêu tham số đã chọn, **không chạy lại tuning**, tại một root mới:
 

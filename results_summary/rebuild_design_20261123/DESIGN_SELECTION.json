@@ -1,0 +1,57 @@
+{
+  "status": "validation_screen_complete_not_final_confirmation",
+  "main_corpus": "historical MQT canonical split; retrospective development",
+  "supplementary_corpus": "synthetic four templates, not representative replacement",
+  "replay_capacity": 50000,
+  "state_reference": "historical55",
+  "state_candidate": "compact58; lower validation score at matched 60k, no efficacy claim",
+  "full_fifo": "not default: completion alias is not proof of missing reward-relevant state",
+  "screen": {
+    "algorithms": [
+      "DQN",
+      "DDQN3"
+    ],
+    "training_seeds": [
+      7100,
+      7101,
+      7102
+    ],
+    "validation_workloads": [
+      61000,
+      61001,
+      61002,
+      61003,
+      61004,
+      61005,
+      61006,
+      61007,
+      61008,
+      61009,
+      61010,
+      61011,
+      61012,
+      61013,
+      61014,
+      61015,
+      61016,
+      61017,
+      61018,
+      61019
+    ],
+    "steps_per_trial": 60000,
+    "replay_trials": 12,
+    "compact_trials": 3,
+    "confirmation_evaluated": false
+  },
+  "main_v2_fingerprint_unchanged": "c59260b7bd1ce4be07997d41b6df8ccd65adc7d8d5d78a1954b34027f27034bb",
+  "next_gate": "Integrate/version next pilot against MQT and validation-selected representation before tuning/main. Do not resume old synthetic v2 by default.",
+  "source_hashes": {
+    "rebuild/compact.py": "f3308283f91bd1783187182a75f32931f956c4c5e61d5e453f961267c22a62db",
+    "scripts/rebuild_design_study.py": "51551383c89c83e295f322da95fed2bb1935104383441dfe44dc4267991705cd",
+    "scripts/rebuild_replay_trial.py": "fb87abe03726cc1f18741cb59cab22ed70213b8f996230c88f19de50b5f8c485",
+    "scripts/rebuild_compact_trial.py": "8ffcca4d6932e6fe5b75febbd191a6542ba732833351468f4e11639380822b1c",
+    "scripts/summarize_rebuild_design.py": "c2a344f8c0bd50fa18adb2c88185d254e299fccd23a680e6920cccc07bd10e90",
+    "tests/test_rebuild_control_core.py": "4e8b74f9eb9b8591285e00d5f4130bdb6194672f7b17fb4ae2ee32029b3ca510",
+    "tests/test_rebuild_compact.py": "cd3e692255803a2e4640dc084a8945ab6e08037a32f4202b6f62b08a1b88a982"
+  }
+}
