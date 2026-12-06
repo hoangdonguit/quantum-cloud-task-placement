@@ -1,0 +1,11 @@
+{
+  "controller_exit": 0,
+  "signal_sent": true,
+  "elapsed_seconds": 9.52758636699582,
+  "run_status": {
+    "elapsed_seconds": 8.228510643006302,
+    "error": null,
+    "phase": "training",
+    "status": "paused"
+  }
+}

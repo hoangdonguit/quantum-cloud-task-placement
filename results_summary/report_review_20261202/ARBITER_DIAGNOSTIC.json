@@ -1,0 +1,9 @@
+{
+  "limitations": "Does not randomize offers;onlytestsconditionalarbitration. Validationpanel and limited3randomrepeats;no new Holm test.",
+  "primary_metrics_unchanged": true,
+  "raw_sha256": "65dc7902034ddc642a5059f2c8620a2cd8c8704546873fc9b41b88a6c4f31582",
+  "rows": 800,
+  "scope": "Post-hoc validation diagnostic;not confirmatory,not model selection",
+  "summary_sha256": "ebc52ad4955b23b14abb27378717083eb1c5a6b279fed621493fb82291f5ff9c",
+  "training_performed": false
+}

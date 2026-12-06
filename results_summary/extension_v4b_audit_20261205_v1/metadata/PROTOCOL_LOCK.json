@@ -1,0 +1,25 @@
+{
+  "banks": {
+    "banks/long_rate10_tasks600/train.npz": "9e11e1b24f95bb2c891c145edf4b87ef696061d3943b488aaf14f52307037dfd",
+    "banks/long_rate10_tasks600/val.npz": "eb4101991850b1c8bc83557d34f7036e41b63312a7ab918f827ca87be2e7b33b"
+  },
+  "locked_before_scoring": true,
+  "protocol_sha256": "b9d783098dbca2d7d9f7798d5e6ede54fc8c70d6ba41733f371b0c82487d9068",
+  "sources": {
+    "extensions/checkpoint.py": "4b026bf4301eb9da1baf72beff264ce6c00e77b93e45f298bdf4bc7f14f2222c",
+    "extensions/cooperative.py": "ee7477c2c474324ce64d4edfea619ad10365ad766d7cf285b16121c0f2b36ad7",
+    "extensions/event_queue.py": "b70980eefe6213c85d174f1fe5979a01dc762cf8d0334621a380b17f4fa25144",
+    "extensions/gym_env.py": "82c89ac368110a819df93aba452d5a967baa8b68682f9564241d263e81b71f26",
+    "extensions/heuristics.py": "4d3defc02f8283eecb9a04a1df712ad346731aaa7646b1adf9ca2d6b8ed0c0cf",
+    "extensions/online.py": "b285c5ec5c71071ef7c14aae0d733b9be13262edf22723f5d28d214bc8e103c0",
+    "scripts/extension_v3/aer_panel.py": "a7054b37a8c15a4b6582a960210253702f89c0adfa60bfe1cf3fb0797347a02e",
+    "scripts/extension_v3/common.py": "91cf8c4a217f43762b29f4d8d085fd8851a01155c05cb4ff3bb64c9179389e52",
+    "scripts/extension_v3/control.py": "8651cb8a7cd176753d3ab7617f3175897f5cda39cbbb59f0a66421b29f1eda08",
+    "scripts/extension_v3/controller.py": "a3577113b20bea34a6633df0ccf3d2482a55a542975bb97503f93060af3ff741",
+    "scripts/extension_v3/events.py": "e484b7191b99e37c7202a34106dd1bbd8072b1cf43dc894d82d03b0fa21cd23b",
+    "scripts/extension_v3/prepare.py": "b9816f610f86b3d155490725387687b7ca71d84b1c83cf25ab42a035496a48d1",
+    "scripts/extension_v3/probe.py": "a594a0daf7bb138e3c91e89dcb6a14b10aaa3328a3054b2b1ea0c79f8955fdfe",
+    "scripts/extension_v3/summarize.py": "8f7942c7fcb6093c2b1e3cfc51cf29135c932e7a856baec7fa0e7836f1f5860b",
+    "scripts/extension_v4/highload_500k.py": "9650e55c093056a7116ea7cc3b5768075704f198f6d02f951d20188311012897"
+  }
+}

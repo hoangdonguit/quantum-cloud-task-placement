@@ -1,0 +1,32 @@
+{
+  "protocol_sha256": "c528ae19d20f6a78fc05fd53ef2fd9091aaf54ab63a24d1e6c1c37323c0982b2",
+  "raw_sha256": "d5b52045be69fb7854a6d28fbd84e6cf0bde96acbc72cbdbabf18941880c5dcb",
+  "selected": {
+    "downtime": {
+      "candidate": 6,
+      "policy": {
+        "lambda": 1.0,
+        "m": 0.5,
+        "name": "GreedyScoreTuned"
+      },
+      "validation_mean": -0.42658002658653177
+    },
+    "fifo": {
+      "candidate": 6,
+      "policy": {
+        "lambda": 1.0,
+        "m": 0.5,
+        "name": "GreedyScoreTuned"
+      },
+      "validation_mean": -0.4227098749879297
+    },
+    "sjf": {
+      "candidate": 3,
+      "policy": {
+        "name": "GreedyFlow"
+      },
+      "validation_mean": 0.17098087794339417
+    }
+  },
+  "selection_split": "val"
+}

@@ -1,0 +1,10 @@
+{
+  "scientific_completion_verified": true,
+  "all_corrected_summaries_complete": true,
+  "no_new_inference_or_training": true,
+  "report_path": "docs/current/NT409_Project6_bao_cao_hoan_thien_v2.docx",
+  "report_sha256_observed": "c550df778a21824950dbe6f46881b702983a56f886ef9abdfadeabc528e8aa53",
+  "report_not_written_by_audit": true,
+  "original_protocol_sha256": "07a86a3d14d727070e8e08fcb2b5a82345c4fae87aae007bc1d010924af41a4c",
+  "original_summarizer_sha256_unchanged": "8f7942c7fcb6093c2b1e3cfc51cf29135c932e7a856baec7fa0e7836f1f5860b"
+}

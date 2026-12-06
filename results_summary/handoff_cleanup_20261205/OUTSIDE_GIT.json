@@ -1,0 +1,26 @@
+[
+  {
+    "path": ".vscode/settings.json",
+    "reason": "User/local/private/raw state stays outside Git"
+  },
+  {
+    "path": "results_summary/evidence_inventory_20261203_v2/metadata/protocols/AUX_LOCK.json",
+    "reason": "Large/generated artifact; backed up and referenced by manifest, outside Git"
+  },
+  {
+    "path": "results_summary/extension_v3_audit_20261205_v1/recomputed/summary/long/per_workload_repeat_means.csv",
+    "reason": "Large/generated artifact; backed up and referenced by manifest, outside Git"
+  },
+  {
+    "path": "results_summary/extension_v3_audit_20261205_v1/recomputed/summary/short/per_workload_repeat_means.csv",
+    "reason": "Raw-derived large per-workload data, regenerable from saved raw and backed up"
+  },
+  {
+    "path": "results_summary/extension_v4b_audit_20261205_v1/recomputed/summary/long/per_workload_repeat_means.csv",
+    "reason": "Large/generated artifact; backed up and referenced by manifest, outside Git"
+  },
+  {
+    "path": "results_summary/handoff_cleanup_20261205/MOVED_FILES.csv",
+    "reason": "Large/generated artifact; backed up and referenced by manifest, outside Git"
+  }
+]

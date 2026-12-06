@@ -1,0 +1,9 @@
+{
+  "changed": [
+    "scripts/extension_v3/status.sh",
+    "scripts/extension_v3/launch.sh"
+  ],
+  "purpose": "Use completed audit pointer; prevent unnecessary rerun after all planned work completed",
+  "originals": "operations_before/",
+  "scientific_python_sources_protocol_raw_weights_unchanged": true
+}

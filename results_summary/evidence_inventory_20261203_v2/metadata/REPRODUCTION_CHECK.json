@@ -1,0 +1,18 @@
+{
+  "supplementary_tables_byte_identical": [
+    "gamma_contrast_provenance",
+    "aer36_selection_pairs",
+    "aer36_selection_rules_long",
+    "aer36_selection_summary",
+    "priority_tails_comparison_long",
+    "priority_tails_comparison_wide",
+    "retrained_vs_frozen_existing_raw",
+    "retrained_frozen_seed_provenance",
+    "retrained_frozen_workload_fingerprints",
+    "cost_same_scope"
+  ],
+  "v1_files_unchanged": true,
+  "reports_unchanged": true,
+  "scope": "Saved-data analysis rerun only; no inference, model loading, Aer or training",
+  "out_directory_removed_after_check": true
+}

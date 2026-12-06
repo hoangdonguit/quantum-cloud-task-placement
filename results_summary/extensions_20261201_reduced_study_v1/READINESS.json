@@ -1,0 +1,20 @@
+{
+  "baseline_rows_verified": 960,
+  "extension_tests_passed": 20,
+  "pending": [
+    "Review scope/limitations and tables",
+    "Update report after parent results check"
+  ],
+  "scope": "Single rate0.5/tasks60 case;5seeds;exploratory reduced study; no final efficacy yet",
+  "smoke_jobs_completed": 5,
+  "source_sha256": "8a20c9d52a52a7bf2719802afa2b5208ebbe5cebdea6ca963c860f5f3fb7df98",
+  "study_jobs": 25,
+  "study_steps_per_job": 49152,
+  "study_training_started": true,
+  "study_jobs_completed": 25,
+  "loaded_validation_smoke_models": 25,
+  "study_final_lock_created": true,
+  "final_evaluation_started": true,
+  "final_evaluation_completed": true,
+  "statistical_summary": "analysis_v1"
+}

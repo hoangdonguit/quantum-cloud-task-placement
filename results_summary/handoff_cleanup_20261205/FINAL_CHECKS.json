@@ -1,0 +1,30 @@
+{
+  "protected_runtime_config_test_files_unchanged": 78,
+  "scientific_sources_and_protocol_hashes_unchanged": true,
+  "source_map_artifacts_hashes_verified": 7,
+  "staged_unchanged": true,
+  "tests_passed": 70,
+  "demo_cases": 3,
+  "demo_traces": 21,
+  "exported_csvs": 10,
+  "raw_hashes_checked_by_exporter": 3716,
+  "link_check": {
+    "passed": true,
+    "checked_links_and_paths": 88,
+    "missing": [],
+    "scope": "Maintained Markdown and source-map paths only; not historical links, DOCX hyperlinks or browser visual review"
+  },
+  "cache_removed_and_recreatable": true,
+  "no_scientific_train_evaluation_aer": true,
+  "existing_tests_include_small_training_fixtures": true,
+  "docx_pdf_bytes_unchanged": true,
+  "full_preclean_restore_passed": true,
+  "snapshot_root": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641",
+  "notes": [
+    "No new environment installation or model inference",
+    "No PDF render or browser visual acceptance",
+    "No external/off-machine backup"
+  ],
+  "post_cleanup_restore_all_file_sha_and_smokes_passed": true,
+  "post_cleanup_overlay": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641/post_cleanup_v1"
+}

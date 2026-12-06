@@ -1,0 +1,645 @@
+proxy,target,group,n,spearman_ties_average_ranks,mean_error,MAE_predictive_surrogate,scope
+proxy_layout_gate_only,state_fidelity_before_readout,all,636,0.98941826936826072,0.027010889618909541,0.034930061957782858,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(3), 'lagos')",6,0.94285714285714295,0.00021113057898445678,0.00021113057898445678,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(3), 'nairobi')",6,0.48571428571428577,8.9146079482312526e-05,0.00022072554215825843,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(3), 'perth')",6,0.82857142857142874,0.0003068749078947719,0.0003068749078947719,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(5), 'lagos')",6,0.82857142857142874,0.00028000308629453724,0.00028000308629453724,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(5), 'nairobi')",6,0.82857142857142874,0.00020056209090418831,0.0003321415535801342,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(5), 'perth')",6,0.88571428571428579,0.00036678240376514237,0.00038534910232022418,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(7), 'lagos')",8,0.56097560975609762,0.00028405906451965668,0.00028405906451965668,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(7), 'nairobi')",8,0.68292682926829273,0.00022831194633889107,0.00032699654334585049,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('bv', np.int64(7), 'perth')",8,0.75609756097560976,0.0004055020322684677,0.00041942705618477905,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(3), 'lagos')",16,0.97085662795653194,0.0059349667728743616,0.0059349667728743616,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(3), 'nairobi')",16,0.7766853023652257,0.006185894395053293,0.006185894395053293,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(3), 'perth')",16,0.97085662795653194,0.0073802957356119345,0.0073802957356119345,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(5), 'lagos')",16,0.97014250014533188,0.0043899007468144596,0.0071628087525076461,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(5), 'nairobi')",16,0.77611400011626552,0.030086204489036462,0.030086204489036462,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(5), 'perth')",16,-0.77611400011626552,0.0032375858164856858,0.012559956236551484,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(7), 'lagos')",16,0.7766853023652257,0.012269187625057923,0.012269187625057923,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(7), 'nairobi')",16,0.19402850002906638,0.031257315158110692,0.031257315158110692,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(7), 'perth')",16,0.97014250014533188,0.0073540355868528667,0.012685476216975883,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(3), 'lagos')",4,1,0.0084677065936767104,0.0084677065936767104,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(3), 'nairobi')",4,1,0.011121610298805013,0.011121610298805013,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(3), 'perth')",4,1,0.0085688671666191429,0.0085688671666191429,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(5), 'lagos')",10,0.96363636363636351,0.028240129158228877,0.028240129158228877,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(5), 'nairobi')",10,0.99999999999999989,0.066377962596697052,0.066377962596697052,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(5), 'perth')",10,0.9878787878787878,0.012252095272620455,0.012252095272620455,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(7), 'lagos')",10,0.9878787878787878,0.052971981310059334,0.052971981310059334,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(7), 'nairobi')",10,0.89090909090909087,0.13798280796334003,0.13798280796334003,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(7), 'perth')",10,0.95151515151515142,0.051130165368101207,0.051130165368101207,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(3), 'lagos')",16,0.93294258936673358,0.030667339392637376,0.030667339392637376,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(3), 'nairobi')",16,0.92341779084538189,0.049063723093119592,0.049063723093119592,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(3), 'perth')",16,0.92194503519810067,0.028652099694022812,0.028652099694022812,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(5), 'lagos')",16,0.92420922739725841,0.048941066689299442,0.048941066689299442,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(5), 'nairobi')",16,0.93823529411764706,0.12731078798098389,0.12731078798098389,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(5), 'perth')",16,0.91764705882352937,0.041320834507175538,0.041320834507175538,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(7), 'lagos')",16,0.7617647058823529,0.060586136028243184,0.060586136028243184,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(7), 'nairobi')",16,0.58823529411764708,0.15591002325406986,0.15591002325406986,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(7), 'perth')",16,0.91176470588235303,0.060618937346668282,0.060618937346668282,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(3), 'lagos')",16,0.99705448550158138,0.0024118819705152977,0.0065942956733002073,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(3), 'nairobi')",16,0.796463642264577,-0.0053940404576353768,0.01120762627965699,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(3), 'perth')",16,0.99115475481814019,0.0046169917636142005,0.0055658219215997812,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(5), 'lagos')",16,0.93215744798372713,-0.036431550513342945,0.036431550513342945,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(5), 'nairobi')",16,0.65781997120370617,0.096947017786575912,0.096947017786575912,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(5), 'perth')",16,0.96313103407179401,-0.013231622794963663,0.014754958366561294,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(7), 'lagos')",16,0.91685087367594265,-0.02479096089754506,0.02479096089754506,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(7), 'nairobi')",16,0.90294117647058825,0.093060333173799928,0.093060333173799928,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('qft', np.int64(7), 'perth')",16,0.89411764705882346,-0.00965336271794872,0.016970474475145055,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(3), 'lagos')",8,0.86070687607954677,0.0088686108633340005,0.0088686108633340005,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(3), 'nairobi')",8,0.86070687607954677,0.01649746106115979,0.01649746106115979,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(3), 'perth')",8,0.90112711377916599,0.0071684048843190518,0.0071684048843190518,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(5), 'lagos')",8,0.63433504741654667,-0.019768773776830201,0.019768773776830201,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(5), 'nairobi')",8,0.85106449634699022,0.091897977090417207,0.091897977090417207,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(5), 'perth')",8,0.78072005835882663,-0.011766657104451114,0.011766657104451114,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(7), 'lagos')",8,0.66666666666666685,-0.031276980681683435,0.031276980681683435,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(7), 'nairobi')",8,0.90476190476190477,0.031659538754672076,0.031659538754672076,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(7), 'perth')",8,0.83333333333333348,-0.035597666157483387,0.035597666157483387,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,all,636,0.98382220233078799,0.059624160525452656,0.062105585579986876,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(3), 'lagos')",6,0.82807867121082512,0.0001874919488088489,0.00019075787397545194,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(3), 'nairobi')",6,0.82807867121082512,0.00015116622024145357,0.00015116622024145357,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(3), 'perth')",6,0.82807867121082512,0.00029462617546468134,0.00030347751528288686,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(5), 'lagos')",6,0.82807867121082512,0.00030310928671880194,0.00030310928671880194,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(5), 'nairobi')",6,0.82807867121082512,0.00026871392194077748,0.00029067136370673302,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(5), 'perth')",6,0.82807867121082512,0.00037101855152482655,0.00039811640007753057,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(7), 'lagos')",8,0.76509205567600602,0.00030098390817598353,0.00030098390817598353,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(7), 'nairobi')",8,0.76509205567600602,0.00030932807476929947,0.00032579615609376611,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('bv', np.int64(7), 'perth')",8,0.76509205567600602,0.00038549795712589097,0.00040582134354041899,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(3), 'lagos')",16,0.92103546774400347,0.0098002380315989068,0.0098002380315989068,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(3), 'nairobi')",16,0.61402364516266905,0.0076060196961625637,0.0076060196961625637,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(3), 'perth')",16,0.61402364516266905,0.017928613312852913,0.017928613312852913,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(5), 'lagos')",16,0.10226199851298273,0.036224935582050047,0.036224935582050047,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(5), 'nairobi')",16,0.10226199851298273,0.036566420669798268,0.036566420669798268,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(5), 'perth')",16,-0.86772183127462477,0.014213379715778421,0.014213379715778421,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(7), 'lagos')",16,0.61402364516266905,0.045867398731475759,0.045867398731475759,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(7), 'nairobi')",16,-0.10226199851298273,0.039407809232551487,0.039407809232551487,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('ghz_phase', np.int64(7), 'perth')",16,0.86772183127462477,0.025429436607653302,0.025429436607653302,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(3), 'lagos')",4,0.79999999999999993,0.011650128869470283,0.011650128869470283,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(3), 'nairobi')",4,0.79999999999999993,0.012603445793105406,0.012603445793105406,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(3), 'perth')",4,0.73786478737262184,0.021052336174144759,0.021052336174144759,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(5), 'lagos')",10,0.91515151515151516,0.087020861545724318,0.087020861545724318,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(5), 'nairobi')",10,0.90303030303030285,0.082134100194287768,0.082134100194287768,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(5), 'perth')",10,0.82675153940488788,0.037118318366544042,0.037118318366544042,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(7), 'lagos')",10,0.78181818181818175,0.15288639450873193,0.15288639450873193,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(7), 'nairobi')",10,0.74545454545454537,0.16869292951854675,0.16869292951854675,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('graphstate', np.int64(7), 'perth')",10,0.51064065669125425,0.077697249658519679,0.077697249658519679,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(3), 'lagos')",16,0.76219359867700254,0.055296272271710009,0.055296272271710009,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(3), 'nairobi')",16,0.87971078630316135,0.059334358124476877,0.059334358124476877,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(3), 'perth')",16,0.82657389317075569,0.069016391621468665,0.069016391621468665,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(5), 'lagos')",16,0.81640764982056446,0.15302334329409945,0.15302334329409945,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(5), 'nairobi')",16,0.74134300545255427,0.1587707896884919,0.1587707896884919,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(5), 'perth')",16,0.76503655371158819,0.063846127016182738,0.063846127016182738,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(7), 'lagos')",16,0.74871222021848427,0.16060442302259095,0.16060442302259095,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(7), 'nairobi')",16,0.64653972915649549,0.1863109337642711,0.1863109337642711,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qaoa', np.int64(7), 'perth')",16,0.83985811645385688,0.10422208195655716,0.10422208195655716,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(3), 'lagos')",16,0.91311468028019194,0.012835006386568336,0.017242452860659375,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(3), 'nairobi')",16,0.82339935332757808,-0.0012104148674379062,0.0095640658574838167,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(3), 'perth')",16,0.87312825013079887,0.021782002297820235,0.023504293358012698,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(5), 'lagos')",16,0.64494360632662961,0.091018779132506278,0.091018779132506278,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(5), 'nairobi')",16,-0.063469066797040161,0.12801245718492438,0.12801245718492438,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(5), 'perth')",16,0.39317721792034027,-0.0022256289294566925,0.023219041108774312,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(7), 'lagos')",16,0.59985408194669909,0.11673946674785028,0.11673946674785028,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(7), 'nairobi')",16,0.65291242826139473,0.14052040923869114,0.14052040923869114,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('qft', np.int64(7), 'perth')",16,0.62482149658986841,0.02785927550363685,0.033935112732477492,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(3), 'lagos')",8,-0.24743582965269675,0.018732891473503654,0.018732891473503654,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(3), 'nairobi')",8,-0.24743582965269675,0.02122411330345296,0.02122411330345296,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(3), 'perth')",8,0.25197631533948484,0.020168321766177111,0.020168321766177111,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(5), 'lagos')",8,-0.3273268353539886,0.10320766417926702,0.10320766417926702,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(5), 'nairobi')",8,0.18704390591656492,0.1277621419168789,0.1277621419168789,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(5), 'perth')",8,0.2057377999494559,0.012319232337218169,0.040628034154495216,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(7), 'lagos')",8,0.16868694244915799,0.052776626999340985,0.052776626999340985,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(7), 'nairobi')",8,0.095238095238095261,0.080577126591212939,0.080577126591212939,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_gate_only,state_fidelity_before_readout,"('wstate_phase', np.int64(7), 'perth')",8,0.024551430807011821,-0.036016184040711809,0.036016184040711809,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,all,636,0.27008683410227413,-0.27843131372996677,0.27936333289865106,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(3), 'lagos')",6,0.77142857142857146,-0.0012123478402956505,0.0049818020160240688,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(3), 'nairobi')",6,0.77142857142857146,0.00024671813875333976,0.0025422923694710295,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(3), 'perth')",6,0.49280538030458115,-0.0015294836688354667,0.002563599583019327,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(5), 'lagos')",6,0.88571428571428579,0.0029304327358236257,0.0077053277706998213,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(5), 'nairobi')",6,0.77142857142857146,-0.0036313287489675625,0.0036313287489675625,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(5), 'perth')",6,0.086965655347867279,0.003528936879169664,0.0068550904620398034,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(7), 'lagos')",8,0.095238095238095261,0.0019873840605310958,0.0057688965499738121,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(7), 'nairobi')",8,0.36147201953390995,-0.0012852285426594168,0.0031456102174650946,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('bv', np.int64(7), 'perth')",8,0.024242869478275447,4.2167380617547101e-05,0.0053336462970784149,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(3), 'lagos')",16,0.87312825013079887,-0.014585496063867737,0.014693612405708056,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(3), 'nairobi')",16,0.92163537513806526,-0.011991891395394187,0.011991891395394187,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(3), 'perth')",16,0.95801571889351533,-0.0058649557078804121,0.0074050660789420769,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(5), 'lagos')",16,0.90950859388624872,-0.01463954333114951,0.015018670758161249,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(5), 'nairobi')",16,0.3395498750508662,-0.012447869695178804,0.01786584342326232,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(5), 'perth')",16,-0.048507125007266595,-0.016493647564958767,0.01745584601591655,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(7), 'lagos')",16,-0.23040884378451632,-0.011267930083405556,0.011267930083405556,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(7), 'nairobi')",16,-0.27891596879178293,-0.017725831771742563,0.026199721056825921,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(7), 'perth')",16,0.61846584384264913,-0.017867968895484761,0.018551327507746247,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(3), 'lagos')",4,-0.19999999999999998,-0.59349890917644821,0.59349890917644821,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(3), 'nairobi')",4,0.39999999999999997,-0.11183826356886858,0.11183826356886858,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(3), 'perth')",4,0.79999999999999993,-0.13050231835751366,0.13050231835751366,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(5), 'lagos')",10,-0.40606060606060601,-0.76024451209093691,0.76024451209093691,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(5), 'nairobi')",10,0.22424242424242422,-0.25683803094677893,0.25683803094677893,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(5), 'perth')",10,0.72121212121212108,-0.29073492568276144,0.29073492568276144,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(7), 'lagos')",10,0.24848484848484845,-0.8905449648466508,0.8905449648466508,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(7), 'nairobi')",10,0.15151515151515149,-0.41386004984938396,0.41386004984938396,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('graphstate', np.int64(7), 'perth')",10,0.16363636363636364,-0.42939503234566184,0.42939503234566184,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(3), 'lagos')",16,0.45394362958128576,-0.49047579727064006,0.49047579727064006,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(3), 'nairobi')",16,0.33873379887470156,-0.17329636624886419,0.17329636624886419,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(3), 'perth')",16,0.46980905148273816,-0.20399820086489251,0.20399820086489251,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(5), 'lagos')",16,0.41206780839368218,-0.67239580663646981,0.67239580663646981,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(5), 'nairobi')",16,0.47941176470588243,-0.3224487417177786,0.3224487417177786,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(5), 'perth')",16,0.50588235294117645,-0.34804855515006672,0.34804855515006672,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(7), 'lagos')",16,0.56470588235294117,-0.72216440011604166,0.72216440011604166,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(7), 'nairobi')",16,0.85882352941176465,-0.39341826944902591,0.39341826944902591,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qaoa', np.int64(7), 'perth')",16,0.79411764705882359,-0.43136207515153541,0.43136207515153541,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(3), 'lagos')",16,-0.1961660452244236,-0.6074434829403127,0.6074434829403127,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(3), 'nairobi')",16,-0.41888087852433309,-0.13140318811032126,0.13140318811032126,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(3), 'perth')",16,-0.12979407503570883,-0.15300639871737887,0.15300639871737887,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(5), 'lagos')",16,-0.18584151652840131,-0.81071217313231925,0.81071217313231925,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(5), 'nairobi')",16,-0.42035581119519339,-0.3652558574267305,0.3652558574267305,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(5), 'perth')",16,0.069321835530435402,-0.37749818086080161,0.37749818086080161,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(7), 'lagos')",16,0.14716707442631505,-0.93439645085178635,0.93439645085178635,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(7), 'nairobi')",16,-0.42941176470588233,-0.56723743068496013,0.56723743068496013,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('qft', np.int64(7), 'perth')",16,0.40588235294117642,-0.58492181824348921,0.58492181824348921,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(3), 'lagos')",8,0.86070687607954677,-0.096609889316464026,0.096609889316464026,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(3), 'nairobi')",8,0.16953317256112285,-0.0082216185518533269,0.010735841732247842,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(3), 'perth')",8,0.75093926148263845,-0.023454016020387269,0.023454016020387269,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(5), 'lagos')",8,0.82951506200625336,-0.17969242694501325,0.17969242694501325,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(5), 'nairobi')",8,0.80100187891481434,-0.097940709454304095,0.097940709454304095,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(5), 'perth')",8,0.78072005835882663,-0.13985216734531986,0.13985216734531986,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(7), 'lagos')",8,-0.76190476190476208,-0.12559948861908865,0.12559948861908865,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(7), 'nairobi')",8,0.69047619047619058,-0.19919670110616045,0.19919670110616045,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(7), 'perth')",8,0.71428571428571441,-0.22103814627490695,0.22103814627490695,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,all,636,0.26166928097599851,-0.22798623261903789,0.25641955545469597,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(3), 'lagos')",6,-0.20701966780270628,0.14653106895487622,0.14653106895487622,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(3), 'nairobi')",6,0,0.014733196889443467,0.015545661972082236,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(3), 'perth')",6,-0.52510503151050369,0.0013998784187144915,0.0031563982047636365,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(5), 'lagos')",6,0.41403933560541256,0.09229736867341902,0.09229736867341902,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(5), 'nairobi')",6,0,0.0070798565579962376,0.013956705729166685,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(5), 'perth')",6,0.84016805041680598,0.0086917371464097695,0.0086917371464097695,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(7), 'lagos')",8,-0.37796447300922725,0.098771357624139161,0.098771357624139161,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(7), 'nairobi')",8,0.62994078834871203,0.025145316963148437,0.025145316963148437,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('bv', np.int64(7), 'perth')",8,0.063372425052447792,0.0052545054002055697,0.0072527113915410307,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(3), 'lagos')",16,0.051130999256491366,0.13066408858860867,0.13066408858860867,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(3), 'nairobi')",16,0.076696498884737049,0.0034743589474703143,0.020100416750087384,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(3), 'perth')",16,0.63274611579908069,0.0065753533338344522,0.013244771166563002,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(5), 'lagos')",16,-0.90950859388624872,0.090612769569532362,0.09411505909823098,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(5), 'nairobi')",16,0.85644423754623034,0.0037451872245567175,0.0098503792992062356,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(5), 'perth')",16,-0.35251199395531635,0.00093477069629766679,0.0090499532361033794,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(7), 'lagos')",16,-0.3067859955389482,0.080765087221156009,0.080765087221156009,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(7), 'nairobi')",16,-0.51770136747197504,0.013169165111664959,0.023773753470187155,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('ghz_phase', np.int64(7), 'perth')",16,0.48809353009197648,0.0015114537586944296,0.011273843790633335,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(3), 'lagos')",4,0,-0.45046619465126281,0.45046619465126281,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(3), 'nairobi')",4,0.79999999999999993,-0.096481275631765312,0.096481275631765312,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(3), 'perth')",4,0.44721359549995793,-0.11632209859736903,0.11632209859736903,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(5), 'lagos')",10,0.36969696969696969,-0.67407971644069353,0.67407971644069353,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(5), 'nairobi')",10,0.2121212121212121,-0.23234100538374766,0.23234100538374766,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(5), 'perth')",10,0.62006365455366586,-0.26252796493076952,0.26252796493076952,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(7), 'lagos')",10,0.24848484848484845,-0.80792525205156918,0.80792525205156918,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(7), 'nairobi')",10,0.0303030303030303,-0.36922271872608053,0.36922271872608053,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('graphstate', np.int64(7), 'perth')",10,-0.12158110873601292,-0.4041324472491315,0.4041324472491315,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(3), 'lagos')",16,0.41802478377052665,-0.35607461624866976,0.35607461624866976,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(3), 'nairobi')",16,0.30553713551133288,-0.15115804609939154,0.15115804609939154,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(3), 'perth')",16,0.40147874811150985,-0.1648284778498002,0.1648284778498002,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(5), 'lagos')",16,0.31228707916633608,-0.59624999515248434,0.59624999515248434,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(5), 'nairobi')",16,0.48189854119217523,-0.28516830326252585,0.28516830326252585,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(5), 'perth')",16,0.37990161069444484,-0.32319273836311868,0.32319273836311868,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(7), 'lagos')",16,0.66175548598051082,-0.64825906581548498,0.64825906581548498,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(7), 'nairobi')",16,0.85651237316115358,-0.35093939959904141,0.35093939959904141,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qaoa', np.int64(7), 'perth')",16,0.83690606683538993,-0.39274890465751755,0.39274890465751755,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(3), 'lagos')",16,-0.49560500738891999,-0.46459092273085234,0.46459092273085234,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(3), 'nairobi')",16,-0.40342052411661955,-0.11380461407771328,0.11380461407771328,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(3), 'perth')",16,-0.13339459376998314,-0.13463549598645541,0.13463549598645541,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(5), 'lagos')",16,0.19867228332820314,-0.72686683227000248,0.72686683227000248,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(5), 'nairobi')",16,-0.40295477292074333,-0.32824245905223115,0.32824245905223115,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(5), 'perth')",16,-0.45619109614124598,-0.36247535509334594,0.36247535509334594,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(7), 'lagos')",16,0.092852106050717545,-0.86428912323133766,0.86428912323133766,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(7), 'nairobi')",16,-0.58615674761796177,-0.51317771785329214,0.51317771785329214,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('qft', np.int64(7), 'perth')",16,0.3781425605839393,-0.55175969966590444,0.55175969966590444,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(3), 'lagos')",8,0.41239304942116117,0.047880164350990559,0.047880164350990559,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(3), 'nairobi')",8,0.24743582965269675,0.010006068464076312,0.010293370085713127,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(3), 'perth')",8,-0.12598815766974242,-0.0088424645003299107,0.011273343896942262,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(5), 'lagos')",8,0.10910894511799619,-0.098555361726467783,0.098555361726467783,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(5), 'nairobi')",8,0,-0.05704597471805388,0.076900717901800461,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(5), 'perth')",8,0.2057377999494559,-0.11391338781418879,0.11391338781418879,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(7), 'lagos')",8,-0.31327575026272192,-0.099138678881078496,0.099138678881078496,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(7), 'nairobi')",8,-0.33333333333333343,-0.15362200293436334,0.15362200293436334,"Predictive error to declared scalar target, not identity of observables"
+proxy_median_with_readout,classical_fidelity_output,"('wstate_phase', np.int64(7), 'perth')",8,-0.22096287726310634,-0.22045463488983735,0.22045463488983735,"Predictive error to declared scalar target, not identity of observables"
+proxy_layout_gate_only,within_backend_rank,"('024121ae5c225eb01960b5602797f7bee507d783b403da5948f1328cc086a123', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('024121ae5c225eb01960b5602797f7bee507d783b403da5948f1328cc086a123', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('024121ae5c225eb01960b5602797f7bee507d783b403da5948f1328cc086a123', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('024121ae5c225eb01960b5602797f7bee507d783b403da5948f1328cc086a123', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('02dabd2f40fb1eff9abdc35e183d2ebad138760a3841cbfc9a0c541e11c66f90', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('02dabd2f40fb1eff9abdc35e183d2ebad138760a3841cbfc9a0c541e11c66f90', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('02dabd2f40fb1eff9abdc35e183d2ebad138760a3841cbfc9a0c541e11c66f90', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('02dabd2f40fb1eff9abdc35e183d2ebad138760a3841cbfc9a0c541e11c66f90', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('0368e369169b3bc547eb6413301f0bded57aec17179379425d91bb1f54a15e19', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('0368e369169b3bc547eb6413301f0bded57aec17179379425d91bb1f54a15e19', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('0368e369169b3bc547eb6413301f0bded57aec17179379425d91bb1f54a15e19', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('0368e369169b3bc547eb6413301f0bded57aec17179379425d91bb1f54a15e19', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('05d62f8fb31bbfcca14b973b3c89fa224102ab102e215c4b913a97b4d0dbc185', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('05d62f8fb31bbfcca14b973b3c89fa224102ab102e215c4b913a97b4d0dbc185', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('05d62f8fb31bbfcca14b973b3c89fa224102ab102e215c4b913a97b4d0dbc185', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('05d62f8fb31bbfcca14b973b3c89fa224102ab102e215c4b913a97b4d0dbc185', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('077fca3c0fec05b2eabefb901adbf241183c3abe93f884bf46b66754b00d1c55', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('077fca3c0fec05b2eabefb901adbf241183c3abe93f884bf46b66754b00d1c55', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('077fca3c0fec05b2eabefb901adbf241183c3abe93f884bf46b66754b00d1c55', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('077fca3c0fec05b2eabefb901adbf241183c3abe93f884bf46b66754b00d1c55', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('07a365aa8fe85eafc763031ab1107353a1fa9e12d6657d15ad55be03a28a6e28', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('07a365aa8fe85eafc763031ab1107353a1fa9e12d6657d15ad55be03a28a6e28', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('07a365aa8fe85eafc763031ab1107353a1fa9e12d6657d15ad55be03a28a6e28', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('07a365aa8fe85eafc763031ab1107353a1fa9e12d6657d15ad55be03a28a6e28', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('09576c5b0eead313b36fbd971c67ed05f01a4f5cf9d02a7d9da0a09ca94a8fff', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('09576c5b0eead313b36fbd971c67ed05f01a4f5cf9d02a7d9da0a09ca94a8fff', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('09576c5b0eead313b36fbd971c67ed05f01a4f5cf9d02a7d9da0a09ca94a8fff', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('09576c5b0eead313b36fbd971c67ed05f01a4f5cf9d02a7d9da0a09ca94a8fff', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('0a3c032c92d14cfd3692def4470d5425d856a4cd197b0bdd67c7e9753e88fd1f', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('0a3c032c92d14cfd3692def4470d5425d856a4cd197b0bdd67c7e9753e88fd1f', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('0a3c032c92d14cfd3692def4470d5425d856a4cd197b0bdd67c7e9753e88fd1f', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('0a3c032c92d14cfd3692def4470d5425d856a4cd197b0bdd67c7e9753e88fd1f', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('127a0976d0e69fa1cf00ab776932f7352dc3b44a54f364e00a5ac5bc155d6ffc', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('127a0976d0e69fa1cf00ab776932f7352dc3b44a54f364e00a5ac5bc155d6ffc', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('127a0976d0e69fa1cf00ab776932f7352dc3b44a54f364e00a5ac5bc155d6ffc', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('127a0976d0e69fa1cf00ab776932f7352dc3b44a54f364e00a5ac5bc155d6ffc', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('1460b994359a8d2661880d126f2cadb462813a9bb8df4cca17d06145aed038e1', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('1460b994359a8d2661880d126f2cadb462813a9bb8df4cca17d06145aed038e1', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('1460b994359a8d2661880d126f2cadb462813a9bb8df4cca17d06145aed038e1', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('1460b994359a8d2661880d126f2cadb462813a9bb8df4cca17d06145aed038e1', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('149a5c9b0517d331f0950029ecdc20378cbb727291e0c28e96d13c479116e6a4', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('149a5c9b0517d331f0950029ecdc20378cbb727291e0c28e96d13c479116e6a4', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('149a5c9b0517d331f0950029ecdc20378cbb727291e0c28e96d13c479116e6a4', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('149a5c9b0517d331f0950029ecdc20378cbb727291e0c28e96d13c479116e6a4', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('17b43b013ea32a7d9246476edc4d521e544ec08cf295c01f66de4b794330e3a5', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('17b43b013ea32a7d9246476edc4d521e544ec08cf295c01f66de4b794330e3a5', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('17b43b013ea32a7d9246476edc4d521e544ec08cf295c01f66de4b794330e3a5', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('17b43b013ea32a7d9246476edc4d521e544ec08cf295c01f66de4b794330e3a5', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('1b27cadb547ae5968aad1d07471cf223e22bf03b5f8112d8b5ae69bb36e55a02', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('1b27cadb547ae5968aad1d07471cf223e22bf03b5f8112d8b5ae69bb36e55a02', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('1b27cadb547ae5968aad1d07471cf223e22bf03b5f8112d8b5ae69bb36e55a02', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('1b27cadb547ae5968aad1d07471cf223e22bf03b5f8112d8b5ae69bb36e55a02', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('1db4d0aebad97cc0a9822eb41a02162240680e41a7fe4823925212a20521c8a1', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('1db4d0aebad97cc0a9822eb41a02162240680e41a7fe4823925212a20521c8a1', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('1db4d0aebad97cc0a9822eb41a02162240680e41a7fe4823925212a20521c8a1', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('1db4d0aebad97cc0a9822eb41a02162240680e41a7fe4823925212a20521c8a1', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('1fef97399a2acc888a493cc126ff9295516125de38b8b0b7ca2d64d3cc80ec64', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('1fef97399a2acc888a493cc126ff9295516125de38b8b0b7ca2d64d3cc80ec64', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('1fef97399a2acc888a493cc126ff9295516125de38b8b0b7ca2d64d3cc80ec64', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('1fef97399a2acc888a493cc126ff9295516125de38b8b0b7ca2d64d3cc80ec64', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('20a39082120055cdb66aa53394d3631a47c88876763f73d92e3a13c45a4ddedf', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('20a39082120055cdb66aa53394d3631a47c88876763f73d92e3a13c45a4ddedf', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('20a39082120055cdb66aa53394d3631a47c88876763f73d92e3a13c45a4ddedf', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('20a39082120055cdb66aa53394d3631a47c88876763f73d92e3a13c45a4ddedf', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('21d46d75ec356735024ed769cba12b07d244500284c239bffd25a54a9f2aa8ea', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('21d46d75ec356735024ed769cba12b07d244500284c239bffd25a54a9f2aa8ea', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('21d46d75ec356735024ed769cba12b07d244500284c239bffd25a54a9f2aa8ea', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('21d46d75ec356735024ed769cba12b07d244500284c239bffd25a54a9f2aa8ea', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('220b8f96fa71a919cf3269afedc732470d32ccd33d93cf507b2bf6465da9a62b', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('220b8f96fa71a919cf3269afedc732470d32ccd33d93cf507b2bf6465da9a62b', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('220b8f96fa71a919cf3269afedc732470d32ccd33d93cf507b2bf6465da9a62b', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('220b8f96fa71a919cf3269afedc732470d32ccd33d93cf507b2bf6465da9a62b', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('244ef7302593bb490ebb43e1a34a3de77b6e4d58ff0e95be78496017535807ae', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('244ef7302593bb490ebb43e1a34a3de77b6e4d58ff0e95be78496017535807ae', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('244ef7302593bb490ebb43e1a34a3de77b6e4d58ff0e95be78496017535807ae', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('244ef7302593bb490ebb43e1a34a3de77b6e4d58ff0e95be78496017535807ae', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('26fdf33b1c7289a92cb30b3507d9d9f71730ce97391da82b5a38d1792ae7cfaa', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('26fdf33b1c7289a92cb30b3507d9d9f71730ce97391da82b5a38d1792ae7cfaa', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('26fdf33b1c7289a92cb30b3507d9d9f71730ce97391da82b5a38d1792ae7cfaa', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('26fdf33b1c7289a92cb30b3507d9d9f71730ce97391da82b5a38d1792ae7cfaa', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('2a803048792105958714abf6f4f33ef8a4ff40f6fb32f8983b2fb1acaa1395b8', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('2a803048792105958714abf6f4f33ef8a4ff40f6fb32f8983b2fb1acaa1395b8', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('2a803048792105958714abf6f4f33ef8a4ff40f6fb32f8983b2fb1acaa1395b8', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('2a803048792105958714abf6f4f33ef8a4ff40f6fb32f8983b2fb1acaa1395b8', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('2dd44d42c95aae4a8d70040e5d133942217b239374b98dc7f9cb377ca65c9eb1', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('2dd44d42c95aae4a8d70040e5d133942217b239374b98dc7f9cb377ca65c9eb1', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('2dd44d42c95aae4a8d70040e5d133942217b239374b98dc7f9cb377ca65c9eb1', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('2dd44d42c95aae4a8d70040e5d133942217b239374b98dc7f9cb377ca65c9eb1', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('2e9c273e779ac483035b8304aafea755ea24ba43ab92b3d3807f679020d857e2', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('2e9c273e779ac483035b8304aafea755ea24ba43ab92b3d3807f679020d857e2', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('2e9c273e779ac483035b8304aafea755ea24ba43ab92b3d3807f679020d857e2', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('2e9c273e779ac483035b8304aafea755ea24ba43ab92b3d3807f679020d857e2', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('2ec1519fadbe04061bd021c1b950385044b6b999cab058aba675b52cf4907d1f', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('2ec1519fadbe04061bd021c1b950385044b6b999cab058aba675b52cf4907d1f', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('2ec1519fadbe04061bd021c1b950385044b6b999cab058aba675b52cf4907d1f', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('2ec1519fadbe04061bd021c1b950385044b6b999cab058aba675b52cf4907d1f', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('32cbe0ad157c784fab3a919ef0f033cb817ea2555bf378bbbdac9c6fbea1a59d', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('32cbe0ad157c784fab3a919ef0f033cb817ea2555bf378bbbdac9c6fbea1a59d', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('32cbe0ad157c784fab3a919ef0f033cb817ea2555bf378bbbdac9c6fbea1a59d', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('32cbe0ad157c784fab3a919ef0f033cb817ea2555bf378bbbdac9c6fbea1a59d', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('32de792120547e2a3a53b7e8de185433c7237bd66dc3f5ab74526cf5456621ed', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('32de792120547e2a3a53b7e8de185433c7237bd66dc3f5ab74526cf5456621ed', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('32de792120547e2a3a53b7e8de185433c7237bd66dc3f5ab74526cf5456621ed', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('32de792120547e2a3a53b7e8de185433c7237bd66dc3f5ab74526cf5456621ed', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('33911fc8067a70e16d28277b7c349d02af760f252f99c26e3d763f31a7963002', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('33911fc8067a70e16d28277b7c349d02af760f252f99c26e3d763f31a7963002', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('33911fc8067a70e16d28277b7c349d02af760f252f99c26e3d763f31a7963002', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('33911fc8067a70e16d28277b7c349d02af760f252f99c26e3d763f31a7963002', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('3bbe05939d554abb767a5d4d0b900e104d2d615ad9053d7ccb7b6b725d89a89e', np.int64(0))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('3bbe05939d554abb767a5d4d0b900e104d2d615ad9053d7ccb7b6b725d89a89e', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('3bbe05939d554abb767a5d4d0b900e104d2d615ad9053d7ccb7b6b725d89a89e', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('3bbe05939d554abb767a5d4d0b900e104d2d615ad9053d7ccb7b6b725d89a89e', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('3eeeab8c1a19f7fbd5467dea04d01772b5c112930eca55b1542e89b46e2ca5ed', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('3eeeab8c1a19f7fbd5467dea04d01772b5c112930eca55b1542e89b46e2ca5ed', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('3eeeab8c1a19f7fbd5467dea04d01772b5c112930eca55b1542e89b46e2ca5ed', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('3eeeab8c1a19f7fbd5467dea04d01772b5c112930eca55b1542e89b46e2ca5ed', np.int64(1))",3,-0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('441f1c308cf912c8ce51d90a8902994bcdc174bc6c3f079d3600d6ff304d81c5', np.int64(0))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('441f1c308cf912c8ce51d90a8902994bcdc174bc6c3f079d3600d6ff304d81c5', np.int64(0))",3,-0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('441f1c308cf912c8ce51d90a8902994bcdc174bc6c3f079d3600d6ff304d81c5', np.int64(1))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('441f1c308cf912c8ce51d90a8902994bcdc174bc6c3f079d3600d6ff304d81c5', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('453c806e85439123859e4d4bd9a458f0bf4651163952f19c87321f44ae43991c', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('453c806e85439123859e4d4bd9a458f0bf4651163952f19c87321f44ae43991c', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('453c806e85439123859e4d4bd9a458f0bf4651163952f19c87321f44ae43991c', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('453c806e85439123859e4d4bd9a458f0bf4651163952f19c87321f44ae43991c', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4570b99a1a613181540a3fc737a75f76968c6ee6821991cce567d3cff3e1c049', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('4570b99a1a613181540a3fc737a75f76968c6ee6821991cce567d3cff3e1c049', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4570b99a1a613181540a3fc737a75f76968c6ee6821991cce567d3cff3e1c049', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('4570b99a1a613181540a3fc737a75f76968c6ee6821991cce567d3cff3e1c049', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4a4eb654f925ef2fe12337554d581e29c87eb8cff1c114cb5c80d446d96cd231', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('4a4eb654f925ef2fe12337554d581e29c87eb8cff1c114cb5c80d446d96cd231', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4a4eb654f925ef2fe12337554d581e29c87eb8cff1c114cb5c80d446d96cd231', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('4a4eb654f925ef2fe12337554d581e29c87eb8cff1c114cb5c80d446d96cd231', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4aa11644ef7c001e195f0e58937e3944ae5c2276c9645fbe933a7c929a7af03d', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('4aa11644ef7c001e195f0e58937e3944ae5c2276c9645fbe933a7c929a7af03d', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4aa11644ef7c001e195f0e58937e3944ae5c2276c9645fbe933a7c929a7af03d', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('4aa11644ef7c001e195f0e58937e3944ae5c2276c9645fbe933a7c929a7af03d', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4d3cf8a984b2a3fb2b81bd2207c12a0169a20032225cf65e2968ed089c74736a', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('4d3cf8a984b2a3fb2b81bd2207c12a0169a20032225cf65e2968ed089c74736a', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('4d3cf8a984b2a3fb2b81bd2207c12a0169a20032225cf65e2968ed089c74736a', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('4d3cf8a984b2a3fb2b81bd2207c12a0169a20032225cf65e2968ed089c74736a', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('4ec8605ffc85f6bc106c040517fa4bde7a3ab35ba58e075c9b406990efe38036', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('4ec8605ffc85f6bc106c040517fa4bde7a3ab35ba58e075c9b406990efe38036', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('4ec8605ffc85f6bc106c040517fa4bde7a3ab35ba58e075c9b406990efe38036', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('4ec8605ffc85f6bc106c040517fa4bde7a3ab35ba58e075c9b406990efe38036', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('5234cc4ae76e5582cc429a85eab52f22c71d06451748d5d3e3c13fa61b643afd', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('5234cc4ae76e5582cc429a85eab52f22c71d06451748d5d3e3c13fa61b643afd', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('5234cc4ae76e5582cc429a85eab52f22c71d06451748d5d3e3c13fa61b643afd', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('5234cc4ae76e5582cc429a85eab52f22c71d06451748d5d3e3c13fa61b643afd', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('539a8fb30539b311aeaad1fcddded3703c96ba3f6f6cedd43baf47c62cdb0ed8', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('539a8fb30539b311aeaad1fcddded3703c96ba3f6f6cedd43baf47c62cdb0ed8', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('539a8fb30539b311aeaad1fcddded3703c96ba3f6f6cedd43baf47c62cdb0ed8', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('539a8fb30539b311aeaad1fcddded3703c96ba3f6f6cedd43baf47c62cdb0ed8', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('54c330119ba847d69bd03305a1ee820fdc752907c6932f3993f3f70ba59a3fc8', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('54c330119ba847d69bd03305a1ee820fdc752907c6932f3993f3f70ba59a3fc8', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('54c330119ba847d69bd03305a1ee820fdc752907c6932f3993f3f70ba59a3fc8', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('54c330119ba847d69bd03305a1ee820fdc752907c6932f3993f3f70ba59a3fc8', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('558155f69dbb410e5eff29a01dbfec50bd07965d1d5b499aad2be02737187bba', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('558155f69dbb410e5eff29a01dbfec50bd07965d1d5b499aad2be02737187bba', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('558155f69dbb410e5eff29a01dbfec50bd07965d1d5b499aad2be02737187bba', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('558155f69dbb410e5eff29a01dbfec50bd07965d1d5b499aad2be02737187bba', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('5585710829db58cba67ade08c5aa9968ddfa6a6026a16d15c9a2847be7b9a31a', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('5585710829db58cba67ade08c5aa9968ddfa6a6026a16d15c9a2847be7b9a31a', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('5585710829db58cba67ade08c5aa9968ddfa6a6026a16d15c9a2847be7b9a31a', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('5585710829db58cba67ade08c5aa9968ddfa6a6026a16d15c9a2847be7b9a31a', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('56dc7d67cb12867c1bb6c047a5f78fcb1da3f5f2e6bbc1baad7346d5c6501a9a', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('56dc7d67cb12867c1bb6c047a5f78fcb1da3f5f2e6bbc1baad7346d5c6501a9a', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('56dc7d67cb12867c1bb6c047a5f78fcb1da3f5f2e6bbc1baad7346d5c6501a9a', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('56dc7d67cb12867c1bb6c047a5f78fcb1da3f5f2e6bbc1baad7346d5c6501a9a', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('583a1dc2d5337aa7832fc4847b61e0d95822fd09c9edfe791bbeb79e928513ff', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('583a1dc2d5337aa7832fc4847b61e0d95822fd09c9edfe791bbeb79e928513ff', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('583a1dc2d5337aa7832fc4847b61e0d95822fd09c9edfe791bbeb79e928513ff', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('583a1dc2d5337aa7832fc4847b61e0d95822fd09c9edfe791bbeb79e928513ff', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('6300ad5db892f943622854a90e85f4c0442087ee12e8de1ee8812145f54d0d97', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('6300ad5db892f943622854a90e85f4c0442087ee12e8de1ee8812145f54d0d97', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('6300ad5db892f943622854a90e85f4c0442087ee12e8de1ee8812145f54d0d97', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('6300ad5db892f943622854a90e85f4c0442087ee12e8de1ee8812145f54d0d97', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('6352b86dbe4d378b752b73f233c9115193b82f146ada0d95ad8380a4ae48a4d5', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('6352b86dbe4d378b752b73f233c9115193b82f146ada0d95ad8380a4ae48a4d5', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('6352b86dbe4d378b752b73f233c9115193b82f146ada0d95ad8380a4ae48a4d5', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('6352b86dbe4d378b752b73f233c9115193b82f146ada0d95ad8380a4ae48a4d5', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('65d08ee40df0d4f1c2fed5ece63a1bca7de5b140da8dd6b21e59acfd1d82027b', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('65d08ee40df0d4f1c2fed5ece63a1bca7de5b140da8dd6b21e59acfd1d82027b', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('65d08ee40df0d4f1c2fed5ece63a1bca7de5b140da8dd6b21e59acfd1d82027b', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('65d08ee40df0d4f1c2fed5ece63a1bca7de5b140da8dd6b21e59acfd1d82027b', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('679faab92acb8cd9d408df2880bb0d01c3ac158d88809859483f622848ca2b0f', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('679faab92acb8cd9d408df2880bb0d01c3ac158d88809859483f622848ca2b0f', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('679faab92acb8cd9d408df2880bb0d01c3ac158d88809859483f622848ca2b0f', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('679faab92acb8cd9d408df2880bb0d01c3ac158d88809859483f622848ca2b0f', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('67db87eb4badc1e2970beeef8e90461f4532e701c584ed9c5db9a7da514389e9', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('67db87eb4badc1e2970beeef8e90461f4532e701c584ed9c5db9a7da514389e9', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('67db87eb4badc1e2970beeef8e90461f4532e701c584ed9c5db9a7da514389e9', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('67db87eb4badc1e2970beeef8e90461f4532e701c584ed9c5db9a7da514389e9', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('68086f19e26e0d25a54f15a94f3ed686ae1eee48c9a2a6ef971ed8b057a6e370', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('68086f19e26e0d25a54f15a94f3ed686ae1eee48c9a2a6ef971ed8b057a6e370', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('68086f19e26e0d25a54f15a94f3ed686ae1eee48c9a2a6ef971ed8b057a6e370', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('68086f19e26e0d25a54f15a94f3ed686ae1eee48c9a2a6ef971ed8b057a6e370', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('68e9a35babce39c694db8871eadc5b4a07c7959b98aa76654d2ca02c96ef1dfe', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('68e9a35babce39c694db8871eadc5b4a07c7959b98aa76654d2ca02c96ef1dfe', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('68e9a35babce39c694db8871eadc5b4a07c7959b98aa76654d2ca02c96ef1dfe', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('68e9a35babce39c694db8871eadc5b4a07c7959b98aa76654d2ca02c96ef1dfe', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('6ba5445b31fe4be1ab53d48aad5b46052149f6127ef8a3c6872373709870ee40', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('6ba5445b31fe4be1ab53d48aad5b46052149f6127ef8a3c6872373709870ee40', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('6ba5445b31fe4be1ab53d48aad5b46052149f6127ef8a3c6872373709870ee40', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('6ba5445b31fe4be1ab53d48aad5b46052149f6127ef8a3c6872373709870ee40', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('6f0dcf7201c4df8aead6ede68046885389e998913dce30b160a8fd94246b820b', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('6f0dcf7201c4df8aead6ede68046885389e998913dce30b160a8fd94246b820b', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('6f0dcf7201c4df8aead6ede68046885389e998913dce30b160a8fd94246b820b', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('6f0dcf7201c4df8aead6ede68046885389e998913dce30b160a8fd94246b820b', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7086cc3a2d4e026031e913eb75838169be12582abaeeaf2ef27cdae954cd2b34', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('7086cc3a2d4e026031e913eb75838169be12582abaeeaf2ef27cdae954cd2b34', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7086cc3a2d4e026031e913eb75838169be12582abaeeaf2ef27cdae954cd2b34', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('7086cc3a2d4e026031e913eb75838169be12582abaeeaf2ef27cdae954cd2b34', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('74d125645985ec26fe6722cb6d10d4dbbf3dae1b9ee885e7a31fa0678c7c0c8c', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('74d125645985ec26fe6722cb6d10d4dbbf3dae1b9ee885e7a31fa0678c7c0c8c', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('74d125645985ec26fe6722cb6d10d4dbbf3dae1b9ee885e7a31fa0678c7c0c8c', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('74d125645985ec26fe6722cb6d10d4dbbf3dae1b9ee885e7a31fa0678c7c0c8c', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7b007b06f49d6e2f7ab10e95600db01b2068ce98fca32fd34cbee7712f43b433', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('7b007b06f49d6e2f7ab10e95600db01b2068ce98fca32fd34cbee7712f43b433', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('7b007b06f49d6e2f7ab10e95600db01b2068ce98fca32fd34cbee7712f43b433', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('7b007b06f49d6e2f7ab10e95600db01b2068ce98fca32fd34cbee7712f43b433', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7c0ec4a4cb21a3dd5c7b1d9b54704fc5cc58f365fa57c8a67a0b1a977efecb90', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('7c0ec4a4cb21a3dd5c7b1d9b54704fc5cc58f365fa57c8a67a0b1a977efecb90', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7c0ec4a4cb21a3dd5c7b1d9b54704fc5cc58f365fa57c8a67a0b1a977efecb90', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('7c0ec4a4cb21a3dd5c7b1d9b54704fc5cc58f365fa57c8a67a0b1a977efecb90', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7ca384b51ac18b45528336f61993c509f9a450516f942bda0ae8d5a24982c2b5', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('7ca384b51ac18b45528336f61993c509f9a450516f942bda0ae8d5a24982c2b5', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7ca384b51ac18b45528336f61993c509f9a450516f942bda0ae8d5a24982c2b5', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('7ca384b51ac18b45528336f61993c509f9a450516f942bda0ae8d5a24982c2b5', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('7faf76786a5c5106ea38d6a3ceeb240b7e1d498e629d3246dc44cfb52d22c375', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('7faf76786a5c5106ea38d6a3ceeb240b7e1d498e629d3246dc44cfb52d22c375', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('7faf76786a5c5106ea38d6a3ceeb240b7e1d498e629d3246dc44cfb52d22c375', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('7faf76786a5c5106ea38d6a3ceeb240b7e1d498e629d3246dc44cfb52d22c375', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8195a1391f94a530afa9a47ecdc73d1e2a1687e5a85f6ffb868b5ea18cacc601', np.int64(0))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('8195a1391f94a530afa9a47ecdc73d1e2a1687e5a85f6ffb868b5ea18cacc601', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8195a1391f94a530afa9a47ecdc73d1e2a1687e5a85f6ffb868b5ea18cacc601', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('8195a1391f94a530afa9a47ecdc73d1e2a1687e5a85f6ffb868b5ea18cacc601', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('81a5b10e662277633a1f3c772b132547281ab6a58d40b6d61d740c94da14b02e', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('81a5b10e662277633a1f3c772b132547281ab6a58d40b6d61d740c94da14b02e', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('81a5b10e662277633a1f3c772b132547281ab6a58d40b6d61d740c94da14b02e', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('81a5b10e662277633a1f3c772b132547281ab6a58d40b6d61d740c94da14b02e', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('87d85bb2b2f18f9ff970d8114d4cef6fa566cdcf76342a4465e57a3ce6bb2111', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('87d85bb2b2f18f9ff970d8114d4cef6fa566cdcf76342a4465e57a3ce6bb2111', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('87d85bb2b2f18f9ff970d8114d4cef6fa566cdcf76342a4465e57a3ce6bb2111', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('87d85bb2b2f18f9ff970d8114d4cef6fa566cdcf76342a4465e57a3ce6bb2111', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('88a2baeb28079d77dc4ee1d5bdffefa6c059661ccb317721c5acf9b4605b6e5b', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('88a2baeb28079d77dc4ee1d5bdffefa6c059661ccb317721c5acf9b4605b6e5b', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('88a2baeb28079d77dc4ee1d5bdffefa6c059661ccb317721c5acf9b4605b6e5b', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('88a2baeb28079d77dc4ee1d5bdffefa6c059661ccb317721c5acf9b4605b6e5b', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8a44ae0923399e5d381992274888ba161c2b98a10a6d99f8b97bd316857aa230', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('8a44ae0923399e5d381992274888ba161c2b98a10a6d99f8b97bd316857aa230', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8a44ae0923399e5d381992274888ba161c2b98a10a6d99f8b97bd316857aa230', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('8a44ae0923399e5d381992274888ba161c2b98a10a6d99f8b97bd316857aa230', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8bc302886f43b9dbf8328938971bb8da1567651b83b38d05b9146ba2d45e7543', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('8bc302886f43b9dbf8328938971bb8da1567651b83b38d05b9146ba2d45e7543', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8bc302886f43b9dbf8328938971bb8da1567651b83b38d05b9146ba2d45e7543', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('8bc302886f43b9dbf8328938971bb8da1567651b83b38d05b9146ba2d45e7543', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8cdd77d5aabfd6fb189f1115cbc28b0ab1ba167ebcb447b1820503f689d7c0e7', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('8cdd77d5aabfd6fb189f1115cbc28b0ab1ba167ebcb447b1820503f689d7c0e7', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('8cdd77d5aabfd6fb189f1115cbc28b0ab1ba167ebcb447b1820503f689d7c0e7', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('8cdd77d5aabfd6fb189f1115cbc28b0ab1ba167ebcb447b1820503f689d7c0e7', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8f57bf0053f4b92d0e8571ac6fff636f7f910177663a3251865a806f8a02b81e', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('8f57bf0053f4b92d0e8571ac6fff636f7f910177663a3251865a806f8a02b81e', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('8f57bf0053f4b92d0e8571ac6fff636f7f910177663a3251865a806f8a02b81e', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('8f57bf0053f4b92d0e8571ac6fff636f7f910177663a3251865a806f8a02b81e', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('9567f28a17ed9ed1f551b22a652c830569212ed6b88ad97c605ba5d5e7f2b1f7', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9567f28a17ed9ed1f551b22a652c830569212ed6b88ad97c605ba5d5e7f2b1f7', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('9567f28a17ed9ed1f551b22a652c830569212ed6b88ad97c605ba5d5e7f2b1f7', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9567f28a17ed9ed1f551b22a652c830569212ed6b88ad97c605ba5d5e7f2b1f7', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('9614e8bea0152ad5c6bc328ab3ac5e2d3215df102d0445b71eb68be6145d1fd1', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('9614e8bea0152ad5c6bc328ab3ac5e2d3215df102d0445b71eb68be6145d1fd1', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('9614e8bea0152ad5c6bc328ab3ac5e2d3215df102d0445b71eb68be6145d1fd1', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('9614e8bea0152ad5c6bc328ab3ac5e2d3215df102d0445b71eb68be6145d1fd1', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('979b432ac6ccaf7c705e1b45bc63e8f63e6240419d5dd2c64030844876579268', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('979b432ac6ccaf7c705e1b45bc63e8f63e6240419d5dd2c64030844876579268', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('979b432ac6ccaf7c705e1b45bc63e8f63e6240419d5dd2c64030844876579268', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('979b432ac6ccaf7c705e1b45bc63e8f63e6240419d5dd2c64030844876579268', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('9850579fb7d2df0c40557d6cd2eb9c29d51752a255569bf7c1e83fa7bb6c50bd', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9850579fb7d2df0c40557d6cd2eb9c29d51752a255569bf7c1e83fa7bb6c50bd', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('9850579fb7d2df0c40557d6cd2eb9c29d51752a255569bf7c1e83fa7bb6c50bd', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('9850579fb7d2df0c40557d6cd2eb9c29d51752a255569bf7c1e83fa7bb6c50bd', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('98910d4df1900ba18228d944a75547a2f39cea1ef3150584b07cb9dbaaaaa0a1', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('98910d4df1900ba18228d944a75547a2f39cea1ef3150584b07cb9dbaaaaa0a1', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('98910d4df1900ba18228d944a75547a2f39cea1ef3150584b07cb9dbaaaaa0a1', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('98910d4df1900ba18228d944a75547a2f39cea1ef3150584b07cb9dbaaaaa0a1', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('9979b74e3bfd56461898080bb21fc4911c7a6aa4426b348eaffe9bb57185f909', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9979b74e3bfd56461898080bb21fc4911c7a6aa4426b348eaffe9bb57185f909', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('9979b74e3bfd56461898080bb21fc4911c7a6aa4426b348eaffe9bb57185f909', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9979b74e3bfd56461898080bb21fc4911c7a6aa4426b348eaffe9bb57185f909', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('9e0f464b14087cd25483d692ab8f189cba44c141050ffc493d9cec2cd366c8b4', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9e0f464b14087cd25483d692ab8f189cba44c141050ffc493d9cec2cd366c8b4', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('9e0f464b14087cd25483d692ab8f189cba44c141050ffc493d9cec2cd366c8b4', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9e0f464b14087cd25483d692ab8f189cba44c141050ffc493d9cec2cd366c8b4', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('9e9cc16c04ee340ae09d0b28859ac1cf3cbf7eae52f43d0b88855fe1c4b857fc', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9e9cc16c04ee340ae09d0b28859ac1cf3cbf7eae52f43d0b88855fe1c4b857fc', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('9e9cc16c04ee340ae09d0b28859ac1cf3cbf7eae52f43d0b88855fe1c4b857fc', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('9e9cc16c04ee340ae09d0b28859ac1cf3cbf7eae52f43d0b88855fe1c4b857fc', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a256892bd5130c1ac6f1407c301bb55bbf7011728624f2d312299e1019c999c5', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('a256892bd5130c1ac6f1407c301bb55bbf7011728624f2d312299e1019c999c5', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a256892bd5130c1ac6f1407c301bb55bbf7011728624f2d312299e1019c999c5', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('a256892bd5130c1ac6f1407c301bb55bbf7011728624f2d312299e1019c999c5', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a4c78fdf0aa1a5c6697d4340dbc08cda784edccf1c786e813abd025821ce61fe', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('a4c78fdf0aa1a5c6697d4340dbc08cda784edccf1c786e813abd025821ce61fe', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a4c78fdf0aa1a5c6697d4340dbc08cda784edccf1c786e813abd025821ce61fe', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('a4c78fdf0aa1a5c6697d4340dbc08cda784edccf1c786e813abd025821ce61fe', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a57ca9ba6ee9b8263ce66ad867104f714583925c17baa4a781fed30ea56a80be', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('a57ca9ba6ee9b8263ce66ad867104f714583925c17baa4a781fed30ea56a80be', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a57ca9ba6ee9b8263ce66ad867104f714583925c17baa4a781fed30ea56a80be', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('a57ca9ba6ee9b8263ce66ad867104f714583925c17baa4a781fed30ea56a80be', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a58d705c5027dc3801d531f1fdf146a27c91c758a8e518ecf1c0d6aa9e8749c4', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('a58d705c5027dc3801d531f1fdf146a27c91c758a8e518ecf1c0d6aa9e8749c4', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a58d705c5027dc3801d531f1fdf146a27c91c758a8e518ecf1c0d6aa9e8749c4', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('a58d705c5027dc3801d531f1fdf146a27c91c758a8e518ecf1c0d6aa9e8749c4', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('a834190831ef5dc2ad0079d2a91ca891193d26722ae4099cdae5d15fd60adc83', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('a834190831ef5dc2ad0079d2a91ca891193d26722ae4099cdae5d15fd60adc83', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('a834190831ef5dc2ad0079d2a91ca891193d26722ae4099cdae5d15fd60adc83', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('a834190831ef5dc2ad0079d2a91ca891193d26722ae4099cdae5d15fd60adc83', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('acee2e3b7cd6bf529c8304dfc909fd933d05dc62f5cad24f0714bd0dc55be24c', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('acee2e3b7cd6bf529c8304dfc909fd933d05dc62f5cad24f0714bd0dc55be24c', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('acee2e3b7cd6bf529c8304dfc909fd933d05dc62f5cad24f0714bd0dc55be24c', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('acee2e3b7cd6bf529c8304dfc909fd933d05dc62f5cad24f0714bd0dc55be24c', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b0c3a0251ebe72d60ab1392b7e6c4536e61051b5fd9d26e5e001fa3bdcd868d3', np.int64(0))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b0c3a0251ebe72d60ab1392b7e6c4536e61051b5fd9d26e5e001fa3bdcd868d3', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b0c3a0251ebe72d60ab1392b7e6c4536e61051b5fd9d26e5e001fa3bdcd868d3', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('b0c3a0251ebe72d60ab1392b7e6c4536e61051b5fd9d26e5e001fa3bdcd868d3', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b1541afb619cf2e8aa2f3b8f6c21da19a1f452f41ec09c38aa24ca378ddd4065', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('b1541afb619cf2e8aa2f3b8f6c21da19a1f452f41ec09c38aa24ca378ddd4065', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('b1541afb619cf2e8aa2f3b8f6c21da19a1f452f41ec09c38aa24ca378ddd4065', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b1541afb619cf2e8aa2f3b8f6c21da19a1f452f41ec09c38aa24ca378ddd4065', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b377e424483121a239991d030e7cc3c22d69fbba3ef4d5686cb5a514c566d0b1', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('b377e424483121a239991d030e7cc3c22d69fbba3ef4d5686cb5a514c566d0b1', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b377e424483121a239991d030e7cc3c22d69fbba3ef4d5686cb5a514c566d0b1', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('b377e424483121a239991d030e7cc3c22d69fbba3ef4d5686cb5a514c566d0b1', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b385e66bdca5a56ffe53ef30073222a9539d752eb2e164017d7ae7da4630871e', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('b385e66bdca5a56ffe53ef30073222a9539d752eb2e164017d7ae7da4630871e', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b385e66bdca5a56ffe53ef30073222a9539d752eb2e164017d7ae7da4630871e', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b385e66bdca5a56ffe53ef30073222a9539d752eb2e164017d7ae7da4630871e', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b3c2420423025bb166f17f8982b2e5af09f85b60ccb2a3a111cfa8454c041263', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b3c2420423025bb166f17f8982b2e5af09f85b60ccb2a3a111cfa8454c041263', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b3c2420423025bb166f17f8982b2e5af09f85b60ccb2a3a111cfa8454c041263', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('b3c2420423025bb166f17f8982b2e5af09f85b60ccb2a3a111cfa8454c041263', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b4be7cce0d1eb9a114ec1dc92cf0207b2c98c6dacfdd156bffd4e6969870a9cc', np.int64(0))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b4be7cce0d1eb9a114ec1dc92cf0207b2c98c6dacfdd156bffd4e6969870a9cc', np.int64(0))",3,-0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b4be7cce0d1eb9a114ec1dc92cf0207b2c98c6dacfdd156bffd4e6969870a9cc', np.int64(1))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b4be7cce0d1eb9a114ec1dc92cf0207b2c98c6dacfdd156bffd4e6969870a9cc', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b5432393a4deba6bb4451be6d0572a20777eca2a29d19f0db64405537b7bd640', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b5432393a4deba6bb4451be6d0572a20777eca2a29d19f0db64405537b7bd640', np.int64(0))",3,-0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b5432393a4deba6bb4451be6d0572a20777eca2a29d19f0db64405537b7bd640', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b5432393a4deba6bb4451be6d0572a20777eca2a29d19f0db64405537b7bd640', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('b916accd7cae3064ee79c75519f88cebb07a7791dcaa6148c3cdd9c630760316', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b916accd7cae3064ee79c75519f88cebb07a7791dcaa6148c3cdd9c630760316', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('b916accd7cae3064ee79c75519f88cebb07a7791dcaa6148c3cdd9c630760316', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b916accd7cae3064ee79c75519f88cebb07a7791dcaa6148c3cdd9c630760316', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('b92e271cfc00feb7f3c963bd8028d7c999fda60776ac7aaba43aaa887cbc9aa6', np.int64(0))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('b92e271cfc00feb7f3c963bd8028d7c999fda60776ac7aaba43aaa887cbc9aa6', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('b92e271cfc00feb7f3c963bd8028d7c999fda60776ac7aaba43aaa887cbc9aa6', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('b92e271cfc00feb7f3c963bd8028d7c999fda60776ac7aaba43aaa887cbc9aa6', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('c21c9ef08294fb6c7804779f72876b8b53db38533178a9b3fdb63ee50407a171', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('c21c9ef08294fb6c7804779f72876b8b53db38533178a9b3fdb63ee50407a171', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('c21c9ef08294fb6c7804779f72876b8b53db38533178a9b3fdb63ee50407a171', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('c21c9ef08294fb6c7804779f72876b8b53db38533178a9b3fdb63ee50407a171', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('c2b58b512a9b6306a2e5f71b62c0ed181d77217ffcbef86db8d2058e3599aeab', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('c2b58b512a9b6306a2e5f71b62c0ed181d77217ffcbef86db8d2058e3599aeab', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('c2b58b512a9b6306a2e5f71b62c0ed181d77217ffcbef86db8d2058e3599aeab', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('c2b58b512a9b6306a2e5f71b62c0ed181d77217ffcbef86db8d2058e3599aeab', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('c2cf0b2bf16cc7578c840bc3731f5dfc74984b03019299b55502cba5b0ee7203', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('c2cf0b2bf16cc7578c840bc3731f5dfc74984b03019299b55502cba5b0ee7203', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('c2cf0b2bf16cc7578c840bc3731f5dfc74984b03019299b55502cba5b0ee7203', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('c2cf0b2bf16cc7578c840bc3731f5dfc74984b03019299b55502cba5b0ee7203', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('c66f4460c755a64fcf617990ad33edc8ab6aadf527813e612a818f12a998c4e8', np.int64(0))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('c66f4460c755a64fcf617990ad33edc8ab6aadf527813e612a818f12a998c4e8', np.int64(0))",3,-0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('c66f4460c755a64fcf617990ad33edc8ab6aadf527813e612a818f12a998c4e8', np.int64(1))",3,-0.5,,,
+proxy_median_gate_only,within_backend_rank,"('c66f4460c755a64fcf617990ad33edc8ab6aadf527813e612a818f12a998c4e8', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('cc3ae9b233cd9a90b03047373d9acf0b8c586dab849bb1ab95fbf98f44f87dd8', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('cc3ae9b233cd9a90b03047373d9acf0b8c586dab849bb1ab95fbf98f44f87dd8', np.int64(0))",3,-0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('cc3ae9b233cd9a90b03047373d9acf0b8c586dab849bb1ab95fbf98f44f87dd8', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('cc3ae9b233cd9a90b03047373d9acf0b8c586dab849bb1ab95fbf98f44f87dd8', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('d3ca525ea942f70ad713dbfa77274c17058df204c77ac0fc45e325d006f0daf4', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('d3ca525ea942f70ad713dbfa77274c17058df204c77ac0fc45e325d006f0daf4', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('d3ca525ea942f70ad713dbfa77274c17058df204c77ac0fc45e325d006f0daf4', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('d3ca525ea942f70ad713dbfa77274c17058df204c77ac0fc45e325d006f0daf4', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('d4530a084ddc68d202b1959e02775ee764bc4cf1d3bd30ee872a117a9e4ae1a4', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('d4530a084ddc68d202b1959e02775ee764bc4cf1d3bd30ee872a117a9e4ae1a4', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('d4530a084ddc68d202b1959e02775ee764bc4cf1d3bd30ee872a117a9e4ae1a4', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('d4530a084ddc68d202b1959e02775ee764bc4cf1d3bd30ee872a117a9e4ae1a4', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('d76e0114ac3c1d3f1f12a3b3bb66aafadefd87f13d3fbb51136b63600ea3dee2', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('d76e0114ac3c1d3f1f12a3b3bb66aafadefd87f13d3fbb51136b63600ea3dee2', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('d76e0114ac3c1d3f1f12a3b3bb66aafadefd87f13d3fbb51136b63600ea3dee2', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('d76e0114ac3c1d3f1f12a3b3bb66aafadefd87f13d3fbb51136b63600ea3dee2', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('dfe2c8602d02578985e8de1b2e1ec77a2b8e5e19bcf9d7ae88f29c7701792a9b', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('dfe2c8602d02578985e8de1b2e1ec77a2b8e5e19bcf9d7ae88f29c7701792a9b', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('dfe2c8602d02578985e8de1b2e1ec77a2b8e5e19bcf9d7ae88f29c7701792a9b', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('dfe2c8602d02578985e8de1b2e1ec77a2b8e5e19bcf9d7ae88f29c7701792a9b', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('e176044282cfef9220f1208e6db6b8388acd91401f712e8cee3812ef71cfb135', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('e176044282cfef9220f1208e6db6b8388acd91401f712e8cee3812ef71cfb135', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('e176044282cfef9220f1208e6db6b8388acd91401f712e8cee3812ef71cfb135', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('e176044282cfef9220f1208e6db6b8388acd91401f712e8cee3812ef71cfb135', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('e60afa634aeb00f3e417fa9d02e34f0d9bede06d6cd71940d4b4ba291bb5e2fa', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('e60afa634aeb00f3e417fa9d02e34f0d9bede06d6cd71940d4b4ba291bb5e2fa', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('e60afa634aeb00f3e417fa9d02e34f0d9bede06d6cd71940d4b4ba291bb5e2fa', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('e60afa634aeb00f3e417fa9d02e34f0d9bede06d6cd71940d4b4ba291bb5e2fa', np.int64(1))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('ebac972ca00313f0130f024e0d006fe5a99532d547d3f1f6bb95c5ff1c19b664', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('ebac972ca00313f0130f024e0d006fe5a99532d547d3f1f6bb95c5ff1c19b664', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('ebac972ca00313f0130f024e0d006fe5a99532d547d3f1f6bb95c5ff1c19b664', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('ebac972ca00313f0130f024e0d006fe5a99532d547d3f1f6bb95c5ff1c19b664', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('f2a609e526c8bae638869a11c4b8c6b7bf511367fc1193fe7e1267fdb9241a49', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('f2a609e526c8bae638869a11c4b8c6b7bf511367fc1193fe7e1267fdb9241a49', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('f2a609e526c8bae638869a11c4b8c6b7bf511367fc1193fe7e1267fdb9241a49', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('f2a609e526c8bae638869a11c4b8c6b7bf511367fc1193fe7e1267fdb9241a49', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('f3fdad8011f640b24edf97d32e46a4294c6135ad1dadfd36586808c54d9c22d5', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('f3fdad8011f640b24edf97d32e46a4294c6135ad1dadfd36586808c54d9c22d5', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('f3fdad8011f640b24edf97d32e46a4294c6135ad1dadfd36586808c54d9c22d5', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('f3fdad8011f640b24edf97d32e46a4294c6135ad1dadfd36586808c54d9c22d5', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('f89c69f8a622b30d6d2f4eb794ef0a8b42d514e8ebe49ccd4f01088fcc86dc49', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('f89c69f8a622b30d6d2f4eb794ef0a8b42d514e8ebe49ccd4f01088fcc86dc49', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('f89c69f8a622b30d6d2f4eb794ef0a8b42d514e8ebe49ccd4f01088fcc86dc49', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('f89c69f8a622b30d6d2f4eb794ef0a8b42d514e8ebe49ccd4f01088fcc86dc49', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('f982be3f43addb7d4347528bcaa0e8d5b8179847723e276d4be184ddf2fd41ce', np.int64(0))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('f982be3f43addb7d4347528bcaa0e8d5b8179847723e276d4be184ddf2fd41ce', np.int64(0))",3,1,,,
+proxy_layout_gate_only,within_backend_rank,"('f982be3f43addb7d4347528bcaa0e8d5b8179847723e276d4be184ddf2fd41ce', np.int64(1))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('f982be3f43addb7d4347528bcaa0e8d5b8179847723e276d4be184ddf2fd41ce', np.int64(1))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('fa6dfb6830fb75778d57716b80e205371c9d862019b7a5aef545d79563aa7430', np.int64(0))",3,1,,,
+proxy_median_gate_only,within_backend_rank,"('fa6dfb6830fb75778d57716b80e205371c9d862019b7a5aef545d79563aa7430', np.int64(0))",3,0.5,,,
+proxy_layout_gate_only,within_backend_rank,"('fa6dfb6830fb75778d57716b80e205371c9d862019b7a5aef545d79563aa7430', np.int64(1))",3,0.5,,,
+proxy_median_gate_only,within_backend_rank,"('fa6dfb6830fb75778d57716b80e205371c9d862019b7a5aef545d79563aa7430', np.int64(1))",3,0.5,,,

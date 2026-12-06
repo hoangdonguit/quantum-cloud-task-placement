@@ -1,0 +1,842 @@
+[
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "sjf",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks60",
+    "scenario": "downtime",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks60",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "sjf",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "PPO",
+    "case": "rate05_tasks600",
+    "scenario": "downtime",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "local_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "global_bids",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4300,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4301,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4302,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4303,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4304,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4305,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4306,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4307,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4308,
+    "target": 49152
+  },
+  {
+    "algorithm": "categorical",
+    "case": "rate05_tasks600",
+    "scenario": "fifo",
+    "seed": 4309,
+    "target": 49152
+  }
+]

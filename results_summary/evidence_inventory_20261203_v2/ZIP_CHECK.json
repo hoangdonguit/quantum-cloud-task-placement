@@ -1,0 +1,11 @@
+{
+  "zip": "NT409_evidence_for_editing_20261203_v2.zip",
+  "sha256": "53e8c419919725a8699c1ca5a4a55b514b4b33b125909399de20d589724acdaa",
+  "bytes": 3442626,
+  "files": 138,
+  "csv_files": 68,
+  "zip_test_passed": true,
+  "empty_directory_extract_and_hash_verified": true,
+  "internal_references_verified": true,
+  "scope": "Bundle byte integrity and saved-data/CLI checks; not full model/training restoration"
+}

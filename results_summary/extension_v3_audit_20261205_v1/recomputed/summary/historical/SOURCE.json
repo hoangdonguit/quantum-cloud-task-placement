@@ -1,0 +1,5 @@
+{
+  "auxiliary": "b3ebb75616f701b7128050b0643c616e7aaade1d7019461f7001a569c0894dc1",
+  "primary": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b",
+  "scope": "Previously raw-audited corrected tables; aggregation only, not new inference"
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Placement Policies: Heuristics versus Deep Reinforcement Learning</title>
+  <style>
+    body { font: 16px/1.55 system-ui; margin: 24px auto; padding: 0 16px; max-width: 1300px; background: #f4f6f8; color: #182b3a; }
+    h1 { font-size: 26px; } h2 { font-size: 20px; }
+    select, button, input { padding: 8px; margin: 4px; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #176b93; }
+    table { border-collapse: collapse; width: 100%; background: white; margin: 12px 0; }
+    td, th { padding: 9px; border: 1px solid #ccd4dd; text-align: left; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .text { text-align: left; } .warning { border-left: 4px solid #916400; padding: 10px; background: #fff8de; }
+    .picked { background: #cfebdf; } .scroll { overflow-x: auto; }
+    .note { max-width: 1100px; color: #45586a; } #info { margin: 12px 0; }
+  </style>
+</head>
+<body>
+<h1>Task Placement Policies: Heuristics versus Deep Reinforcement Learning</h1>
+<p class="note">Dữ liệu minh họa được tính từ model đã lưu; trình duyệt chỉ phát lại, không train hoặc inference.
+Test đã được xem trong phát triển: đây là phân tích hồi cứu, không phải xác nhận trên test mù mới.
+Một workload minh họa hành vi; kết luận thống kê lấy từ 10 training seed × 500 workload.
+T là thời gian mô phỏng (giây); F và f_rel là proxy của mô hình, không phải state fidelity hay Z-success đo từ mạch.</p>
+<p class="note">PPO trong artifact là MaskablePPO. DDQN3 là tổ hợp tùy biến, không phải bản tái hiện đầy đủ Rainbow.
+Case rate_r0.5 minh họa lợi thế cục bộ; interaction_overload minh họa giới hạn khi tải cao. Seed và workload replay cố định, không chọn theo kết quả từng quỹ đạo.</p>
+<p><a href="../NT409_Project6_Report_20261206.docx">Word phát hành</a> · <a href="../NT409_Project6_Report_20261206.pdf">PDF phát hành</a> · <a href="../../latex/main.tex">Mã LaTeX</a></p><div id="study-summary"></div>
+<label for="case">Kịch bản</label><select id="case"></select>
+<label for="policy">Policy</label><select id="policy"></select>
+<button id="prev" type="button">← Task</button><button id="next" type="button">Task →</button>
+<button id="play" type="button" aria-pressed="false">Chạy</button>
+<label for="step">Vị trí task</label><input id="step" type="range" min="0" value="0">
+<div id="info" role="status" aria-live="polite"></div><main id="content"></main><section id="extensions"></section>
+<script>
+const DATA = /*REPLAY_DATA*/ null;
+let timer = null;
+const EXTRA = /*EXTENSIONS_DATA*/ null;
+const by = id => document.getElementById(id);
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+const fmt = value => value === null || value === undefined || !Number.isFinite(Number(value)) ? '—' : Number(value).toFixed(4);
+const policyName = name => name === 'PPO' ? 'MaskablePPO (PPO)' : name;
+const currentCase = () => DATA.cases[by('case').selectedIndex];
+const currentPolicy = () => currentCase().policies[by('policy').selectedIndex];
+function table(headers, rows) {
+  const numeric = headers.map(h => /^(Mean|Δ|CI|p Holm|Score|T \(|Wait|Exec|f_rel|Queue|Model|Seed|Workload|Bước|Repeat|Accuracy|Regret|Phép so|Cao hơn|Thấp hơn|Chưa bác bỏ)/.test(h));
+  rows = rows.map(row => { let i = 0; return row.replace(/<td>/g, () => `<td class="${numeric[i++] ? 'num' : 'text'}">`); });
+  return '<div class="scroll"><table><thead><tr>' + headers.map((h,i) => `<th scope="col" class="${numeric[i] ? 'num' : 'text'}">${h}</th>`).join('') +
+    '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+}
+function stop() {
+  if (timer !== null) clearInterval(timer);
+  timer = null;
+  by('play').textContent = 'Chạy';
+  by('play').setAttribute('aria-pressed', 'false');
+}
+function draw() {
+  const sample = currentCase();
+  const policy = currentPolicy();
+  const index = Number(by('step').value);
+  const task = policy.trace[index];
+  by('info').textContent = `Training seed ${DATA.train_seed}; workload seed ${DATA.workload_seed}; task ${index + 1}/${policy.trace.length}; width ${task.width}; node ${task.chosen}; reward ${fmt(task.reward)}; T ${fmt(task.T)} s`;
+  by('prev').disabled = index === 0;
+  by('next').disabled = index === policy.trace.length - 1;
+  const comparisons = (sample.comparison || []).map(row => '<tr>' +
+    [escapeHtml(policyName(row.policy)), fmt(row.baseline_mean), fmt(row.drl_mean), fmt(row.delta),
+      `[${fmt(row.ci_lo)}; ${fmt(row.ci_hi)}]`, Number(row.p_holm63).toPrecision(4), escapeHtml(row.label)]
+      .map(value => `<td>${value}</td>`).join('') + '</tr>');
+  const nodes = task.nodes.map(node => `<tr class="${node.name === task.chosen ? 'picked' : ''}">` +
+    [escapeHtml(node.name), node.feasible ? 'Có' : 'Không', node.qlen, fmt(node.wait), fmt(node.exec), fmt(node.frel)]
+      .map(value => `<td>${value}</td>`).join('') + '</tr>');
+  const metrics = sample.policies.map(row => '<tr>' +
+    [escapeHtml(policyName(row.name)), fmt(row.metrics.score), fmt(row.metrics.mean_T), fmt(row.metrics.mean_wait), fmt(row.metrics.mean_F), fmt(row.metrics.mean_frel)]
+      .map(value => `<td>${value}</td>`).join('') + '</tr>');
+  by('study-summary').innerHTML = `<h2>Bộ chính: 63 phép so</h2><p>${EXTRA.main_counts.higher} cao hơn, ${EXTRA.main_counts.lower} thấp hơn, ${EXTRA.main_counts.not_rejected} chưa bác bỏ H₀, ${EXTRA.main_counts.not_testable} không kiểm định được tại PPO W7. ${EXTRA.practical_wins}/22 phép thắng đạt Δ ≥ 0,005. SelectedBaseline chọn trên validation từ 68 ứng viên. Đây là số tổng hợp, không phải score của một workload đang phát.</p>`;
+  by('extensions').innerHTML = renderExtensions();
+  by('content').innerHTML = `<h2>Kết quả chính: 10 training seed × 500 workload, so với ${escapeHtml(sample.baseline)}</h2>` +
+    '<p>Đây là số tổng hợp lịch sử, khác workload minh họa bên dưới. T-test trên 10 mean chênh lệch theo training seed, có điều kiện trên 500 workload cố định; p đã hiệu chỉnh Holm trong họ 63 phép so. CI 95% dùng crossed bootstrap theo seed và workload, chưa hiệu chỉnh đa so sánh. Chưa bác bỏ H0 không chứng minh tương đương.</p>' +
+    table(['DRL', 'Mean baseline', 'Mean DRL', 'Δ score', 'CI 95% chưa hiệu chỉnh', 'p Holm63', 'Kết luận'], comparisons) +
+    '<h2>Trạng thái trước khi đặt task của workload minh họa</h2><p>Dòng xanh là node được chọn. Wait/exec là ước lượng tại thời điểm quyết định.</p>' +
+    table(['Node', 'Khả thi', 'Queue (task)', 'Wait (s)', 'Exec (s)', 'f_rel'], nodes) +
+    '<h2>Kết quả của cả workload minh họa</h2><p>Bảng này dùng toàn bộ quỹ đạo đã tính sẵn, không phải tổng tích lũy đến thanh trượt.</p>' +
+    table(['Policy', 'Score', 'Mean T (s)', 'Mean wait (s)', 'Mean F proxy', 'Mean f_rel'], metrics) +
+    '<p>Các policy có cùng task và thời điểm đến, nhưng trạng thái queue trên quỹ đạo riêng có thể khác nhau. Chọn policy để xem quỹ đạo tương ứng. Thắng/thua ở bảng chính là kết luận theo kiểm định; score của một workload riêng không thay thế kết luận đó.</p>';
+}
+
+function renderExtensions() {
+  if (!EXTRA) return '';
+  const cells = values => '<tr>' + values.map(v => `<td>${v}</td>`).join('') + '</tr>';
+  const interval = r => `[${fmt(r.ci_lo)}; ${fmt(r.ci_hi)}]`;
+  const caseLabel = name => ({long_rate02_tasks60:'R0,2/T60',long_rate05_tasks60:'R0,5/T60',long_rate05_tasks600:'R0,5/T600',long_rate10_tasks600:'R1/T600'})[name] || name;
+  const targetLabel = name => name === 'state_pre_readout' ? 'Trạng thái trước đọc' : 'Đầu ra cổ điển (hậu kiểm)';
+  const ruleLabel = r => r.rule === 'validation_selected_fixed' ? (r.target === 'state_pre_readout' ? 'Fixed Perth - chọn trên validation' : 'Fixed Nairobi - hậu kiểm') : (r.target === 'state_pre_readout' ? 'Proxy gate-only theo layout' : 'Proxy có readout theo layout');
+  const budgets = EXTRA.budgets.map(r => cells([escapeHtml(r.cohort), r.models, r.training_seeds_per_cell, r.budget_steps_per_model, r.workloads, r.repeats]));
+  const contrasts = EXTRA.policy_contrasts.map(r => cells([escapeHtml(r.cohort + ' / ' + caseLabel(r.case)), escapeHtml(r.scenario + ': ' + policyName(r.policy) + ' − ' + r.control_scenario + ': ' + policyName(r.control)), fmt(r.delta), interval(r), Number(r.p_holm).toExponential(3), escapeHtml(r.display_label)]));
+  const baselines = EXTRA.baseline_counts.map(r => cells([escapeHtml(r.cohort),r.comparisons,r.higher,r.lower,r.not_rejected]));
+  const tradeoff = EXTRA.tradeoff.map(r => cells([escapeHtml(policyName(r.policy)),fmt(r.score),fmt(r.mean_T),fmt(r.mean_wait),fmt(r.mean_frel),fmt(r.p99_T)]));
+  const aer = EXTRA.aer.map(r => cells([escapeHtml(targetLabel(r.target)),escapeHtml(ruleLabel(r)),fmt(r.accuracy),fmt(r.regret)]));
+  const paired = EXTRA.aer_paired.filter(r => r.rule.includes('layout')).map(r => cells([escapeHtml(targetLabel(r.target)),fmt(r.delta_accuracy_proxy_minus_fixed),`[${fmt(r.accuracy_delta_ci_lo)}; ${fmt(r.accuracy_delta_ci_hi)}]`,fmt(r.delta_regret_proxy_minus_fixed),`[${fmt(r.regret_delta_ci_lo)}; ${fmt(r.regret_delta_ci_hi)}]`]));
+  return '<h2>Kết quả mở rộng</h2><p>Chỉ hiển thị bảng đã kiểm toán, không tạo trace sự kiện hoặc Aer giả. Expanded120 đã được đánh giá. Mỗi đợt có ngân sách và họ Holm riêng.</p>' +
+    table(['Đợt','Model','Seed/nhóm','Bước/model','Workload','Repeat'],budgets) +
+    '<p class="warning">OL là interaction_overload của bộ chính. R1/T600 là tải 1 task/s, 600 task của v4b, không phải OL. V3 dùng 1M bước còn v4b dùng 500k. Không quy chênh lệch giữa hai đợt riêng cho tải hoặc ngân sách.</p>' +
+    table(['Đợt/kịch bản','Đối chiếu','Δ score','CI 95%','p Holm riêng','Kết luận'],contrasts) +
+    '<p>Delta = policy − control. Mean repeat trước khi tổng hợp theo seed/workload. Kiểm định theo 10 training seed, CI chưa hiệu chỉnh, p đã Holm riêng theo cohort và họ. Chưa bác bỏ H₀ không chứng minh tương đương. Local bids dùng actor chia sẻ tham số, critic toàn cục và arbiter tập trung, không phải MAPPO.</p>' +
+    '<h3>Đối chiếu heuristic tinh chỉnh đúng điều kiện</h3>' + table(['Đợt','Phép so','Cao hơn','Thấp hơn','Chưa bác bỏ'],baselines) +
+    '<p>Phần sự kiện chọn baseline từ 16 ứng viên trên validation. Chỉ 4/6 cặp FrozenBaseline/SelectedBaseline của các cohort trùng nhau, không khái quát mọi đối chứng downtime đều trùng. PPO train downtime so với PPO frozen là một phép so khác.</p>' +
+    '<h3>Đánh đổi tại v4b R1/T600, SJF</h3>' + table(['Policy','Score','Mean T (s)','Mean wait (s)','Mean f_rel','Mean p99 episode (s)'],tradeoff) +
+    '<p>PPO có f_rel cao hơn baseline SJF nhưng mean T cũng cao hơn, score thấp hơn. p99 là trung bình phân vị trong từng episode, không phải p99 gộp mọi task. Các metric ngoài score ở đây là mô tả.</p>' +
+    '<h3>Aer: hai đại lượng đích riêng</h3><p>State_pre_readout: gate-only proxy so state fidelity trước đọc, fixed Perth chọn trên validation. Classical_output: proxy có readout so classical fidelity đầu ra, fixed Nairobi chọn riêng trên validation trong phân tích hậu kiểm. Panel có 46 cụm confirmation và 146 tổ hợp mạch/layout, không phải 146 ứng dụng độc lập.</p>' +
+    table(['Đại lượng đích','Quy tắc','Accuracy','Regret'],aer) +
+    table(['Đại lượng đích','Δ accuracy proxy − fixed','CI 95% Δ accuracy','Δ regret proxy − fixed','CI 95% Δ regret'],paired) +
+    '<p class="warning">Phân tích hậu kiểm theo cụm, CI95% chưa hiệu chỉnh. Với classical output, proxy layout giảm regret khoảng 0,002967 so Nairobi, CI [−0,006637; −0,000134], nhưng CI chênh accuracy chứa 0. Không tuyên bố ưu thế xác nhận rộng. Không thay khóa Perth của phân tích gốc. CLOPS và 19,95 thuộc mô hình runtime, không được xác thực phần cứng bằng Aer.</p>';
+}
+
+function reset() {
+  stop();
+  by('step').max = currentPolicy().trace.length - 1;
+  by('step').value = 0;
+  draw();
+}
+function policies() {
+  by('policy').innerHTML = currentCase().policies.map(row => `<option>${escapeHtml(policyName(row.name))}</option>`).join('');
+  reset();
+}
+function move(delta) {
+  by('step').value = Math.max(0, Math.min(currentPolicy().trace.length - 1, Number(by('step').value) + delta));
+  draw();
+}
+if (DATA && DATA.cases && DATA.cases.length) {
+  by('case').innerHTML = DATA.cases.map(row => `<option>${escapeHtml(({base:'Base', 'rate_r0.5':'R0,5', interaction_overload:'OL - bộ chính'})[row.name] || row.name)}</option>`).join('');
+  by('case').onchange = policies;
+  by('policy').onchange = reset;
+  by('step').oninput = () => { stop(); draw(); };
+  by('prev').onclick = () => { stop(); move(-1); };
+  by('next').onclick = () => { stop(); move(1); };
+  by('play').onclick = () => {
+    if (timer !== null) { stop(); return; }
+    if (Number(by('step').value) >= currentPolicy().trace.length - 1) { by('step').value = 0; draw(); }
+    by('play').textContent = 'Dừng';
+    by('play').setAttribute('aria-pressed', 'true');
+    timer = setInterval(() => {
+      move(1);
+      if (Number(by('step').value) === currentPolicy().trace.length - 1) stop();
+    }, 700);
+  };
+  policies();
+} else {
+  by('content').textContent = 'Đây là template. Mở docs/demo/demo.html hoặc tạo dữ liệu bằng scripts/demo_saved_models.py.';
+  document.querySelectorAll('select, button, input').forEach(control => { control.disabled = true; });
+}
+</script>
+</body>
+</html>

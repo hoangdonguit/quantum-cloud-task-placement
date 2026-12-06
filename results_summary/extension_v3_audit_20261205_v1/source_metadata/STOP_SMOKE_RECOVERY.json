@@ -1,0 +1,16 @@
+{
+  "historical_stop_exit_records": [
+    {
+      "code": -15,
+      "job": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/extensions_20261204_v3/short_evaluation/expanded_rate05_tasks60/fifo/global_bids/4306/JOB.json",
+      "now_complete": true
+    },
+    {
+      "code": -15,
+      "job": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/extensions_20261204_v3/short_evaluation/expanded_rate05_tasks60/fifo/global_bids/4307/JOB.json",
+      "now_complete": true
+    }
+  ],
+  "all172_short_files_complete_now": true,
+  "note": "Failure log retained; evaluated files recovered on resume, not dropped from cohort"
+}

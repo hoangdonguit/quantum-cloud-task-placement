@@ -1,0 +1,6 @@
+{
+  "all_latest_checkpoint_hashes_match": true,
+  "raw_root": "results/extensions_20261201_reduced_pilot_v1",
+  "scope": "3x2048-step engineering pilot, one seed, three validation workloads; not efficacy/MARL",
+  "source_snapshots_verified": true
+}

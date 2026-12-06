@@ -1,0 +1,13 @@
+version,stage,jobs,environment_steps,million_steps,worker_wall_hours_sum,cpu_hours_sum,wall_records,scope
+auxiliary,beta,60,60000000,60,15.272124353190002,15.206479909673334,60,unspecified
+auxiliary,components,90,90000000,90,29.042735862238612,28.956724906589447,90,unspecified
+auxiliary,estimate_noise,60,60000000,60,16.975005710123884,16.919943284138334,60,unspecified
+auxiliary,features,360,360000000,360,125.16490695252584,124.82899635769861,360,unspecified
+auxiliary,gamma,90,90000000,90,45.296679511108344,45.213217866640562,90,unspecified
+auxiliary,speed_retraining,60,60000000,60,18.588891011284169,18.524573903666667,60,unspecified
+historical,main,630,65100000,65.099999999999994,14.118527777777777,,630,"historical run_meta.train_seconds, not directly comparable to new constructor/validation/snapshot wall"
+historical,tune,108,2160000,2.1600000000000001,,,0,no timing field
+rebuild,main,630,551100000,551.10000000000002,159.04966315931139,158.53851026981917,630,worker constructor/train/validation/snapshot/reload; queue scheduling and launch excluded
+rebuild,pilot,27,27000000,27,9.1251247878841681,9.0992108239827783,27,worker constructor/train/validation/snapshot/reload; queue scheduling and launch excluded
+rebuild,tune,324,324000000,324,111.33489511735327,111.02336952643499,324,worker constructor/train/validation/snapshot/reload; queue scheduling and launch excluded
+reduced_extension,train,25,1228800,1.2287999999999999,,,0,"wall_seconds_this_attempt only; not accumulated, omitted from cost total"

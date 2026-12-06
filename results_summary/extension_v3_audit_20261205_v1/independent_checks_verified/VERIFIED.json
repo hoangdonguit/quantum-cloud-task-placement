@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "long_trajectories": 180,
+  "milestone_model_checks": 540,
+  "selected_budget": 1000064,
+  "maximum_total_long_steps": 180011520,
+  "short_models": 120,
+  "checkpoint_generations_sha_checked": 660,
+  "short_raw_files": 172,
+  "long_raw_files": 258,
+  "short_raw_rows": 17200,
+  "long_raw_rows": 339000,
+  "diagnostic_files": 240,
+  "diagnostic_rows": 6000,
+  "aer_unique_configurations": 636,
+  "aer_logical_source_circuits": 106,
+  "actual_elapsed_seconds_including_safe_stop_resume": 34396.933841466904,
+  "last_phase_finished_unix": 1796438945.2499511,
+  "scope": "File SHA, deserialized checkpoint tensors/optimizer/steps, saved validation/baseline selection, raw keys/repeats/metrics bounds/fingerprints, exact planned grids. No replay/inference/training/Aer rerun."
+}

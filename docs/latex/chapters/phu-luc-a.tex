@@ -1,0 +1,73 @@
+\reportmainsection{Phụ lục A. Kịch bản và đối chứng}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.530000\linewidth-2\tabcolsep\relax}}
+\caption{Tên và cấu hình thay đổi của 21 kịch bản}\label{tab:cases}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Nhãn} & \reporttablehead{Mã định danh} & \reporttablehead{Tham số được thay đổi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Nhãn} & \reporttablehead{Mã định danh} & \reporttablehead{Tham số được thay đổi} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Base & base & 5 nút, width \(\le\) 27, 60 task, \(\lambda\) đến = 0,2/s \\
+\rowcolor{ReportStripe} W7 & width\_w07 & Giới hạn width 7 \\
+W16 & width\_w16 & Giới hạn width 16 \\
+\rowcolor{ReportStripe} W50 & width\_w50 & Giới hạn width 50 \\
+N3 & nodes\_n3 & 3 nút \\
+\rowcolor{ReportStripe} N10 & nodes\_n10 & 10 nút \\
+T20 & tasks\_t20 & 20 task/phiên \\
+\rowcolor{ReportStripe} T120 & tasks\_t120 & 120 task/phiên \\
+T300 & tasks\_t300 & 300 task/phiên \\
+\rowcolor{ReportStripe} T600 & tasks\_t600 & 600 task/phiên \\
+R0,05 & rate\_r0.05 & 0,05 task/s \\
+\rowcolor{ReportStripe} R0,1 & rate\_r0.1 & 0,1 task/s \\
+R0,5 & rate\_r0.5 & 0,5 task/s \\
+\rowcolor{ReportStripe} R1 & rate\_r1.0 & 1 task/s \\
+S20k & steps\_s20k & 20.000 bước huấn luyện \\
+\rowcolor{ReportStripe} S50k & steps\_s50k & 50.000 bước huấn luyện \\
+S300k & steps\_s300k & 300.000 bước huấn luyện \\
+\rowcolor{ReportStripe} WB & interaction\_wide\_busy & 300 task, width \(\le\) 50, 0,5 task/s. Cụm có hai nút 127 qubit \\
+OL & interaction\_overload & 600 task/phiên, 1 task/s, cụm Base \\
+\rowcolor{ReportStripe} Clip & reward\_legacy & Chi phí thời gian bị chặn \\
+Linear & reward\_linear & Chi phí thời gian tuyến tính \\
+\end{longtable}\endgroup
+
+Các kịch bản giữ các giá trị của Base ngoài tham số được liệt kê. W50 chứa hỗn hợp mạch có độ rộng tối đa 50 qubit. WB và OL thay đổi nhiều yếu tố trong cùng kịch bản.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.320000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}}
+\caption{SelectedBaseline và điểm đánh giá của từng kịch bản}\label{tab:chosen}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{Họ luật} & \reporttablehead{m} & \reporttablehead{\(\lambda\)} & \reporttablehead{Điểm} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{Họ luật} & \reporttablehead{m} & \reporttablehead{\(\lambda\)} & \reporttablehead{Điểm} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Base & GScoreTuned & 2 & 0,125 & 0,76426 \\
+\rowcolor{ReportStripe} OL & GScoreTuned & 0,5 & 4 & -0,42498 \\
+WB & GScoreTuned & 0,5 & 4 & -1,46868 \\
+\rowcolor{ReportStripe} N10 & GScoreTuned & 3 & 0 & 0,81853 \\
+N3 & Ratio & - & - & 0,58807 \\
+\rowcolor{ReportStripe} R0,05 & GScoreTuned & 1,5 & 4 & 0,90035 \\
+R0,1 & GScoreTuned & 2 & 1 & 0,86422 \\
+\rowcolor{ReportStripe} R0,5 & GScoreTuned & 1 & 4 & 0,57018 \\
+R1 & GScoreTuned & 1 & 4 & 0,48446 \\
+\rowcolor{ReportStripe} Clip & GScoreTuned & 1 & 0,125 & 0,78099 \\
+Linear & GScoreTuned & 3 & 0 & 0,79430 \\
+\rowcolor{ReportStripe} S20k & GScoreTuned & 2 & 0,125 & 0,76426 \\
+S300k & GScoreTuned & 2 & 0,125 & 0,76426 \\
+\rowcolor{ReportStripe} S50k & GScoreTuned & 2 & 0,125 & 0,76426 \\
+T120 & GScoreTuned & 6 & 0,25 & 0,73922 \\
+\rowcolor{ReportStripe} T20 & GScoreTuned & 1 & 2 & 0,81158 \\
+T300 & GScoreTuned & 6 & 0 & 0,73376 \\
+\rowcolor{ReportStripe} T600 & GScoreTuned & 8 & 0 & 0,73065 \\
+W7 & GScoreTuned & 1,5 & 4 & 0,98399 \\
+\rowcolor{ReportStripe} W16 & GScoreTuned & 2 & 2 & 0,93180 \\
+W50 & GScoreTuned & 1,5 & 0,5 & -0,73034 \\
+\end{longtable}\endgroup
+
+Điểm là điểm trung bình của đối chứng trên workload đánh giá. GScoreTuned là GreedyScoreTuned. Dấu gạch ở cột m và \(\lambda\) dùng cho luật không có hai tham số này. Các khóa và cấu hình JSON nằm trong gói bằng chứng [15].
+
+\clearpage

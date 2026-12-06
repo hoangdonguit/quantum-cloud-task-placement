@@ -1,0 +1,140 @@
+{
+  "inputs": {
+    "comparison": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b",
+    "confirmation/base/BestFidelity_seed-1/per_workload.csv": "e9f557dd4dd632097540386f0f17ef86d2ae6009d2ac139c09f4910bf5a3374c",
+    "confirmation/base/DDQN3_seed2000/per_workload.csv": "cf7dfd4064fd06fa67a0b2ff527c3a764dbec1e0475ef62c7ca07c0630714a04",
+    "confirmation/base/DQN_seed2000/per_workload.csv": "6adcbcb7b6ee9339b2360cca6804349b8ae6b1df879fa6594f6e09b1670c81a2",
+    "confirmation/base/FastestNode_seed-1/per_workload.csv": "56138de5ef707d8748419111e5a7f470ec904528b7a687482fe8ef4fafd5df17",
+    "confirmation/base/LeastQueue_seed-1/per_workload.csv": "59e1b1fe3db0a7901d2415987ffde4ceab1a341b01d372364dfa2c287b42a2fa",
+    "confirmation/base/PPO_seed2000/per_workload.csv": "185132d47425975e40c6e38578fd6feeabe8bc1970ff9c7f867fb9e8e21080a6",
+    "confirmation/base/SelectedBaseline_seed-1/per_workload.csv": "fbca9e404a09d9c77b5e08e9f273039c793f7fdce9195f9a6193a6ea4c7fe94e",
+    "confirmation/interaction_overload/BestFidelity_seed-1/per_workload.csv": "fcdd021dca70e292b6608de216067ae291621ca9e03afd91ed11cd8f5b01bd63",
+    "confirmation/interaction_overload/DDQN3_seed2000/per_workload.csv": "0fdb419d827a352c6a156017f97c592afe04a2563a429994d65092ede2e5bd6e",
+    "confirmation/interaction_overload/DQN_seed2000/per_workload.csv": "1dfb2ee8906f99e0f0bdbae0409fad5eb5714ff66e88acd4593827ae18fd0995",
+    "confirmation/interaction_overload/FastestNode_seed-1/per_workload.csv": "c64c4981bf02386bad2baa52d6ee43d79fbd51881d7fa41cf405bf0a3b2546fc",
+    "confirmation/interaction_overload/LeastQueue_seed-1/per_workload.csv": "14c5abba51916fc49d822271dc1647f2fa7ccdea42e8b78c06f836023fada4a2",
+    "confirmation/interaction_overload/PPO_seed2000/per_workload.csv": "b1a764a11cbaef2a65415f4e2c5e266efb2d587a1b73e9f7e9f3a477b955b916",
+    "confirmation/interaction_overload/SelectedBaseline_seed-1/per_workload.csv": "7354821b41084b1fb62f59bfd5b42894a453ed8391e601a4650177e31067f2c7",
+    "confirmation/rate_r0.5/BestFidelity_seed-1/per_workload.csv": "62a458b65ab8fc52b5c37036c74ac15ee0379b6a656d52fef2a7fa6caaeb180a",
+    "confirmation/rate_r0.5/DDQN3_seed2000/per_workload.csv": "50b108d53dda03cec69376aa3e40988f955b6f8dfed34d0a6afd0b3319852624",
+    "confirmation/rate_r0.5/DQN_seed2000/per_workload.csv": "da6d19d70f7f21210728999a1342833c444871dc1e4d2062f77ce2cf8ba5679e",
+    "confirmation/rate_r0.5/FastestNode_seed-1/per_workload.csv": "de5abf225e363014701608874bf1af34f9f3a609a182adb52d4a7f9f1fd2ede2",
+    "confirmation/rate_r0.5/LeastQueue_seed-1/per_workload.csv": "a55b264afb3c2fc0c9661f2a35f4019e30258a5ac8f03c47b3a3831082744697",
+    "confirmation/rate_r0.5/PPO_seed2000/per_workload.csv": "d46b5892eaf2614df41f64669202489fa6039452b12ea5375086914fa09a8386",
+    "confirmation/rate_r0.5/SelectedBaseline_seed-1/per_workload.csv": "55a2e74465a2c0b7ee642ec0c7efe617307c86d9fc70380e43895fbcd6ccf661",
+    "jobs/main/base/DDQN3_c0_s2000/checkpoints/checkpoint_001000000_2818269/model.pt": "aa2b307641a428a7390ecb043fbf63e51421432b023b6d18b8a1f1723cc24b43",
+    "jobs/main/base/DQN_c0_s2000/checkpoints/checkpoint_001000000_2818270/model.pt": "4c4c78d3662a017b69f3c26124ad8e80a8c9d4b1a58af15073673fae362b87c6",
+    "jobs/main/base/PPO_c0_s2000/checkpoints/checkpoint_001000000_2818271/model.zip": "e0f6790ed76c4abc09ca4a6742a5732f9fdc20e002eb7a7a09c69d74efd56554",
+    "jobs/main/interaction_overload/DDQN3_c0_s2000/checkpoints/checkpoint_001000000_327440/model.pt": "fb790ebecc40be327c9af52cc34f8b516df5642d2bf7bb51ebe95291e4f04f4f",
+    "jobs/main/interaction_overload/DQN_c0_s2000/checkpoints/checkpoint_001000000_330195/model.pt": "858ec514ebdb3182d77183ddd55ba23c991d9d4b1338bcbd6f119bf1e9e705ac",
+    "jobs/main/interaction_overload/PPO_c0_s2000/checkpoints/checkpoint_001000000_332312/model.zip": "c55fb05ddf7dbf6929ce94ddacc6d1f30a7b199497d5936ee4bc24a4c3fab213",
+    "jobs/main/rate_r0.5/DDQN3_c0_s2000/checkpoints/checkpoint_001000000_54091/model.pt": "0a97537bf2eef226db197d781bdf7e6ad6f3bc1b8ab098fa6ccc285a1c6e268c",
+    "jobs/main/rate_r0.5/DQN_c0_s2000/checkpoints/checkpoint_001000000_56405/model.pt": "b4e2dacca6cb75488d028c8ca07068aabeed36db705af77106bc07263fe6773a",
+    "jobs/main/rate_r0.5/PPO_c0_s2000/checkpoints/checkpoint_001000000_57356/model.zip": "3524ad62b2106e6988e5e182e2a31ed2b2dfd6be05ec7f041f2572105797f28d",
+    "primary_lock": "57ab34169aa3450e40e5aa0331d3747d46c0ede94dcffd4898d8b990d8d59a04"
+  },
+  "scope": "Actual checkpoint inference, one fixed seed/workload percase; browser replays only. Retrospective main panel.",
+  "script_sha256": "2d2e97d3126dc016081d64181a99d6602710aa58e9d7b5be8c32b0f9ee34451c",
+  "statistics_overlay": {
+    "scope": "Aggregate-statistics overlay only; no new inference, no trace change",
+    "comparison_path": "results_summary/report_review_20261202/recomputed/primary/comparison.csv",
+    "comparison_sha256": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b",
+    "trace_sha256": "3a6de0ae3940c0c07af7698927b2f9e2ea002cd96dec9728e7756e377749d8d5",
+    "changes": [
+      {
+        "case": "base",
+        "policy": "PPO",
+        "old_p_holm": 1.0,
+        "new_p_holm": 1.0
+      },
+      {
+        "case": "base",
+        "policy": "DQN",
+        "old_p_holm": 2.6854883364101146e-07,
+        "new_p_holm": 2.7302464753503573e-07
+      },
+      {
+        "case": "base",
+        "policy": "DDQN3",
+        "old_p_holm": 0.0010995742164622,
+        "new_p_holm": 0.001124009199050301
+      },
+      {
+        "case": "rate_r0.5",
+        "policy": "PPO",
+        "old_p_holm": 7.656502962990227e-05,
+        "new_p_holm": 7.803743404586263e-05
+      },
+      {
+        "case": "rate_r0.5",
+        "policy": "DQN",
+        "old_p_holm": 0.0072909351328424,
+        "new_p_holm": 0.007487987433730084
+      },
+      {
+        "case": "rate_r0.5",
+        "policy": "DDQN3",
+        "old_p_holm": 2.025314946551404e-05,
+        "new_p_holm": 2.0614812848826757e-05
+      },
+      {
+        "case": "interaction_overload",
+        "policy": "PPO",
+        "old_p_holm": 0.0038618717264688,
+        "new_p_holm": 0.003953821053289553
+      },
+      {
+        "case": "interaction_overload",
+        "policy": "DQN",
+        "old_p_holm": 0.0331703158131337,
+        "new_p_holm": 0.03424032600065347
+      },
+      {
+        "case": "interaction_overload",
+        "policy": "DDQN3",
+        "old_p_holm": 0.2892229032213258,
+        "new_p_holm": 0.3098816820228487
+      }
+    ],
+    "script_sha256": "7910b78bc287e8cd0a0b90a57cdc0b3244c92118573335ce54a2ea8518714cc0",
+    "previous_comparison_sha256": "b3baba161d6721c9cbfa9fff24d0c68b8173c07828d1e50a19f8e261d17bc1e3"
+  },
+  "release_render": {
+    "script": "scripts/render_release_demo.py",
+    "script_sha256": "a44fb3ea76cf96e74ffcea21d07e2633cf310b95618b20c075eae08116a365be",
+    "replay_sha256": "d7895a7439a16e9b920344f92f10fedba995b1a4f91422bea07a859d84d2ec70",
+    "template_sha256": "d1f349c1ef1e397e22f5941874f9f0edbd6266ed46cb076f438d959828df6729",
+    "extensions_sha256": "d3c0cf475ab8edf36666d0da9b302bd34d5efa1bd7ce27e061ab7e3094e749ef",
+    "sources": {
+      "main": {
+        "path": "results_summary/report_review_20261202/recomputed/primary/comparison.csv",
+        "sha256": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b"
+      },
+      "v3": {
+        "path": "results_summary/extension_v3_audit_20261205_v1/recomputed/summary/long/comparisons.csv",
+        "sha256": "1d1b45be1fbdd5071397f2581fdb646f97eb63ca5c70f9bab70e707bfcfd8cdb"
+      },
+      "v4b": {
+        "path": "results_summary/extension_v4b_audit_20261205_v1/recomputed/summary/long/comparisons.csv",
+        "sha256": "c038d711e43e2df2e564da8a1741c2f3f395e371614664b1682fddf5348f6a48"
+      },
+      "budgets": {
+        "path": "results_summary/final_analysis_check_20261205_v1/cohort_budgets.csv",
+        "sha256": "f7eea2d5ad8ee5e07f32c9c62dcd194237b258ffb12987693e5276ba9e24a911"
+      },
+      "tradeoff": {
+        "path": "results_summary/extension_v4b_audit_20261205_v1/priority_metrics.csv",
+        "sha256": "ab9aabad5ba3374c6817c26aac2706a0e40679da75fa3ce43642eb22d8a6bdfb"
+      },
+      "aer": {
+        "path": "results_summary/final_analysis_check_20261205_v1/aer_target_selection_summary.csv",
+        "sha256": "8d896bdf78e49f22f67b753cc49af0a119e1d7351310dbba1a7981c82d89c596"
+      },
+      "aer_paired": {
+        "path": "results_summary/final_analysis_check_20261205_v1/aer_paired_cluster_contrasts.csv",
+        "sha256": "345d0ecc3307658627615f55c8209be98fdb8b4c68c81106b9d064eaf27897b0"
+      }
+    },
+    "scope": "Offline render of saved traces and audited CSV; no new inference or experiment"
+  }
+}

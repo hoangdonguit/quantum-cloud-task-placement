@@ -1,0 +1,10 @@
+{
+  "report": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/docs/current/NT409_Project6_bao_cao_chinh_ly_20261202.docx",
+  "sha256": "ef2c44fc885f97680ceb7487aed9cb4bacd88704bf9c51898404ccb960428f13",
+  "tables_checked": 26,
+  "cells_checked_against_build_manifest": 3508,
+  "matrix_numeric_cells": 315,
+  "native_equations": 17,
+  "protected_inputs_unchanged": true,
+  "scope": "Cell/string/size/Equation structure. Requires separate raw audit and visual PDF review."
+}

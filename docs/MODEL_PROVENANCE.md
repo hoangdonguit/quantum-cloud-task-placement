@@ -1,3 +1,5 @@
+> Nguồn và giới hạn mô hình dưới đây vẫn áp dụng. Bổ sung bộ mới: đã thực sự chạy đối chiếu QSimPy trên 3 fixture/9 task không retry, theo `results/rebuild_20261123_diagnostics_v1/qsimpy_comparison.json`; không tương đương end-to-end. Báo cáo hiện hành: [current/README.md](current/README.md).
+
 # Nguồn gốc, đơn vị và phạm vi mô hình
 
 Bảng đầy đủ102 dòng: `results_summary/finalization_20261118/model_quantities.csv` (đại lượng → giá trị → đơn vị → nguồn cụ thể → code sử dụng → mức bằng chứng). Kiểm chứng10 node: `results_summary/finalization_20261118/calibration_verification.json`; snapshot upstream và SHA trong `results_summary/finalization_20261118/upstream_manifest.json`.
@@ -18,7 +20,7 @@ T1 và duration chỉ được lưu; T2 vào observation nhưng không có hạn
 
 ## Semantics và mức đối chiếu QSimPy
 
-Lượt này **đọc/đối chiếu code**, không chạy hai simulator song song. Snapshot gồm IBMQNode, QNode, Broker, QTask và gymenv; không tuyên bố equivalent end-to-end.
+Đợt truy nguồn lịch sử chỉ **đọc/đối chiếu code**. Đợt diagnostics sau đó đã thực sự chạy hai simulator trên ba fixture/chín task không retry, như artifact được dẫn ở đầu tài liệu. Snapshot gồm IBMQNode, QNode, Broker, QTask và gymenv; không tuyên bố equivalent end-to-end.
 
 | Phạm vi | Phần giao nhau | Khác biệt cần giữ |
 |---|---|---|

@@ -1,0 +1,7 @@
+{
+  "complete_cohort": true,
+  "completed_files": 258,
+  "expected_files": 258,
+  "no_zero_imputation": true,
+  "repeat_aggregation": "Mean within workload/model first"
+}

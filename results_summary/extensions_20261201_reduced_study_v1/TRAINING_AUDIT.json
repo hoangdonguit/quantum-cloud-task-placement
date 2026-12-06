@@ -1,0 +1,233 @@
+{
+  "loaded_and_validation_inference": 25,
+  "models": [
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "38344e67abbfadb368caa566d346aaf3b8da73a8bd80aa8235c52d165ce3e3ce",
+      "generation": "jobs/fifo/PPO/seed4100/checkpoint_000049152_8869",
+      "job_sha256": "744f1d22899514961aa5f0fb1fd9ddf3f1bc7f04b937883f0e61d0b7c01cc66a",
+      "manifest_sha256": "95760f883b5d2d204b2c84e6eaf95c4b79fcdd8e6d3a6e420339b6b531a43db3",
+      "scenario": "fifo",
+      "seed": 4100
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "af9d6dc023691f3c87677657afc1755dcf9361a63faae83138a74b34f63e2bf5",
+      "generation": "jobs/fifo/PPO/seed4101/checkpoint_000049152_8869",
+      "job_sha256": "6a66aeb2e17e495a5f6af270b6e3283ebd8c75b2896bc1ba2e4fd84e97ac22f3",
+      "manifest_sha256": "37c979d439796aff487efb562bb3f9cf175260f04ece178b749074c75cfba619",
+      "scenario": "fifo",
+      "seed": 4101
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "3f0927d19639c6f66b4d90f1ce7f02de4e934da70c1117c1dc3a1539f0ae0c48",
+      "generation": "jobs/fifo/PPO/seed4102/checkpoint_000049152_8869",
+      "job_sha256": "143eacbfd972983b32b1273e8f174647cfa7901fd7c3dc4682e8d7dc5c758539",
+      "manifest_sha256": "ef74a240d3bcccc54355d6c72096953f1224697cdb4b7d54cdc7bb95bb21a5b3",
+      "scenario": "fifo",
+      "seed": 4102
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "e48423309ebb5b93c8fcca8dae3772013d12b9e5b85bdef454cea9c25636bff2",
+      "generation": "jobs/fifo/PPO/seed4103/checkpoint_000049152_8869",
+      "job_sha256": "3c27616ef90f594def0d5dc72ce0a10e37c227685869a703e9bf859f50a44d7d",
+      "manifest_sha256": "e307274d984c4b04c77d7119aebec5b1c3f79815fb86fa067161747466a22747",
+      "scenario": "fifo",
+      "seed": 4103
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "84949dde676d677723ddcf433d381c6a8100973920db45d5a47b3dee55702254",
+      "generation": "jobs/fifo/PPO/seed4104/checkpoint_000049152_8869",
+      "job_sha256": "63ce63fe8f5de3997c1cadeb61c9fb79bc2c84a5e75a2b77b801a64647c00a58",
+      "manifest_sha256": "34e30fb3dd07931812ba3b04981f74006d02535a839852791a9ad85755825b55",
+      "scenario": "fifo",
+      "seed": 4104
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "53e23119bcc167b4dbc0d2f20ceca97d569101b4a613bd166ac714ee4bacae6d",
+      "generation": "jobs/sjf/PPO/seed4100/checkpoint_000049152_8869",
+      "job_sha256": "1f3d2577709eef7f5eb396723d35db2b0fcfc777ea0cc053e10ddb561c8a1bb7",
+      "manifest_sha256": "37a4e7d149cdd0d60674d0a2225cba31a8f70515cead4c5f16612fe2d94207a6",
+      "scenario": "sjf",
+      "seed": 4100
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "4082303e8a59a61798b7ec46ec01fe336e95ff2d24d0366c4d6be77663d8a956",
+      "generation": "jobs/sjf/PPO/seed4101/checkpoint_000049152_8869",
+      "job_sha256": "ef088aac882a0326276e6775554bbb5c37fe70bc0a76d832f8b0f7731f6aca98",
+      "manifest_sha256": "86a8dd8ca491bc8947c547789417ec5dbe217377316072307bda4f026fc54110",
+      "scenario": "sjf",
+      "seed": 4101
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "ab9cdb2a9d0e79b197ef895bd5847913a1d1e2299aa243cd0c5aec851763fbaf",
+      "generation": "jobs/sjf/PPO/seed4102/checkpoint_000049152_8869",
+      "job_sha256": "69e661a9dfc878021808beb97c3abd5c47b94aef42982652dcf7fe834f19b877",
+      "manifest_sha256": "08c5c5032ed6526bcda85ad77fba7dcebe93a59fd239767a70d3ff9548688b14",
+      "scenario": "sjf",
+      "seed": 4102
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "d35555f533513720b2f9307642afd4bb9499b85e531f50ba66609377d8ed0566",
+      "generation": "jobs/sjf/PPO/seed4103/checkpoint_000049152_8869",
+      "job_sha256": "766193253b2eae1e2eccede69320b746d654e910e777043f86ec62bedd3ac48a",
+      "manifest_sha256": "06c9da4cbc7255849b4787c6c35d80fd5c42dfa83a4df7d978b8fbbe482d1aa1",
+      "scenario": "sjf",
+      "seed": 4103
+    },
+    {
+      "algorithm": "PPO",
+      "complete_sha256": "1d8c9f4590085b6eb94560d4dcc812e9a0eaa29630999a023659d5954cbf84b7",
+      "generation": "jobs/sjf/PPO/seed4104/checkpoint_000049152_8869",
+      "job_sha256": "033f6d3b8572df6c57e8cfa85f64797807b0e999f2a09df8c7840b37fd38e109",
+      "manifest_sha256": "2d8d8df37911d3d1631157f0cb7a24999b47e1f68cfe297c5f65f60f582abcac",
+      "scenario": "sjf",
+      "seed": 4104
+    },
+    {
+      "algorithm": "local_bids",
+      "complete_sha256": "e713a17209a7a23618cc8f1d43d61dc28208f84b170b383581b04e549cc2e536",
+      "generation": "jobs/fifo/local_bids/seed4100/checkpoint_000049152_8869",
+      "job_sha256": "d2891982fc844371dae78d02406ab1e8404effdc7d83939bb3afc267c0abc087",
+      "manifest_sha256": "a4582397721bd9b67469ea002482a8d312490d355a84038585d33a3d99c9cdad",
+      "scenario": "fifo",
+      "seed": 4100
+    },
+    {
+      "algorithm": "local_bids",
+      "complete_sha256": "a1e429d2aad968b9812e0e1ea8b65860629b2cb30bee7c1b67e6b4bd898a3174",
+      "generation": "jobs/fifo/local_bids/seed4101/checkpoint_000049152_8869",
+      "job_sha256": "c0dcb5c178d1dd6e583780c6017f25a2a79b45880d3a6686378d43a9ebeda730",
+      "manifest_sha256": "8632959b89ada79ef805e3aa86fa8ccabb55fac0741aedaaa490fca52cb05cc7",
+      "scenario": "fifo",
+      "seed": 4101
+    },
+    {
+      "algorithm": "local_bids",
+      "complete_sha256": "20beeac2da24593a3754ec30e15c3711ab86b37a4fea89b7936d88dc8c64c3c0",
+      "generation": "jobs/fifo/local_bids/seed4102/checkpoint_000049152_8869",
+      "job_sha256": "fb571ce486c80f11f5a06459025a913207fddca6b52d275d1680bca51a1c1014",
+      "manifest_sha256": "5ea8d07892ecedb0c1f48c33a3772d569443f52d37d1495ddbcd70293a298cd4",
+      "scenario": "fifo",
+      "seed": 4102
+    },
+    {
+      "algorithm": "local_bids",
+      "complete_sha256": "dabfce2c2d848ea54e95a9d41d648bcc7468d4aefc0b852dea8ababc5b55fde9",
+      "generation": "jobs/fifo/local_bids/seed4103/checkpoint_000049152_8869",
+      "job_sha256": "a513af509195acd72aa67bfb1d98c4d43213c4b6e8e17874a6b810c0ba41dec3",
+      "manifest_sha256": "2b4e173d12cca0068bc06025dbc5e9a09bd39484d211baad8aff2c8cff545a63",
+      "scenario": "fifo",
+      "seed": 4103
+    },
+    {
+      "algorithm": "local_bids",
+      "complete_sha256": "5b7596d8c332d44444bb5e3291804ad4b033d846495e4011a0256cfaf083f06d",
+      "generation": "jobs/fifo/local_bids/seed4104/checkpoint_000049152_8869",
+      "job_sha256": "d8d67e9ccef04bd855311cbf5f8dda70364e15f362bc7e09108f31c02c030b0c",
+      "manifest_sha256": "a370820f3f0f263de38b458ea002b1ed75bd75853bed9090963a7657e3c7cdc5",
+      "scenario": "fifo",
+      "seed": 4104
+    },
+    {
+      "algorithm": "global_bids",
+      "complete_sha256": "2775fd952673d271d4716d5648073ae11e96f43fdb0802db9bc6f16d9e78822f",
+      "generation": "jobs/fifo/global_bids/seed4100/checkpoint_000049152_8869",
+      "job_sha256": "533a581ceb2980f27bc66acb60864ef9bfa789b556973e55ae8f14b834987bc8",
+      "manifest_sha256": "152c871047d9b671519b4e1f58cb38354f947ae591951f2e845b82dde2f7699f",
+      "scenario": "fifo",
+      "seed": 4100
+    },
+    {
+      "algorithm": "global_bids",
+      "complete_sha256": "5821f6f81558380519a05e32880f2ef4e4f639354d8e98643f0cffa188fa50d5",
+      "generation": "jobs/fifo/global_bids/seed4101/checkpoint_000049152_8869",
+      "job_sha256": "2fc613590b03f6d5f4c34cead6180145d05d775d44b214f616fcf988a9991845",
+      "manifest_sha256": "32b018b5a4c54ee554290ce00feecd5cf77859ee7199b138dc80bfebca85c6a2",
+      "scenario": "fifo",
+      "seed": 4101
+    },
+    {
+      "algorithm": "global_bids",
+      "complete_sha256": "a9677695b0362f5bd857b616a490caefeab74bb7e6c54f697259a91bd6b44884",
+      "generation": "jobs/fifo/global_bids/seed4102/checkpoint_000049152_8869",
+      "job_sha256": "70d9da7883bca243967d0370829f6847055c013a1cb1e3b66b419f8bc6ec8c9f",
+      "manifest_sha256": "53b22c4f62eaf567d0442163b3363f3deafbfab671e5fdb0dea78d99dfb59f01",
+      "scenario": "fifo",
+      "seed": 4102
+    },
+    {
+      "algorithm": "global_bids",
+      "complete_sha256": "b6783a08b736a7d1275df21c83f82a9b0df4efb8b634cb47e07508ed1487dbc4",
+      "generation": "jobs/fifo/global_bids/seed4103/checkpoint_000049152_8869",
+      "job_sha256": "f7c50d48f6f65caad04b7e297b6af22f5e898ef554317ce59501f94743070c69",
+      "manifest_sha256": "b9ba50222c294309cd56fe9da5fbb9f98d830f7a7c6257e1b0d954e5278670e4",
+      "scenario": "fifo",
+      "seed": 4103
+    },
+    {
+      "algorithm": "global_bids",
+      "complete_sha256": "f584480e839184bc72c194084d2dfe06b8216fb9bff2fc7b252b770ab4339296",
+      "generation": "jobs/fifo/global_bids/seed4104/checkpoint_000049152_8869",
+      "job_sha256": "011787fe056dfc38acf4adbd065396a967938a493fa9178064c166902ea676c2",
+      "manifest_sha256": "5b509e2fe67b6e0ecf62ca84492745dd0ed13ab5e0fb3fbcff764d1b17b0572a",
+      "scenario": "fifo",
+      "seed": 4104
+    },
+    {
+      "algorithm": "categorical",
+      "complete_sha256": "c34bf074feeb03794ea22a269234ee70ecb37c355bf5d46da21dba875c15d0bb",
+      "generation": "jobs/fifo/categorical/seed4100/checkpoint_000049152_8869",
+      "job_sha256": "a098cdfb94be944432ea06dc49b4e6a9d1e1170a138be8d1b996585b82af4d5f",
+      "manifest_sha256": "be196414ebb454a3c6f9088c3c8f2ebaf639b2833404864d657d20f9d8d11634",
+      "scenario": "fifo",
+      "seed": 4100
+    },
+    {
+      "algorithm": "categorical",
+      "complete_sha256": "4021caaddca80f8aab04aef1d29d725ec6c61ce98b848104a6eebf0290f70360",
+      "generation": "jobs/fifo/categorical/seed4101/checkpoint_000049152_8869",
+      "job_sha256": "3468fa5b551c0fc26a02aef5890b9a26f95517e6586dae3261366de5dd366575",
+      "manifest_sha256": "950230e605e3495ecfba43e1f2bbde988127520f245d24626bda3025230419a1",
+      "scenario": "fifo",
+      "seed": 4101
+    },
+    {
+      "algorithm": "categorical",
+      "complete_sha256": "97da4f33a5590387eb501d3634692e1546ae71977e4bcc5514659f9baaf7e036",
+      "generation": "jobs/fifo/categorical/seed4102/checkpoint_000049152_8869",
+      "job_sha256": "3add440cfb78c7ec2bfd3dfd2ed37e4435a9b36f72f491ac4124ad1c35c25820",
+      "manifest_sha256": "4de8fbd0739cdff9f4c3d189b8d3f8e23a5528fee1d2132eb70c1c7fa46751eb",
+      "scenario": "fifo",
+      "seed": 4102
+    },
+    {
+      "algorithm": "categorical",
+      "complete_sha256": "ead029c106de7d3c76e0c9e2d5daf9ef712c57a21eb5a5a58dae82a846f5f4cc",
+      "generation": "jobs/fifo/categorical/seed4103/checkpoint_000049152_8869",
+      "job_sha256": "e6a3b544687ea4417bd7688d7b187f4e4400fc9e774b2a2a31b9860fd9a59584",
+      "manifest_sha256": "2c175df2c08618337767ca0e0526ba4e83db844f28708e7bb78b0388e3f8ec14",
+      "scenario": "fifo",
+      "seed": 4103
+    },
+    {
+      "algorithm": "categorical",
+      "complete_sha256": "c8a5eeba009f8359c0945b3a37ea8ae7fadef21bcb6a876501903c9c1b9fb5ad",
+      "generation": "jobs/fifo/categorical/seed4104/checkpoint_000049152_8869",
+      "job_sha256": "891b6c6048d185eecd1f3d934349848b0e2e14f9895ae894f4177f5532f42c29",
+      "manifest_sha256": "4ca239c5c1812e351c29ec33e43faaf11e92ac35aeaa406ee4a198b7e6557421",
+      "scenario": "fifo",
+      "seed": 4104
+    }
+  ],
+  "protocol_sha256": "4cd62d6b00337a2f6dd1b4e5e0fcc3329b537403356fc685a58a9fac42372813",
+  "scope": "All checkpoint files hash checked, full state loaded, one legal validation decision/model. Not all-workload reproduction.",
+  "selection_sha256": "1d04dda1e8c98590e1e3ed8d88b6f655ee028b7b0fbcabf6ba900e530ae9ba30"
+}

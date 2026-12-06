@@ -1,0 +1,25 @@
+{
+  "cases": {
+    "rate05_tasks60": {
+      "BANKS.json": "09234e809798450f23d5eac92cd414b3a28745837e7b0c88c0833c7f3af70111",
+      "BASELINE_SELECTION.json": "f33867983bb18b5fcdb78eeea9afd458537d864355e8742a3d5c53589272817b",
+      "INPUT_MANIFEST.json": "d283a297076e2284e950ca2fc17729e3e1c0c8c9b91d8fd8ab52ef5e6e8c3804",
+      "PROTOCOL.json": "b1bbaed9e00f7444178e7c00484663a34ead9addce3f4dc213f5b63be6768ade",
+      "PROTOCOL.sha256": "51391aec9ba31c2ecc45b67a5f1e7c873cf523525347f30171ba29f58a550a71",
+      "TASK_STRATA.json": "c30dceae5a30ede26539915da0f283ff7959e8f7c3824129953a0dcbf472c1f5",
+      "baseline_validation.csv": "1413ff7c26c69e688f38a65f2a0cc5d5cca1d3b5226fca30286d208ae75e88af"
+    },
+    "rate05_tasks600": {
+      "BANKS.json": "11ff7f5a1cc45528abaa5a391b2624bae8e426f2169e62bd2b4d4e4ebef27dd0",
+      "BASELINE_SELECTION.json": "3ffb8b440bcf03d47c626efb761c05a69317b993b6f5c368ddae2f7584fee5c5",
+      "INPUT_MANIFEST.json": "644a0410d5a5c042181ab3ee3370f6b9e45864de159a2c729ad4ac70b9f4a3e8",
+      "PROTOCOL.json": "c528ae19d20f6a78fc05fd53ef2fd9091aaf54ab63a24d1e6c1c37323c0982b2",
+      "PROTOCOL.sha256": "c430c8715aeb61661ba7117475c9ceb78ddfb953a8aea5e702da2d057cff7517",
+      "TASK_STRATA.json": "aca9529c300fa49fb7e2e74620479449c5e99b9cce776bd584b3da8725d63ef1",
+      "baseline_validation.csv": "d5b52045be69fb7854a6d28fbd84e6cf0bde96acbc72cbdbabf18941880c5dcb"
+    }
+  },
+  "jobs": 120,
+  "jobs_sha256": "0b94db346fef3aebf897d468abc28df95604820a1d7840aac18f56824dce8170",
+  "protocol_sha256": "6dc92c774f5c12c32a5bfdce0121c3bc505c9b10519e601ce06d96a3c21802e1"
+}

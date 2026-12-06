@@ -1,0 +1,13 @@
+split,family,n_circuits,logical_widths
+val,bv,8,"2,7,12,16,20,27,35,45"
+val,cdkm_ripple_carry_adder,3,"12,16,20"
+val,draper_qft_adder,4,"2,12,16,20"
+val,graphstate,7,"7,12,16,20,27,35,45"
+val,qaoa,8,"2,7,12,16,20,27,35,45"
+val,wstate,8,"2,7,12,16,20,27,35,45"
+confirmation,bv,11,"4,6,9,13,18,23,26,31,37,43,50"
+confirmation,cdkm_ripple_carry_adder,5,"4,6,18,26,50"
+confirmation,draper_qft_adder,5,"4,6,18,26,50"
+confirmation,graphstate,11,"4,6,9,13,18,23,26,31,37,43,50"
+confirmation,qaoa,11,"4,6,9,13,18,23,26,31,37,43,50"
+confirmation,wstate,11,"4,6,9,13,18,23,26,31,37,43,50"

@@ -1,0 +1,15 @@
+{
+  "modes": [
+    "PPO_fifo",
+    "PPO_sjf",
+    "PPO_downtime",
+    "local_bids",
+    "global_bids",
+    "categorical"
+  ],
+  "parent_protocol_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "scope": "Engineering only,6x2048train steps;not efficacy",
+  "source_sha256": "20aa49d53e3ec2542ce67106c2af6af6aebc309ef84fd7d43bec7b7f26618e9d",
+  "tasks": 600,
+  "threads_per_worker": 1
+}

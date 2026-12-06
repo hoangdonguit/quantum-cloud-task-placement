@@ -1,0 +1,9 @@
+cohort,family,comparisons,higher,lower,not_rejected,not_testable,positive_practical_and_significant,negative_practical_and_significant
+short,short_adaptation,2,0,0,2,0,0,0
+short,short_baseline,16,0,16,0,0,0,16
+short,short_cooperative,4,0,4,0,0,0,4
+short,short_queue,2,2,0,0,0,2,0
+long,long_adaptation,3,0,0,3,0,0,0
+long,long_baseline,24,0,18,6,0,0,18
+long,long_cooperative,6,0,4,2,0,0,4
+long,long_queue,3,3,0,0,0,3,0

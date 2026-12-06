@@ -1,19 +1,22 @@
-> Rebuild hiện hành (23/11): MQT/CSV canonical + state compact58 + replay50k; chạy terminal theo [REBUILD_HANDOFF](REBUILD_HANDOFF.md). Primary vẫn hồi cứu; external MQT mới báo riêng. Chưa có kết quả full mới; demo/báo cáo hiện có thuộc bộ lịch sử.
+# Task Placement Policies: Heuristics versus Deep Reinforcement Learning - cấu trúc repository
 
-# Bố cục repo
+Điểm bắt đầu: [README gốc](../README.md). Hướng dẫn vận hành hiện hành: [current/HANDOFF.md](current/HANDOFF.md).
 
-- `src/`, `algorithms/`, `experiments/`, `tools/`, `configs/`: code/config đã tạo kết quả; giữ nguyên fingerprint lịch sử.
-- `data/`: hai CSV canonical, calibration snapshot và README nguồn/hash. Cache parser bị bỏ khỏi bàn giao; tự sinh lại từ đúng CSV khi load, không làm thay dữ liệu/split.
-- `scripts/`: demo saved model, validator, dựng bảng, checker, package/restore và công cụ nghiên cứu đã chạy. Không chạy launcher train/full để kiểm cây repo.
-- `docs/release_20261118/NT409_Project6.docx`: **DOCX duy nhất**, đường dẫn giữ nguyên.
-- `docs/DEMO_GUIDE.md`, `docs/demo/`, `docs/demo_viewer.html`: một luồng demo chính, cached payload/HTML và template.
-- `docs/HANDOFF.md`, `docs/COMMIT_FILES.txt`: khôi phục/đóng gói/Git do nhóm thực hiện.
-- `docs/STUDY_PROTOCOL.md`, `docs/MODEL_PROVENANCE.md`: protocol và nguồn gốc còn cần để kiểm chứng báo cáo.
-- `docs/reference/report_reference.json`: reference độc lập trích từ DOCX nguồn lịch sử,17hashOMML/22bảng; không cần giữ DOCX nguồn trong repo.
-- `docs/system.dot`, `docs/system.svg`: nguồn chỉnh sửa và sơ đồ tổng quan dùng trong README. BảnPNG xuất dư đã archive.
-- `results/`: raw/checkpoint/config/protocol/log, ngoài Git; không dọn theo tên smoke/retry/final.
-- `results_summary/`: bảng/hình/manifest và bằng chứng tổng hợp. Hồ sơ lịch sử không được sửa để giả vờ cấu trúc mới đã có lúc chạy.
+| Thư mục | Vai trò và lý do giữ |
+|---|---|
+| docs/current | Một cặp Word/PDF phát hành ngày06/12, demo và hướng dẫn. Các bản cũ cùng builder đã archive ngoài repo |
+| docs/latex | Nguồn LaTeX và hình, chỉ một PDF phát hành ở docs/current |
+| docs/assets | Nguồn DOT và SVG sơ đồ phục vụ README, cập nhật nhãn Aer v3, không ghi đè sơ đồ lịch sử |
+| docs/history, docs/release_20261118, docs/demo | Bản đồ archive và demo lịch sử. Báo cáo/công cụ cũ lấy lại theo REPORT_ARCHIVE.csv |
+| docs/reference | Reference độc lập của báo cáo lịch sử |
+| src, algorithms, experiments | Simulator/DRL/heuristic nền đã tạo kết quả lịch sử |
+| rebuild | Môi trường compact58 và pipeline khóa split/model/baseline |
+| extensions | Kernel sự kiện, Gym và cooperative learner |
+| scripts, configs, tests | CLI, protocol, runner và test. Source nằm trong fingerprint giữ nguyên |
+| data | Dữ liệu canonical, calibration và thông tin nguồn. Không xóa/gộp hoặc sinh lại trong lượt dọn |
+| results | Raw/checkpoint/protocol/log, không di chuyển để tránh phá nguồn đã khóa |
+| results_summary | Bảng và các bản kiểm toán theo phiên bản. Nguồn hiện hành được liệt kê trong SOURCE_MAP |
 
-Danh mục dọn duy nhất: `results_summary/cleanup_20261119/CLEANUP_CATALOG.json`. Hồ sơ docs cũ nằm trong archive ngoài repo đã kiểm hash, cùng vị trí backup của dự án; xem HANDOFF.md. Các đường dẫn cũ trong manifest/provenance lịch sử được tra theo catalog. Mở demo không cần archive; restore/test/validator dùng reference tối thiểu trong repo.
+Backup lồng trước dọn đã chuyển ra recovery ngoài repo. Các đường dẫn backup/ trong manifest lịch sử được ánh xạ bởi MOVED_FILES.csv, không sửa metadata cũ. Python cache có thể tái tạo được đã bỏ khỏi cây. Smoke/pilot, failed log, script một lần và các bảng cũ có vai trò chưa rõ hoặc còn nằm trong source seal được giữ, không xóa theo tên.
 
-Đợt rebuild: `rebuild/` chứa môi trường/trainer/gates mới, không ghi đè core lịch sử; `backup/<timestamp>/` là snapshot đã kiểm hash và bị Git ignore; `results/rebuild_20261123_v2/` giữ corpus/phase manifest/raw/checkpoint mới. `docs/REBUILD_HANDOFF.md` là entry point chạy terminal. Artifact cũ vẫn là mốc, không dùng model cũ với observation mới.
+[Danh mục dọn thống nhất](../results_summary/cleanup_20261119/CLEANUP_CATALOG.json). [Bản đồ nguồn bàn giao](../results_summary/handoff_cleanup_20261205/SOURCE_MAP.md). [Danh sách commit để nhóm tự review](COMMIT_FILES.txt).

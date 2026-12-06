@@ -1,0 +1,45 @@
+{
+  "arbiter_conditions": [
+    "first_node_id",
+    "uniform_among_same_offers_or_fallback_candidates"
+  ],
+  "modes": [
+    "local_bids",
+    "global_bids"
+  ],
+  "offer_rule": "logit>=0 fixed in BOTH conditions",
+  "random_seed_rule": "sha256(mode/trainseed/workload/repeat/arbiter-v1)first8hex",
+  "scope": "Post-hoc validation diagnostic;not confirmatory,not model selection",
+  "source_sha256": "8eab7362b31da54e9824c0d68a529435cff0d49a655d7f686a036b99438c64c7",
+  "split": "val",
+  "training_seeds": [
+    4100,
+    4101,
+    4102,
+    4103,
+    4104
+  ],
+  "uniform_replicates": 3,
+  "workloads": [
+    84000,
+    84001,
+    84002,
+    84003,
+    84004,
+    84005,
+    84006,
+    84007,
+    84008,
+    84009,
+    84010,
+    84011,
+    84012,
+    84013,
+    84014,
+    84015,
+    84016,
+    84017,
+    84018,
+    84019
+  ]
+}

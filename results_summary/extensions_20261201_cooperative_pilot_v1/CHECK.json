@@ -1,0 +1,5 @@
+{
+  "checkpoint_hashes_verified": 3,
+  "resume_test": "continuous256 equals split128+restore+128 in all three modes: model/optimizer/observation",
+  "scope": "Engineering only; shared-parameter independent binary node offers and central arbitration; no claim MAPPO or superiority"
+}

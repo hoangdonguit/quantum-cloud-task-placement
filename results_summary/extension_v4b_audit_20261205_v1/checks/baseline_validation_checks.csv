@@ -1,0 +1,4 @@
+cohort,case,scenario,selected_index,validation_score,candidate_count,selection_sha256
+long,long_rate10_tasks600,fifo,6,-0.770874571242081,16,87bf81a83247e4af34238ee0e8be3ecb78ff8a06c89083de642eeaf800807f66
+long,long_rate10_tasks600,sjf,3,-0.19395520393381788,16,87bf81a83247e4af34238ee0e8be3ecb78ff8a06c89083de642eeaf800807f66
+long,long_rate10_tasks600,downtime,6,-0.7888139117363576,16,87bf81a83247e4af34238ee0e8be3ecb78ff8a06c89083de642eeaf800807f66

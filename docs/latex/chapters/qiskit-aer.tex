@@ -1,0 +1,43 @@
+\reportmainsection{7. Đánh giá proxy bằng Qiskit Aer}
+
+\reportsubsection{7.1. Mạch kiểm thử và đại lượng đích}
+
+Các thí nghiệm Aer mô phỏng mạch nhỏ với mô hình nhiễu lấy từ hiệu chuẩn backend [15, 16]. Panel Bell/GHZ lịch sử gồm 360 cấu hình. Panel đo cả trạng thái và đầu ra có 72 cấu hình, còn 60 sau loại 12 cấu hình Bell tương đương. Panel 36 cấu hình bao phủ sáu họ mạch trên Perth và Lagos. Ở 18 tổ hợp mạch - layout của panel này, hai proxy đều chọn Perth. Mỗi proxy và luật cố định Perth đạt 17/18 lượt chọn đúng theo độ trung thực trạng thái. Mức giảm fidelity trung bình so với lựa chọn tốt nhất là 0,000136.
+
+Bộ Aer v3 mở rộng lên 636 cấu hình vật lý từ 106 mạch nguồn thuộc sáu họ, trên Perth, Lagos và Nairobi. Độ rộng logic là 3, 5 hoặc 7 qubit. Mạch sau biên dịch và mô phỏng dùng bảy qubit, với hai cách bố trí qubit (layout) khảo sát theo thiết kế. Có 198 cấu hình thẩm định và 438 cấu hình xác nhận. Phần xác nhận gồm 146 tổ hợp mạch - layout, mỗi tổ hợp có ba backend, phân vào 46 cụm. Các phép tổng hợp cân bằng theo cụm.
+
+\begin{figure}[H]
+\centering\captionstyle{\centering}
+\includegraphics[width=0.976\linewidth]{graphics/aer.png}
+\caption{Thiết kế đánh giá lựa chọn backend bằng Qiskit Aer}\label{fig:aer}
+\end{figure}
+
+Độ trung thực trạng thái trước đọc (state fidelity) so sánh trạng thái nhiễu với trạng thái lý tưởng. Với trạng thái lý tưởng thuần, đại lượng này bằng kỳ vọng của ma trận mật độ nhiễu trên trạng thái lý tưởng. Độ trung thực đầu ra (classical fidelity) là bình phương hệ số Bhattacharyya của hai phân phối lý tưởng và đầu ra nhiễu lấy mẫu. Đại lượng đầu ra có ảnh hưởng của lỗi đọc và số shots. Proxy chỉ lỗi cổng được đối chiếu với đích trước đọc. Proxy có lỗi đọc được đối chiếu với đích đầu ra.
+
+\reportsubsection{7.2. Khả năng chọn backend}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.230000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.340000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.200000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.230000\linewidth-2\tabcolsep\relax}}
+\caption{Độ chính xác chọn backend và regret trên bộ Aer v3}\label{tab:aer}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Đại lượng đích} & \reporttablehead{Quy tắc chọn} & \reporttablehead{Độ chính xác} & \reporttablehead{Regret TB} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Đại lượng đích} & \reporttablehead{Quy tắc chọn} & \reporttablehead{Độ chính xác} & \reporttablehead{Regret TB} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Trạng thái trước đọc & Cố định Perth & 69,02\% & 0,004373 \\
+\rowcolor{ReportStripe} Trạng thái trước đọc & Proxy layout chỉ lỗi cổng & 45,65\% & 0,026433 \\
+Trạng thái trước đọc & Proxy trung vị chỉ lỗi cổng & 28,80\% & 0,048217 \\
+\rowcolor{ReportStripe} Phân phối đầu ra & Cố định Nairobi & 46,74\% & 0,007557 \\
+Phân phối đầu ra & Proxy layout có lỗi đọc & 53,26\% & 0,004589 \\
+\rowcolor{ReportStripe} Phân phối đầu ra & Proxy trung vị có lỗi đọc & 46,74\% & 0,007557 \\
+\end{longtable}\endgroup
+
+Độ chính xác chọn backend cho biết tỷ lệ chọn được backend có giá trị đích cao nhất trên cùng mạch và layout. Regret là giá trị đích tốt nhất trừ giá trị của backend được chọn. Các kết quả cân bằng theo cụm. Đối chứng cố định được chọn theo trung bình trên 18 cụm thẩm định. Perth được chọn cho độ trung thực trạng thái và Nairobi được chọn cho độ trung thực đầu ra trong phân tích hậu kiểm [16, 18].
+
+Với độ trung thực trạng thái, proxy theo layout chỉ tính lỗi cổng đạt độ chính xác 45,65\%, thấp hơn 69,02\% của Perth. Regret trung bình cao hơn 0,022059, với CI 95\% ghép cặp từ 0,013180 đến 0,031143. Đây là kết quả theo đại lượng đích đã khóa của bộ Aer v3.
+
+Với độ trung thực phân phối đầu ra, proxy theo layout có lỗi đọc đạt 53,26\%, so với 46,74\% của Nairobi. Chênh lệch độ chính xác là 6,52 điểm phần trăm, với CI 95\% từ -2,17 đến 14,67 điểm phần trăm. Regret giảm trung bình 0,002967. Chênh lệch proxy trừ Nairobi có CI 95\% từ -0,006637 đến -0,000134. Proxy lỗi trung vị có lỗi đọc chọn trùng Nairobi trên toàn bộ 146 tổ hợp. Các khoảng tin cậy theo cụm của phân tích đầu ra chưa hiệu chỉnh nhiều phép so.
+
+Trong thực nghiệm lập lịch chính, ảnh hưởng của lỗi thiết bị được đưa vào phần thưởng qua proxy tính từ dữ liệu hiệu chuẩn. Thí nghiệm Aer đánh giá riêng lựa chọn backend trên các mạch nhỏ theo hai đại lượng đích. Giá trị thời gian, CLOPS và hệ số 19,95 thuộc mô hình thời gian của QSimPy.

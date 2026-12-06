@@ -1,0 +1,198 @@
+{
+  "actually_executed_both": true,
+  "commit": "a1b2b84f1c96ff1289be0ef2067a3779f656ac8f",
+  "fixtures": 3,
+  "records": [
+    {
+      "arrivals": [
+        0.0,
+        1.0,
+        1.5
+      ],
+      "local": {
+        "exec": 2.0,
+        "finish": 2.0,
+        "start": 0.0,
+        "wait": 0.0
+      },
+      "max_error": 0.0,
+      "task": 0,
+      "upstream": {
+        "exec": 2.0,
+        "finish": 2.0,
+        "start": 0.0,
+        "wait": 0.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        1.0,
+        1.5
+      ],
+      "local": {
+        "exec": 1.3333333333333333,
+        "finish": 3.333333333333333,
+        "start": 2.0,
+        "wait": 1.0
+      },
+      "max_error": 0.0,
+      "task": 1,
+      "upstream": {
+        "exec": 1.3333333333333333,
+        "finish": 3.333333333333333,
+        "start": 2.0,
+        "wait": 1.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        1.0,
+        1.5
+      ],
+      "local": {
+        "exec": 2.4,
+        "finish": 3.9,
+        "start": 1.5,
+        "wait": 0.0
+      },
+      "max_error": 0.0,
+      "task": 2,
+      "upstream": {
+        "exec": 2.4,
+        "finish": 3.9,
+        "start": 1.5,
+        "wait": 0.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local": {
+        "exec": 2.0,
+        "finish": 2.0,
+        "start": 0.0,
+        "wait": 0.0
+      },
+      "max_error": 0.0,
+      "task": 0,
+      "upstream": {
+        "exec": 2.0,
+        "finish": 2.0,
+        "start": 0.0,
+        "wait": 0.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local": {
+        "exec": 2.4,
+        "finish": 2.4,
+        "start": 0.0,
+        "wait": 0.0
+      },
+      "max_error": 0.0,
+      "task": 2,
+      "upstream": {
+        "exec": 2.4,
+        "finish": 2.4,
+        "start": 0.0,
+        "wait": 0.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local": {
+        "exec": 1.3333333333333333,
+        "finish": 3.333333333333333,
+        "start": 2.0,
+        "wait": 2.0
+      },
+      "max_error": 0.0,
+      "task": 1,
+      "upstream": {
+        "exec": 1.3333333333333333,
+        "finish": 3.333333333333333,
+        "start": 2.0,
+        "wait": 2.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        10.0,
+        20.0
+      ],
+      "local": {
+        "exec": 2.0,
+        "finish": 2.0,
+        "start": 0.0,
+        "wait": 0.0
+      },
+      "max_error": 0.0,
+      "task": 0,
+      "upstream": {
+        "exec": 2.0,
+        "finish": 2.0,
+        "start": 0.0,
+        "wait": 0.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        10.0,
+        20.0
+      ],
+      "local": {
+        "exec": 1.3333333333333333,
+        "finish": 11.333333333333334,
+        "start": 10.0,
+        "wait": 0.0
+      },
+      "max_error": 0.0,
+      "task": 1,
+      "upstream": {
+        "exec": 1.3333333333333333,
+        "finish": 11.333333333333334,
+        "start": 10.0,
+        "wait": 0.0
+      }
+    },
+    {
+      "arrivals": [
+        0.0,
+        10.0,
+        20.0
+      ],
+      "local": {
+        "exec": 2.4,
+        "finish": 22.4,
+        "start": 20.0,
+        "wait": 0.0
+      },
+      "max_error": 0.0,
+      "task": 2,
+      "upstream": {
+        "exec": 2.4,
+        "finish": 22.4,
+        "start": 20.0,
+        "wait": 0.0
+      }
+    }
+  ],
+  "scope": "QNode.process_task plus SimPy FIFO with identical supplied depth/shots/speed and node assignments; no retry/broker/simulate_task semantics comparison; not whole-system equivalence",
+  "tasks": 9
+}

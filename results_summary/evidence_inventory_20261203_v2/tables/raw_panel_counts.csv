@@ -1,0 +1,3 @@
+panel,raw_files,raw_rows,models,workloads_per_model,pairing_sha_lists_equal
+primary,903,451500,630,500,True
+external,924,462000,630,500,True

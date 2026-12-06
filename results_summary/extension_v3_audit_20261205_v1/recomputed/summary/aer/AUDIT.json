@@ -1,0 +1,7 @@
+{
+  "complete_backend_pairs": 212,
+  "incomplete_pairs_excluded_by_design_count": 0,
+  "scope": "Fake static noise only; pre-readout fidelity and output fidelity/TV separate; no physical timing validation",
+  "unique_configurations": 636,
+  "unique_logical_circuits": 106
+}

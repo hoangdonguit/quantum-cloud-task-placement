@@ -1,0 +1,75 @@
+{
+  "word_sha256": "80648ecf3ddd758d65bcf5bec823975ee490ed6c6bab562c4137fa1517baef68",
+  "pdf_sha256": "a6fb92e8f2b89acaece44be79d94514631c19ef37666648622d9a2eb0506585a",
+  "word_pdf_and_original_zip_crc_passed": true,
+  "latex_only_readme_changed_from_incoming": true,
+  "replay_bytes_unchanged": true,
+  "scientific_protocol_sources_unchanged": true,
+  "canonical_data_files_unchanged": [
+    "data/calibration.json",
+    "data/cache_synds_800_sub_60_trainset.npz",
+    "data/README.md",
+    "data/synds_200_sub_60_testset.csv",
+    "data/cache_synds_200_sub_60_testset.npz",
+    "data/synds_800_sub_60_trainset.csv"
+  ],
+  "archived_history_files": 35,
+  "archive_file_sha_verified_before_removal": true,
+  "historical_restore_smoke_files": 35,
+  "staged_patch_unchanged": true,
+  "tests_passed": 70,
+  "browser_real_firefox_headless": false,
+  "browser_cases": 3,
+  "browser_traces": 21,
+  "main_counts": [
+    22,
+    20,
+    20,
+    1
+  ],
+  "practical_wins": 20,
+  "direct_extension_csv_checks": 160,
+  "source_clone_no_raw_no_large_moved_map_passed": true,
+  "scope": "No model inference, training, scientific evaluation or Aer; unit tests use engineering fixtures. No DOCX editing/PDF regeneration. Existing Python environment only.",
+  "numeric_csv_checks": {
+    "passed": true,
+    "main_counts": [
+      22,
+      20,
+      20,
+      1
+    ],
+    "practical_wins_delta_ge_005": 20,
+    "main_case_stat_numeric_checks": 54,
+    "main_case_labels_checked": 9,
+    "extension_contrasts_checked": 16,
+    "direct_extension_csv_numeric_checks": 160,
+    "all_extension_payload_matches_saved_csv": true,
+    "release_files_hash_checked": 35,
+    "one_release_word_pdf_pair": true,
+    "archived_old_paths_absent": 35,
+    "scope": "Saved CSV/labels/render/release bytes only; not whole DOCX numeric audit or replay of models"
+  },
+  "source_clone": {
+    "passed": true,
+    "source_clone": "/tmp/nt409_source_clone_20261206_7vibkst3/repo",
+    "method": "Actual clean clone of HEAD then overlay proposed uncommitted source changes; no staging/commit in either tree",
+    "raw_weights_present": false,
+    "old_large_moved_files_csv_present": false,
+    "tracked_report_archive_index_present": true,
+    "restore_prefix_map_present": true,
+    "source_links_demo_and_numeric_check_passed": true,
+    "environment": "Existing nt409-v2, not fresh install",
+    "candidate_files": 631,
+    "archive_restore_from_clone_files": 35,
+    "offline_render_from_clone_passed": true
+  },
+  "source_links": {
+    "passed": true,
+    "checked_links_and_paths": 101,
+    "missing": [],
+    "source_only": true,
+    "scope": "Maintained Markdown and source-map paths only; not historical links, DOCX hyperlinks or browser visual review"
+  },
+  "git_diff_check_passed": true
+}

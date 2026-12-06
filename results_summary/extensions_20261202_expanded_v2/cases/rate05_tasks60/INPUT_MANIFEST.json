@@ -1,0 +1,5 @@
+{
+  "banks_sha256": "09234e809798450f23d5eac92cd414b3a28745837e7b0c88c0833c7f3af70111",
+  "parent_protocol_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "scope": "Train/validation only;historical confirmation not opened"
+}

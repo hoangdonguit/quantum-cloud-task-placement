@@ -1,0 +1,145 @@
+\reportmainsection{6. Mở rộng môi trường theo sự kiện}
+
+\reportsubsection{6.1. Điều kiện vận hành và thiết kế}
+
+Môi trường theo sự kiện trả phần thưởng khi tác vụ hoàn thành. FIFO phục vụ các tác vụ đang chờ theo thứ tự đến. SJF (Shortest Job First) ưu tiên tác vụ đang chờ có thời gian thực thi ước lượng ngắn nhất. Cả hai kỷ luật giữ tác vụ đang chạy đến khi hoàn thành. Trong các lượt gián đoạn, toàn bộ nút tạm ngừng từ 0 đến trước giây 10 và nút chỉ số 0 tạm ngừng từ 100 đến trước giây 130. Nút tạm ngừng dừng nhận và bắt đầu tác vụ mới, hoàn thành tác vụ đang chạy và giữ hàng đợi. Khi mọi nút khả thi tạm ngừng, WAIT chuyển thời gian đến sự kiện kế tiếp. Tác nhân chỉ nhận thông tin hiện tại.
+
+\par\Needspace{7\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.170000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.290000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.150000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.200000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}}
+\caption{Thiết kế các đợt thực nghiệm theo sự kiện}\label{tab:event_design}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Đợt} & \reporttablehead{Kịch bản} & \reporttablehead{Mô hình} & \reporttablehead{Bước/mô hình} & \reporttablehead{Workload \(\times\) lặp} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Đợt} & \reporttablehead{Kịch bản} & \reporttablehead{Mô hình} & \reporttablehead{Bước/mô hình} & \reporttablehead{Workload \(\times\) lặp} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+v3 ngắn & R0,5/T60, R0,5/T600 & 120 & 49.152 & 100 \(\times\) 1 \\
+v3 chạy dài & R0,2/T60, R0,5/T60, R0,5/T600 & 180 & 1.000.064 & 500 \(\times\) 3 \\
+v4b tải cao & R1/T600 & 60 & 500.096 & 500 \(\times\) 3 \\
+\end{longtable}\endgroup
+
+Trong các nhãn kịch bản theo sự kiện, R là tốc độ đến tính theo tác vụ/giây và T là số tác vụ mỗi phiên. Mỗi seed trong một kịch bản có sáu lượt huấn luyện: PPO FIFO, PPO SJF, PPO huấn luyện trong gián đoạn, categorical, global bids và local bids. Nhánh PPO frozen dùng lại mô hình đã huấn luyện với FIFO để đánh giá trong gián đoạn. Mỗi đối chứng SelectedBaseline được chọn theo môi trường thẩm định từ 16 ứng viên, gồm FastestNode, LeastQueue, BestFidelity, GreedyFlow và 12 cấu hình GreedyScoreTuned.
+
+Bộ v3 ngắn đánh giá 120 mô hình Expanded120 đã huấn luyện từ trước. Bộ v3 chạy dài có 180 quỹ đạo và v4b tải cao có 60 quỹ đạo, mỗi kịch bản dùng seed 5400-5409. Tổng ngân sách hai đợt chạy dài là 210.017.280 bước. Các mốc trên cùng quỹ đạo được tính một lần khi hạch toán. Với chính sách ngẫu nhiên, đánh giá chạy dài lấy trung bình ba lần lặp trên từng workload ghép cặp trước khi tổng hợp qua seed và workload. Các cohort khác ngân sách và cấu hình, nên phép so giữa chúng mang tính mô tả.
+
+\par\Needspace{7\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.230000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.390000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.380000\linewidth-2\tabcolsep\relax}}
+\caption{Thông tin và hành động của ba chính sách phối hợp}\label{tab:bid}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Chính sách} & \reporttablehead{Thông tin của actor} & \reporttablehead{Hành động} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Chính sách} & \reporttablehead{Thông tin của actor} & \reporttablehead{Hành động} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Categorical & Toàn bộ quan sát & Lấy mẫu trực tiếp một nút khả thi. \\
+Global bids & Toàn bộ quan sát & Phát một tín hiệu Bernoulli cho mỗi nút khả thi. \\
+Local bids & Bốn đặc trưng chung và khối của từng nút & Mỗi nút phát một tín hiệu Bernoulli. Bộ phân xử dùng tập tín hiệu khả thi. \\
+\end{longtable}\endgroup
+
+PPO ở phần mở rộng dùng rollout 128 bước, lô 64 mẫu và \(\gamma\) = 1. Ba chính sách phối hợp dùng bộ học actor-critic tùy biến theo kiểu A2C, rollout 32 bước, \(\gamma\) = 1 và critic nhận toàn bộ quan sát. Với local bids, các actor theo nút dùng chung tham số. Bộ phân xử chọn đều trong các nút khả thi phát tín hiệu. Nếu không có tín hiệu, nó chọn đều trong tập khả thi. v3 và v4b chạy dài dùng lấy mẫu Bernoulli và phân xử ngẫu nhiên đều cho bids khi huấn luyện và đánh giá. Đánh giá v3 ngắn dùng ngưỡng phát tín hiệu và ưu tiên nút có chỉ số nhỏ nhất [16-18].
+
+\reportsubsection{6.2. Hàng đợi và thích nghi gián đoạn}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.170000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.280000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}}
+\caption{PPO SJF trừ PPO FIFO trong các kịch bản chạy dài}\label{tab:queue}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} & \reporttablehead{Kết luận} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} & \reporttablehead{Kết luận} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+R0,2/T60 & 0,031482 & 0,021602 đến 0,040425 & 0,000303 & Cao hơn \\
+R0,5/T60 & 0,039103 & 0,024858 đến 0,052823 & 0,000615 & Cao hơn \\
+R0,5/T600 & 0,908159 & 0,790046 đến 1,043312 & 7,52 \(\times\) 10\textsuperscript{-7} & Cao hơn \\
+R1/T600 & 0,794494 & 0,744075 đến 0,850684 & 4,78 \(\times\) 10\textsuperscript{-10} & Cao hơn \\
+\end{longtable}\endgroup
+
+PPO SJF đạt điểm cao hơn PPO FIFO sau hiệu chỉnh trong cả bốn kịch bản chạy dài. Chênh lệch là 0,031482 và 0,039103 ở hai phiên 60 tác vụ. Chênh lệch tăng đến 0,908159 ở R0,5/T600 của v3 và 0,794494 ở R1/T600 của v4b. Các giá trị này so sánh hai cấu hình huấn luyện và đánh giá theo kỷ luật hàng đợi tương ứng.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.170000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.280000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}}
+\caption{PPO huấn luyện trong gián đoạn trừ PPO frozen}\label{tab:downtime}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} & \reporttablehead{Kết luận} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} & \reporttablehead{Kết luận} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+R0,2/T60 & -0,013341 & -0,035680 đến 0,005253 & 0,7752 & Chưa bác bỏ \\
+R0,5/T60 & -0,010385 & -0,034254 đến 0,012865 & 0,8690 & Chưa bác bỏ \\
+R0,5/T600 & -0,017060 & -0,216163 đến 0,177351 & 0,8751 & Chưa bác bỏ \\
+R1/T600 & 0,015339 & -0,056703 đến 0,084331 & 0,7004 & Chưa bác bỏ \\
+\end{longtable}\endgroup
+
+Khi cả hai mô hình được đánh giá dưới cùng lịch gián đoạn, các phép so PPO huấn luyện trong gián đoạn với PPO frozen chưa bác bỏ H\textsubscript{0}. Nhánh FrozenBaseline dùng luật chọn từ thẩm định FIFO, còn SelectedBaseline ở downtime dùng thẩm định gián đoạn. Bốn trong sáu kịch bản cho cùng luật và kết quả của hai đối chứng. Hai trường hợp khác nhau là R0,5/T60 ngân sách ngắn và R0,2/T60 chạy dài. Các phép so trùng được giữ theo họ Holm đã định [18].
+
+\reportsubsection{6.3. Phối hợp tác nhân và đối chứng tinh chỉnh}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.150000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.160000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.130000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.260000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.150000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.150000\linewidth-2\tabcolsep\relax}}
+\caption{Local bids trừ hai đối chứng cùng bộ học}\label{tab:coop}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{Đối chứng} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} & \reporttablehead{Kết luận} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{Đối chứng} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} & \reporttablehead{Kết luận} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+R0,2/T60 & Global bids & -0,021066 & -0,032954 đến -0,009316 & 0,0284 & Thấp hơn \\
+\rowcolor{ReportStripe} R0,2/T60 & Categorical & -0,083431 & -0,096045 đến -0,071146 & 3,28 \(\times\) 10\textsuperscript{-6} & Thấp hơn \\
+R0,5/T60 & Global bids & -0,019090 & -0,028201 đến -0,009857 & 0,0160 & Thấp hơn \\
+\rowcolor{ReportStripe} R0,5/T60 & Categorical & -0,085687 & -0,100041 đến -0,070836 & 8,51 \(\times\) 10\textsuperscript{-6} & Thấp hơn \\
+R0,5/T600 & Global bids & -0,010733 & -0,019384 đến -0,001140 & 0,1068 & Chưa bác bỏ \\
+\rowcolor{ReportStripe} R0,5/T600 & Categorical & -0,000895 & -0,015653 đến 0,014710 & 0,9144 & Chưa bác bỏ \\
+R1/T600 & Global bids & 0,000343 & -0,011143 đến 0,011741 & 1,0000 & Chưa bác bỏ \\
+\rowcolor{ReportStripe} R1/T600 & Categorical & -0,002565 & -0,028002 đến 0,021514 & 1,0000 & Chưa bác bỏ \\
+\end{longtable}\endgroup
+
+Ở hai kịch bản 60 tác vụ của v3 chạy dài, local bids đạt điểm thấp hơn global bids và categorical. Với T600, bốn phép đối chiếu giữa local bids và hai chính sách còn lại ở v3/v4b chưa bác bỏ H\textsubscript{0}. Local bids chưa thể hiện lợi thế trong các kịch bản khảo sát. Với bộ ngắn, SJF cao hơn FIFO ở cả hai kịch bản, local bids thấp hơn cả hai đối chứng, và hai phép so thích nghi gián đoạn chưa bác bỏ H\textsubscript{0}.
+
+\par\Needspace{7\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.220000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.170000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}}
+\caption{Số phép so trong từng họ Holm của phần mở rộng}\label{tab:event_holm}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Đợt} & \reporttablehead{Hàng đợi} & \reporttablehead{Thích nghi} & \reporttablehead{Phối hợp} & \reporttablehead{So với heuristic} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Đợt} & \reporttablehead{Hàng đợi} & \reporttablehead{Thích nghi} & \reporttablehead{Phối hợp} & \reporttablehead{So với heuristic} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+v3 ngắn & 2 & 2 & 4 & 16 \\
+v3 chạy dài & 3 & 3 & 6 & 24 \\
+v4b tải cao & 1 & 1 & 2 & 8 \\
+\end{longtable}\endgroup
+
+Các phép so với heuristic tinh chỉnh ghi nhận 16/16 trường hợp thấp hơn ở v3 ngắn, 18/24 trường hợp thấp hơn ở v3 chạy dài và 8/8 trường hợp thấp hơn ở v4b. Sáu trường hợp còn lại của v3 chạy dài chưa bác bỏ H\textsubscript{0}. CI 95\% theo bootstrap chéo chưa hiệu chỉnh. Phép kiểm định t sử dụng 10 trung bình chênh lệch theo seed. Kết quả hiệu chỉnh theo từng cohort và từng họ câu hỏi.
+
+\par\Needspace{7\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.220000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.140000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.140000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.110000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.140000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.130000\linewidth-2\tabcolsep\relax}}
+\caption{Điểm và thời gian ở tải cao v4b}\label{tab:highload}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Chính sách} & \reporttablehead{Điểm J} & \reporttablehead{T (s)} & \reporttablehead{W (s)} & \reporttablehead{e (s)} & \reporttablehead{p99 (s)} & \reporttablehead{f\_rel} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Chính sách} & \reporttablehead{Điểm J} & \reporttablehead{T (s)} & \reporttablehead{W (s)} & \reporttablehead{e (s)} & \reporttablehead{p99 (s)} & \reporttablehead{f\_rel} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+PPO FIFO & -0,861019 & 469,58 & 459,77 & 9,81 & 2.086,55 & 0,7422 \\
+PPO SJF & -0,066525 & 218,73 & 209,84 & 8,89 & 1.608,71 & 0,7703 \\
+GreedyFlow SJF & 0,009199 & 174,13 & 165,55 & 8,59 & 1.259,67 & 0,7268 \\
+\end{longtable}\endgroup
+
+Ở R1/T600, thời gian hoàn thành trung bình của PPO giảm từ 469,58 giây với FIFO xuống 218,73 giây với SJF. So trong cùng kỷ luật SJF, PPO đạt f\_rel = 0,7703, cao hơn 0,7268 của đối chứng GreedyFlow. Điểm PPO vẫn thấp hơn 0,075724, với p sau Holm xấp xỉ 0,000450. Thời gian trung bình của PPO là 218,73 giây, cao hơn mức 174,13 giây của GreedyFlow. p99 trung bình theo phiên cũng tăng từ 1.259,67 lên 1.608,71 giây.
+
+\begin{figure}[H]
+\centering\captionstyle{\centering}
+\includegraphics[width=0.972\linewidth]{graphics/event.png}
+\caption{Đường thẩm định của ba chính sách phối hợp tại tải cao}\label{fig:event}
+\end{figure}
+
+Từ mốc đầu đến mốc cuối, điểm thẩm định trung bình của local bids tăng khoảng 0,0466 và 0,0654 ở hai kịch bản v3 có 60 tác vụ, và tăng khoảng 0,0029 tại T600. Tại v4b, ba chính sách phối hợp thay đổi khoảng 0,0017 đến 0,0045. Kiểm toán 360 checkpoint ghi nhận moment bậc hai Adam khác 0 cho actor. Trọng số thay đổi ở cả 240 cặp mốc liên tiếp. Các mốc xác nhận có cập nhật tham số. Chúng chưa đủ để quy nguyên nhân của kết quả thấp cho một cơ chế tối ưu hóa cụ thể [18].

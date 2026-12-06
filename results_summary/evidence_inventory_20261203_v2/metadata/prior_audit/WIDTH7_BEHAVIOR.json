@@ -1,0 +1,114 @@
+{
+  "distinct_parameter_hashes": 10,
+  "finding": "Different learned parameter tensors, identical deterministic actions and workload metrics on audited panel; zero between-seed score variance is behavioral, not duplicate model bytes.",
+  "models": [
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 0.0,
+      "max_probability_difference_first256states": 0.0,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "48ca3c2fd9173c65b74f9af290d47944626e25ff0dba646f1a8f161244385855",
+      "policy_tensor_sha256": "4a2647fcd431a0fa4e68a74dea6f06281124ee6ad969e4332c9d48951a05485d",
+      "raw_sha256": "d3a948d94cd00ff386ca157d0efa238858b899f42c9d107e852c1b88181faeac",
+      "seed": 2000
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.776036024093628,
+      "max_probability_difference_first256states": 5.1093743422825355e-06,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "4e9dae66ac4848d356ccd9180ee5f9e13e4927e62205f20365570a1f0ed727ca",
+      "policy_tensor_sha256": "abf33b7cddddfa709bc8b2167432d7cbf08edeafef0e7dab60a8dc5b8d542efb",
+      "raw_sha256": "208f218b73776f3d07bf2aac73d0a3c4cadac2f881590ca33cfcd8bc38910a26",
+      "seed": 2001
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.6266865730285645,
+      "max_probability_difference_first256states": 1.9239005268900655e-06,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "9cad084588db76645ea7853658c3d044c9c78b44e884bdac7df1113cbc6c286e",
+      "policy_tensor_sha256": "ff91a7a8a517ec90db966fde8da913923eb69ee70289f6552ef898abe9693758",
+      "raw_sha256": "7b434133b171220938b08ac6bc48f018c1eba9c6f27c831d76724f388a1141cd",
+      "seed": 2002
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.8573306798934937,
+      "max_probability_difference_first256states": 7.808208465576172e-05,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "e786e6d6c7e4b776f54cf9eef87b07593b393037e33436266c92f2dae606f58b",
+      "policy_tensor_sha256": "74a1e523177212264cffce4f5e193ed6695d27184e0dff834f58936f408f2c2c",
+      "raw_sha256": "0c2f302b1786ca458180a110adc3f36d285a386c1296089c099f86d8e19a6841",
+      "seed": 2003
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.5988571643829346,
+      "max_probability_difference_first256states": 1.4662742614746094e-05,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "643193f2f77f5c6c13df401d67049f5f35483cd400a06c86c6138263aa1243f4",
+      "policy_tensor_sha256": "25ceba9fd6936f221fef43e1641c9264be52bc978e9aed9056a592f45a834e4f",
+      "raw_sha256": "de54c538a389a3c4c1558807210e05a46a01f27cda4b38a1f9ce070a089eaa26",
+      "seed": 2004
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.818917989730835,
+      "max_probability_difference_first256states": 6.794929504394531e-06,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "d0d369519323aeb8454bec7005519b153420f3b2c1206f608048765b2c0a6466",
+      "policy_tensor_sha256": "0d13ea6d5d84768fd19315a9f4e39922a6647bcaea7d2adc8cd94cf4cb0c39fd",
+      "raw_sha256": "4f0b3bdaea3ca6df1b46ee14f209b1673982c9683344b7d2fae7cdcb6f7094ce",
+      "seed": 2005
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 2.000887393951416,
+      "max_probability_difference_first256states": 6.139278411865234e-05,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "b98e9c434941a4429900529a8f29e918c9bf919c5bcc66d3712e9db1d06edbfe",
+      "policy_tensor_sha256": "e99d6c1b11bda3cada7c83f397a5f9623f49ad836bebd6203be6bae08224bd1f",
+      "raw_sha256": "39b63cc898bc0997b0f4100ff341cb8f4c5c07195ef0e6f4fba1ac860b02e17e",
+      "seed": 2006
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.9985707998275757,
+      "max_probability_difference_first256states": 0.0030768513679504395,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "098f66045fbf65a41022c8d5d96c512ad760e492de3d90aa9a130b68267121db",
+      "policy_tensor_sha256": "25f1252a53e4bb5cf87add113f5698d57ab0117d784b1b9c31a4586c3d256974",
+      "raw_sha256": "3c6cc8032f1b5d99b090a2d3abc6ddbaab6dabcfb69325f9d411026dd6371620",
+      "seed": 2007
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.927947759628296,
+      "max_probability_difference_first256states": 4.0531158447265625e-06,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "b513ac69bc14aa76fbfd8ad6383df3e68c7ccb8484ed1ed8bf9e0518ca19ffbe",
+      "policy_tensor_sha256": "411ad4ef9f2e9fc170b0a5cec646b7b418402398f9b6089b583a73bbfa8ea615",
+      "raw_sha256": "16c8709d469640964bec4b076fe5b94a0d326316764dd55dc2808a9729809bb7",
+      "seed": 2008
+    },
+    {
+      "action_mismatches_to_BestFidelity": 0,
+      "max_parameter_difference_from_seed2000": 1.671506643295288,
+      "max_probability_difference_first256states": 9.5367431640625e-07,
+      "max_raw_metric_difference": 4.440892098500626e-16,
+      "model_sha256": "f2904eb761cd36b8d60c2d6a64a622154750699cab86f9459f1bea05cd560b2c",
+      "policy_tensor_sha256": "2c2486bdc3fdd0eb6bd4813f7d19507f28143773ee2484ea8b52aa11e26fa710",
+      "raw_sha256": "8254c0534750ad7c85944ebb0070856b49681fc5154de94c7eb91bab6a66b33c",
+      "seed": 2009
+    }
+  ],
+  "node_action_counts": {
+    "hanoi": 30000
+  },
+  "observation_dim": 58,
+  "scope": "Targeted all10PPO width7 models/all500workloads on30000common BestFidelity states;no replay of other cases",
+  "script_sha256": "73a4b6b2edeaf1bb0f30fc5bc1bacd47eb44a3259bc9d1572539cb401fef63fa",
+  "states": 30000,
+  "workloads": 500
+}

@@ -1,0 +1,9 @@
+{
+  "cases": 21,
+  "external_frozen_comparisons": 63,
+  "external_original_comparisons": 189,
+  "external_retuned_comparisons": 63,
+  "policies_in_fixed_matrix": 15,
+  "report_updated": false,
+  "scope": "External transfer; not historical main Holm family"
+}

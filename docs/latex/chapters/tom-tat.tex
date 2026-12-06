@@ -1,0 +1,11 @@
+\reportmainsection{Tóm tắt}
+
+Đồ án nghiên cứu cách phân bổ mạch lượng tử đến trực tuyến cho các nút xử lý có sức chứa, hàng đợi và thông số hiệu chuẩn khác nhau. Mục tiêu là tăng điểm đánh giá tổng hợp giữa chất lượng thực thi ước lượng và thời gian hoàn thành. Ba thuật toán học tăng cường sâu gồm MaskablePPO, DQN và DDQN3 được so sánh với 12 heuristic cố định và một đối chứng do tập thẩm định chọn riêng cho từng kịch bản.
+
+Bộ thực nghiệm chính gồm 21 kịch bản, 10 seed huấn luyện cho mỗi cặp thuật toán - kịch bản và 500 bộ tác vụ đánh giá ghép cặp. Trong 63 phép so với đối chứng tinh chỉnh, DRL đạt điểm cao hơn ở 22 phép, thấp hơn ở 20 phép và chưa bác bỏ giả thuyết không ở 20 phép sau hiệu chỉnh Holm. Một phép so tại W7 có phương sai giữa seed bằng 0 nên kiểm định t không xác định. Có 20 phép thắng đạt chênh lệch ít nhất 0,005. Tại T600, DQN tăng điểm từ 0,73065 lên 0,75864 nhưng thời gian hoàn thành trung bình và p99 theo phiên cũng tăng.
+
+Trong môi trường theo sự kiện, PPO sử dụng hàng đợi SJF đạt điểm cao hơn PPO sử dụng FIFO ở cả bốn kịch bản chạy dài. Huấn luyện riêng cho gián đoạn tài nguyên và phối hợp bằng tín hiệu cục bộ chưa cho thấy lợi thế ổn định trong các phép so tương ứng. Trên Qiskit Aer, luật chọn cố định Perth đạt độ chính xác chọn backend cao hơn proxy chỉ tính lỗi cổng đối với độ trung thực trạng thái trước khi đọc. Phân tích theo phân phối đầu ra cho kết quả khác khi đưa lỗi đọc vào proxy.
+
+\reportlabel{Từ khóa}
+
+Điện toán lượng tử đám mây, lập lịch trực tuyến, học tăng cường sâu, hàng đợi, Qiskit Aer.

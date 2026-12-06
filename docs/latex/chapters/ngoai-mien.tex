@@ -1,0 +1,96 @@
+\reportmainsection{5. Đánh giá ngoài miền và phân tích đặc trưng}
+
+\reportsubsection{5.1. Chuyển giao sang mạch ngoài miền}
+
+Nhóm sinh thêm mạch bằng MQT Bench 2.2.1 từ sáu họ, gồm bv, graphstate, qaoa, wstate, cdkm\_ripple\_carry\_adder và draper\_qft\_adder. Hai tập ngoài miền có 38 mạch thẩm định và 54 mạch đánh giá trước khi lọc độ rộng. Mạch được biên dịch trên liên kết đường thẳng theo bốn lớp tài nguyên, với mức tối ưu hóa 1, trivial layout và basic routing. Base sử dụng 36 mạch sau lọc, W7 sử dụng 12, W16 sử dụng 20 và W50 sử dụng 54. Các workload tái lấy mẫu từ các mạch này.
+
+Các mô hình DRL giữ nguyên 630 bộ trọng số đã huấn luyện. Đối chứng giữ nguyên dùng luật đã chọn ở bộ chính. Đối chứng tinh chỉnh lại được chọn từ 68 ứng viên trên tập thẩm định ngoài miền. Hai chế độ có họ hiệu chỉnh Holm riêng.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.270000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.160000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.110000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.220000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}}
+\caption{Kết quả ngoài miền theo cách chọn đối chứng}\label{tab:external}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Đối chứng} & \reporttablehead{DRL} & \reporttablehead{Cao} & \reporttablehead{Thấp} & \reporttablehead{Chưa bác bỏ} & \reporttablehead{KĐ} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Đối chứng} & \reporttablehead{DRL} & \reporttablehead{Cao} & \reporttablehead{Thấp} & \reporttablehead{Chưa bác bỏ} & \reporttablehead{KĐ} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Tinh chỉnh lại & PPO & 5 & 5 & 10 & 1 \\
+\rowcolor{ReportStripe} Tinh chỉnh lại & DQN & 11 & 4 & 6 & 0 \\
+Tinh chỉnh lại & DDQN3 & 11 & 3 & 7 & 0 \\
+\rowcolor{ReportStripe} Giữ nguyên & PPO & 6 & 1 & 13 & 1 \\
+Giữ nguyên & DQN & 13 & 2 & 6 & 0 \\
+\rowcolor{ReportStripe} Giữ nguyên & DDQN3 & 13 & 1 & 7 & 0 \\
+\end{longtable}\endgroup
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.160000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.160000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.210000\linewidth-2\tabcolsep\relax}}
+\caption{Chênh lệch khi dùng đối chứng tinh chỉnh lại ngoài miền}\label{tab:ext_examples}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Ca} & \reporttablehead{DRL} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Ca} & \reporttablehead{DRL} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} & \reporttablehead{p Holm} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Base & PPO & 0,00177 & -0,00832 đến 0,01089 & 1,0000 \\
+Base & DQN & 0,04533 & 0,04132 đến 0,04958 & 8,59 \(\times\) 10\textsuperscript{-10} \\
+Base & DDQN3 & 0,03967 & 0,03531 đến 0,04389 & 2,86 \(\times\) 10\textsuperscript{-8} \\
+W50 & DQN & -0,04347 & -0,05460 đến -0,03307 & 0,001094 \\
+\end{longtable}\endgroup
+
+Tại Base ngoài miền, DQN và DDQN3 vẫn đạt điểm cao hơn đối chứng tinh chỉnh lại. DQN giảm 0,04347 ở W50, nơi nhóm mạch rộng thu hẹp tập nút khả thi. Tại Base của bộ ngoài miền, điểm DQN là 0,69857 và đối chứng là 0,65324. Các kết quả này mô tả khả năng chuyển giao trong bộ mạch bổ sung, với thay đổi đồng thời về họ mạch và biên dịch.
+
+\reportsubsection{5.2. Đặc trưng quan sát và độ nhạy}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.210000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.480000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.210000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.100000\linewidth-2\tabcolsep\relax}}
+\caption{Bảy họ phân tích đặc trưng và độ nhạy}\label{tab:auxiliary}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Họ} & \reporttablehead{Biến thể hoặc đối chứng} & \reporttablehead{Mô hình DRL} & \reporttablehead{Số so} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Họ} & \reporttablehead{Biến thể hoặc đối chứng} & \reporttablehead{Mô hình DRL} & \reporttablehead{Số so} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Thành phần & Bỏ Double, Dueling hoặc mục tiêu nhiều bước của DDQN3 & Học lại 1M & 9 \\
+\rowcolor{ReportStripe} Đặc trưng & Bỏ từng nhóm đặc trưng của mỗi DRL & Học lại 1M & 36 \\
+Gamma & Tại T600, \(\gamma\) 0,95 hoặc 0,99 so với \(\gamma\) 0,90 & Học lại 1M & 6 \\
+\rowcolor{ReportStripe} Beta & \(\beta\) 0,5 hoặc 2, dùng đối chứng cùng \(\beta\) & Học lại 1M & 6 \\
+Nhiễu & \(\sigma\) 0,1 hoặc 0,3, cùng điều kiện ước lượng & Học lại 1M & 6 \\
+\rowcolor{ReportStripe} Tốc độ & Tốc độ \(\times\)0,8 hoặc \(\times\)1,25, đối chứng cùng tốc độ & Học lại 1M & 6 \\
+Biến động & 21 điều kiện với đối chứng giữ nguyên hoặc tinh chỉnh & Giữ trọng số & 126 \\
+\end{longtable}\endgroup
+
+Khi bỏ thông tin hàng đợi và huấn luyện lại, điểm giảm ở cả chín phép so tương ứng. Bỏ thông tin tiến độ và tuổi điều phối làm giảm điểm ở hai phép so. Chín phép loại bỏ từng thành phần Double, Dueling hoặc n-step của DDQN3 chưa bác bỏ H\textsubscript{0}. Tại T600, cả sáu phép so \(\gamma\) = 0,95 hoặc 0,99 với \(\gamma\) = 0,90 đều cho điểm cao hơn sau hiệu chỉnh. Kết quả này thuộc phân tích riêng với cùng loại tác nhân và ngân sách.
+
+Nhiễu ước lượng tác động lên véc-tơ quan sát bằng cách nhân runtime với hệ số lognormal trung bình bằng 1 và cộng nhiễu Gaussian vào log F. Các chính sách nhận cùng điều kiện theo tác vụ. Thời gian và chất lượng dùng để chấm điểm vẫn theo tham số gốc. Các phép biến động môi trường còn thay đổi tốc độ nút, chất lượng, mẫu đến theo cụm, độ rộng hoặc số tác vụ. Khi thay \(\beta\), phép so giữ cùng \(\beta\) giữa tác nhân và đối chứng vì \(\beta\) thay đổi trực tiếp hàm mục tiêu.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.260000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.160000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.170000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.410000\linewidth-2\tabcolsep\relax}}
+\caption{Hậu kiểm mô hình huấn luyện lại trừ mô hình Base giữ nguyên}\label{tab:retrained}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Điều kiện} & \reporttablehead{DRL} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Điều kiện} & \reporttablehead{DRL} & \reporttablehead{\(\Delta\) điểm} & \reporttablehead{CI 95\%} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Nhiễu \(\sigma\)=0,1 & DDQN3 & -0,0030 & -0,0087 đến 0,0023 \\
+\rowcolor{ReportStripe} Nhiễu \(\sigma\)=0,1 & DQN & 0,0010 & -0,0004 đến 0,0024 \\
+Nhiễu \(\sigma\)=0,1 & PPO & 0,0074 & 0,0003 đến 0,0147 \\
+\rowcolor{ReportStripe} Nhiễu \(\sigma\)=0,3 & DDQN3 & 0,0088 & 0,0036 đến 0,0136 \\
+Nhiễu \(\sigma\)=0,3 & DQN & 0,0118 & 0,0086 đến 0,0150 \\
+\rowcolor{ReportStripe} Nhiễu \(\sigma\)=0,3 & PPO & 0,0003 & -0,0094 đến 0,0092 \\
+Tốc độ \(\times\)0,8 & DDQN3 & 0,0006 & -0,0017 đến 0,0031 \\
+\rowcolor{ReportStripe} Tốc độ \(\times\)0,8 & DQN & -0,0029 & -0,0061 đến 0,0001 \\
+Tốc độ \(\times\)0,8 & PPO & 0,0056 & -0,0043 đến 0,0156 \\
+\rowcolor{ReportStripe} Tốc độ \(\times\)1,25 & DDQN3 & 0,0024 & -0,0013 đến 0,0066 \\
+Tốc độ \(\times\)1,25 & DQN & -0,0002 & -0,0021 đến 0,0020 \\
+\rowcolor{ReportStripe} Tốc độ \(\times\)1,25 & PPO & 0,0144 & 0,0056 đến 0,0244 \\
+\end{longtable}\endgroup
+
+Mười hai phép đối chiếu hậu kiểm dùng mô hình huấn luyện lại và mô hình Base giữ nguyên trên cùng môi trường đánh giá, với 10 seed và 500 workload ghép cặp. Hai nhánh có cùng cấu hình quan sát và ngân sách nhưng khác chương trình điều khiển huấn luyện. Bảng báo chênh lệch theo điểm và CI mô tả chưa hiệu chỉnh. Ví dụ, tại tốc độ \(\times\)1,25, PPO tăng 0,0144 còn DQN thay đổi -0,0002. Nguồn từng mô hình và mã định danh workload được lưu trong gói bằng chứng [15].
+
+\clearpage

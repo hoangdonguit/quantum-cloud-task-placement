@@ -1,0 +1,95 @@
+{
+  "sources": [
+    {
+      "name": "main_corrected",
+      "artifact": "results_summary/report_review_20261202/recomputed/primary/comparison.csv",
+      "artifact_sha256": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b",
+      "entry_or_reference": "scripts/export_current_tables.py",
+      "raw_or_source_root": "results/rebuild_20261123_mqt_v3",
+      "scope": "Main63 current statistics",
+      "required_in_source_clone": true
+    },
+    {
+      "name": "evidence_v2",
+      "artifact": "results_summary/evidence_inventory_20261203_v2/NT409_evidence_for_editing_20261203_v2.zip",
+      "artifact_sha256": "53e8c419919725a8699c1ca5a4a55b514b4b33b125909399de20d589724acdaa",
+      "entry_or_reference": "results_summary/evidence_inventory_20261203_v2/README.md",
+      "raw_or_source_root": "results_summary/report_review_20261202",
+      "scope": "Corrected editing evidence, historical audit scope",
+      "required_in_source_clone": false
+    },
+    {
+      "name": "extension_v3",
+      "artifact": "results_summary/extension_v3_audit_20261205_v1/NT409_extension_v3_audited_20261205.zip",
+      "artifact_sha256": "cbb1c5069d59283d74c28940d014a312a1336a5d01eaeb16dae6c3a142e0337c",
+      "entry_or_reference": "results_summary/extension_v3_audit_20261205_v1/verify_artifacts.py",
+      "raw_or_source_root": "results/extensions_20261204_v3",
+      "scope": "Short Expanded120 and long1M, Aer636, diagnostics",
+      "required_in_source_clone": false
+    },
+    {
+      "name": "highload_v4b",
+      "artifact": "results_summary/extension_v4b_audit_20261205_v1/NT409_highload_v4b_audited_20261205.zip",
+      "artifact_sha256": "fa7f883e06dfea12f8a3fceea9f9522aa58bd5a622779013bbb14adb7a60cea0",
+      "entry_or_reference": "results_summary/extension_v4b_audit_20261205_v1/verify_saved.py",
+      "raw_or_source_root": "results/extensions_20261205_highload_v4b",
+      "scope": "Highload500k, paired evaluation",
+      "required_in_source_clone": false
+    },
+    {
+      "name": "final_analysis",
+      "artifact": "results_summary/final_analysis_check_20261205_v1/FINAL_ANALYSIS_CHECK.md",
+      "artifact_sha256": "0154ac86722cd61743f484770e587b50393400ce966c3cdb8abdd1494ab01596",
+      "entry_or_reference": "results_summary/final_analysis_check_20261205_v1/analyze_saved.py",
+      "raw_or_source_root": "results/extensions_20261204_v3",
+      "scope": "Actor checkpoints v3/v4b and posthoc target-specific Aer",
+      "required_in_source_clone": true
+    },
+    {
+      "name": "release_word",
+      "artifact": "docs/current/NT409_Project6_Report_20261206.docx",
+      "artifact_sha256": "80648ecf3ddd758d65bcf5bec823975ee490ed6c6bab562c4137fa1517baef68",
+      "entry_or_reference": "docs/current/README.md",
+      "raw_or_source_root": "docs/current",
+      "scope": "Official release06/12; exact Downloads bytes",
+      "required_in_source_clone": true
+    },
+    {
+      "name": "demo",
+      "artifact": "docs/current/demo/index.html",
+      "artifact_sha256": "bf1ee495fffdf8d8e1266c9cc591545efdb9cb79a3a63083253592dcfcba12db",
+      "entry_or_reference": "scripts/check_current_demo.cjs",
+      "raw_or_source_root": "docs/current/demo",
+      "scope": "Replay main, no runtime inference",
+      "required_in_source_clone": true
+    },
+    {
+      "name": "release_pdf",
+      "artifact": "docs/current/NT409_Project6_Report_20261206.pdf",
+      "artifact_sha256": "a6fb92e8f2b89acaece44be79d94514631c19ef37666648622d9a2eb0506585a",
+      "entry_or_reference": "docs/latex/README.md",
+      "raw_or_source_root": "docs/latex",
+      "required_in_source_clone": true,
+      "scope": "Exact PDF member extracted from validated incoming ZIP"
+    },
+    {
+      "name": "latex",
+      "artifact": "docs/latex/main.tex",
+      "artifact_sha256": "4403d94dc369a18aa9cad43dc782050adc52b1ba19d41252a62a9c4a57feada9",
+      "entry_or_reference": "docs/latex/README.md",
+      "raw_or_source_root": "docs/latex",
+      "required_in_source_clone": true,
+      "scope": "XeLaTeX source and graphics"
+    }
+  ],
+  "latest_latex": "docs/latex/",
+  "full_backup": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641",
+  "external_dependencies": [
+    "Python3.12/conda nt409-v2 and pinnedpackages",
+    "Node.js for DOM checker",
+    "Word/LibreOffice and fonts for future document render, not checked this session"
+  ],
+  "runtime_path_change": "None; scientific raw/checkpoint/protocol/source remain at original paths",
+  "title": "Task Placement Policies: Heuristics versus Deep Reinforcement Learning",
+  "report_archive_index": "docs/history/REPORT_ARCHIVE.csv"
+}

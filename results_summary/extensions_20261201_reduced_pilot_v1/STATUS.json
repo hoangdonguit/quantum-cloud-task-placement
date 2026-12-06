@@ -1,0 +1,7 @@
+{
+  "inputs_sha256": "076a8f41bfc126e46ac7858190cac1acea3fda55666df872ccab73707ea6f0ca",
+  "niceness": 10,
+  "protocol_sha256": "87ed9a74a67d6ed89862212089673367d9c0b2fb2b1ecd75808a9ca86fde0b80",
+  "status": "completed_engineering_pilot",
+  "wall_seconds_this_invocation": 5.355482187000234
+}

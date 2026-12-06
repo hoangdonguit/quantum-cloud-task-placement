@@ -1,0 +1,64 @@
+{
+  "scope": "Aggregate-statistics overlay only; no new inference, no trace change",
+  "comparison_path": "results_summary/report_review_20261202/recomputed/primary/comparison.csv",
+  "comparison_sha256": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b",
+  "trace_sha256": "3a6de0ae3940c0c07af7698927b2f9e2ea002cd96dec9728e7756e377749d8d5",
+  "changes": [
+    {
+      "case": "base",
+      "policy": "PPO",
+      "old_p_holm": 1.0,
+      "new_p_holm": 1.0
+    },
+    {
+      "case": "base",
+      "policy": "DQN",
+      "old_p_holm": 2.6854883364101146e-07,
+      "new_p_holm": 2.7302464753503573e-07
+    },
+    {
+      "case": "base",
+      "policy": "DDQN3",
+      "old_p_holm": 0.0010995742164622,
+      "new_p_holm": 0.001124009199050301
+    },
+    {
+      "case": "rate_r0.5",
+      "policy": "PPO",
+      "old_p_holm": 7.656502962990227e-05,
+      "new_p_holm": 7.803743404586263e-05
+    },
+    {
+      "case": "rate_r0.5",
+      "policy": "DQN",
+      "old_p_holm": 0.0072909351328424,
+      "new_p_holm": 0.007487987433730084
+    },
+    {
+      "case": "rate_r0.5",
+      "policy": "DDQN3",
+      "old_p_holm": 2.025314946551404e-05,
+      "new_p_holm": 2.0614812848826757e-05
+    },
+    {
+      "case": "interaction_overload",
+      "policy": "PPO",
+      "old_p_holm": 0.0038618717264688,
+      "new_p_holm": 0.003953821053289553
+    },
+    {
+      "case": "interaction_overload",
+      "policy": "DQN",
+      "old_p_holm": 0.0331703158131337,
+      "new_p_holm": 0.03424032600065347
+    },
+    {
+      "case": "interaction_overload",
+      "policy": "DDQN3",
+      "old_p_holm": 0.2892229032213258,
+      "new_p_holm": 0.3098816820228487
+    }
+  ],
+  "script_sha256": "7910b78bc287e8cd0a0b90a57cdc0b3244c92118573335ce54a2ea8518714cc0",
+  "previous_comparison_sha256": "b3baba161d6721c9cbfa9fff24d0c68b8173c07828d1e50a19f8e261d17bc1e3"
+}

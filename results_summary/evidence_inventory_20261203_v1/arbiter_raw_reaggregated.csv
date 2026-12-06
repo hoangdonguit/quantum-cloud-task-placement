@@ -1,0 +1,5 @@
+mode,condition,score_mean,rows
+global_bids,first_node_id,0.11932940018794364,100
+global_bids,uniform_among_same_offers_or_fallback_candidates,0.27705195480592609,300
+local_bids,first_node_id,0.08664194151223055,100
+local_bids,uniform_among_same_offers_or_fallback_candidates,0.23387933558277907,300

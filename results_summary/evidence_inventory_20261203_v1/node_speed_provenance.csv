@@ -1,0 +1,11 @@
+node,qubits,QV_dimensionless,CLOPS_layers_per_second,D1CPS_layers_per_second,D1CPS_div_CLOPS,calibration_source,speed_source,physical_measurement_date_protocol_source_verified
+sherbrooke,127,32,904,18034.799999999999,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+washington,127,64,850,16957.5,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+kolkata,27,128,2000,39900,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+mumbai,27,128,1800,35910,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+cairo,27,64,2400,47880,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+hanoi,27,64,2300,45885,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+guadalupe,16,32,2400,47880,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+perth,7,32,2900,57855,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+lagos,7,32,2700,53865,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False
+nairobi,7,32,2600,51870,19.949999999999999,qiskit_ibm_runtime.fake_provider static snapshot,QSimPy pinned IBMQNode.py ibmq_systems table and clops*19.95,False

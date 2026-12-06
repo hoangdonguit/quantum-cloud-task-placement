@@ -1,0 +1,73 @@
+{
+  "common_complete_milestones": [
+    49152,
+    250112,
+    1000064
+  ],
+  "criterion": "Among common completed milestones, choose smallest whose mean validation score is within0.005 of EVERY larger completed milestone for EVERY case/cell, averaging10seeds and20validationworkloads and3samplingrepeats. Never use final score. If time halts a stage, exclude incomplete stage entirely, keep prior complete stage.",
+  "means": {
+    "1000064": {
+      "long_rate02_tasks60/downtime/PPO": 0.5981716270542706,
+      "long_rate02_tasks60/fifo/PPO": 0.6140697070218619,
+      "long_rate02_tasks60/fifo/categorical": 0.4669136716978245,
+      "long_rate02_tasks60/fifo/global_bids": 0.4092334418324989,
+      "long_rate02_tasks60/fifo/local_bids": 0.39122803794551053,
+      "long_rate02_tasks60/sjf/PPO": 0.6615464763985,
+      "long_rate05_tasks60/downtime/PPO": 0.40349783976222636,
+      "long_rate05_tasks60/fifo/PPO": 0.43086959743203745,
+      "long_rate05_tasks60/fifo/categorical": 0.22299020318112645,
+      "long_rate05_tasks60/fifo/global_bids": 0.14417670572707456,
+      "long_rate05_tasks60/fifo/local_bids": 0.12696726879867332,
+      "long_rate05_tasks60/sjf/PPO": 0.48239408294006686,
+      "long_rate05_tasks600/downtime/PPO": -1.026703379609315,
+      "long_rate05_tasks600/fifo/PPO": -1.0116865759338667,
+      "long_rate05_tasks600/fifo/categorical": -1.443282263935643,
+      "long_rate05_tasks600/fifo/global_bids": -1.434585984070959,
+      "long_rate05_tasks600/fifo/local_bids": -1.4429832715584967,
+      "long_rate05_tasks600/sjf/PPO": 0.07894502003314896
+    },
+    "250112": {
+      "long_rate02_tasks60/downtime/PPO": 0.5810588270453447,
+      "long_rate02_tasks60/fifo/PPO": 0.5954347983643525,
+      "long_rate02_tasks60/fifo/categorical": 0.46117527461895796,
+      "long_rate02_tasks60/fifo/global_bids": 0.40816906433712885,
+      "long_rate02_tasks60/fifo/local_bids": 0.3890647843282594,
+      "long_rate02_tasks60/sjf/PPO": 0.6536838200045763,
+      "long_rate05_tasks60/downtime/PPO": 0.38131216194768536,
+      "long_rate05_tasks60/fifo/PPO": 0.4091325433348845,
+      "long_rate05_tasks60/fifo/categorical": 0.2070933830322303,
+      "long_rate05_tasks60/fifo/global_bids": 0.13051730227057856,
+      "long_rate05_tasks60/fifo/local_bids": 0.10055461695666841,
+      "long_rate05_tasks60/sjf/PPO": 0.4812063202124974,
+      "long_rate05_tasks600/downtime/PPO": -0.9900118403171092,
+      "long_rate05_tasks600/fifo/PPO": -0.9721038389214092,
+      "long_rate05_tasks600/fifo/categorical": -1.4266153919226832,
+      "long_rate05_tasks600/fifo/global_bids": -1.4515612191316616,
+      "long_rate05_tasks600/fifo/local_bids": -1.4457117901472616,
+      "long_rate05_tasks600/sjf/PPO": 0.06948547510600232
+    },
+    "49152": {
+      "long_rate02_tasks60/downtime/PPO": 0.539696119373665,
+      "long_rate02_tasks60/fifo/PPO": 0.5624339242541544,
+      "long_rate02_tasks60/fifo/categorical": 0.45712954808664386,
+      "long_rate02_tasks60/fifo/global_bids": 0.39332486037658365,
+      "long_rate02_tasks60/fifo/local_bids": 0.34461446869925066,
+      "long_rate02_tasks60/sjf/PPO": 0.6087842216493301,
+      "long_rate05_tasks60/downtime/PPO": 0.30533708501050116,
+      "long_rate05_tasks60/fifo/PPO": 0.32797307040301615,
+      "long_rate05_tasks60/fifo/categorical": 0.18835195163607693,
+      "long_rate05_tasks60/fifo/global_bids": 0.1176383813664155,
+      "long_rate05_tasks60/fifo/local_bids": 0.061581261986121114,
+      "long_rate05_tasks60/sjf/PPO": 0.46715436592478277,
+      "long_rate05_tasks600/downtime/PPO": -1.123772060981586,
+      "long_rate05_tasks600/fifo/PPO": -1.1742169926536394,
+      "long_rate05_tasks600/fifo/categorical": -1.4553160586569116,
+      "long_rate05_tasks600/fifo/global_bids": -1.4501112187325593,
+      "long_rate05_tasks600/fifo/local_bids": -1.4458926215673835,
+      "long_rate05_tasks600/sjf/PPO": 0.0017268096614562758
+    }
+  },
+  "partial_larger_cohorts_excluded": true,
+  "selected": 1000064,
+  "selection_split": "validation"
+}

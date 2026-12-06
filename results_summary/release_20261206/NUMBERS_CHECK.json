@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "main_counts": [
+    22,
+    20,
+    20,
+    1
+  ],
+  "practical_wins_delta_ge_005": 20,
+  "main_case_stat_numeric_checks": 54,
+  "main_case_labels_checked": 9,
+  "extension_contrasts_checked": 16,
+  "all_extension_payload_matches_saved_csv": true,
+  "release_files_hash_checked": 33,
+  "one_release_word_pdf_pair": true,
+  "archived_old_paths_absent": 22,
+  "scope": "Saved CSV/labels/render/release bytes only; not whole DOCX numeric audit or replay of models"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "panel": "primary",
+    "holm_values_changed_over_1e12": 131,
+    "max_absolute_holm_change": 1.0
+  },
+  {
+    "panel": "external",
+    "holm_values_changed_over_1e12": 116,
+    "max_absolute_holm_change": 1.0
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "locked_before_confirmation": true,
+  "plan_sha256": "f9758957021a9e840656e784b4b37b1066fcbf7d36788f91c5d4d72870468885",
+  "selected_fixed_backend": "perth",
+  "validation_means": {
+    "lagos": 0.7289117550152853,
+    "nairobi": 0.7561945633689366,
+    "perth": 0.790974071034087
+  }
+}

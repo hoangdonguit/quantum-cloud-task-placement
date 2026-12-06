@@ -1,0 +1,7 @@
+{
+  "frozen_original": "scripts/extension_v3/summarize.py",
+  "original_sha256": "8f7942c7fcb6093c2b1e3cfc51cf29135c932e7a856baec7fa0e7836f1f5860b",
+  "repair": "Rename expected file-count parameter and fingerprint-list variable; route all output to new directory; statistical formulas unchanged.",
+  "raw_protocol_checkpoints_unchanged": true,
+  "new_training_or_evaluation": false
+}

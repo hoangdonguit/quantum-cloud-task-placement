@@ -1,0 +1,689 @@
+{
+  "bundle_version": "evidence_inventory_20261203_v2",
+  "sources": [
+    {
+      "bundle_path": "tables/retrained_vs_frozen_existing_raw.csv",
+      "repo_source": null,
+      "sha256": "4f26068017bd98c20ba24c3aa915256d362a7538220636a9000a187227ec20d1",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/retrained_frozen_workload_fingerprints.csv",
+      "repo_source": null,
+      "sha256": "80deb8afe45eb13a3cb78576806043d39b35db5343807b5c8c53aee28b460a1e",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer360_zsuccess_intervals.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer360_zsuccess_intervals.csv",
+      "sha256": "fdc009105cb43d3d2fbd2a16f93b5a8553576e4b9d23c1b624a5a3bb360e04a0",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/arbiter_raw_reaggregated.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/arbiter_raw_reaggregated.csv",
+      "sha256": "b6857695d3c2f7d567f92cd1c2d72468352d2d61aff831a1de1ab51849ebcf6d",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/degenerate_tests.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/degenerate_tests.csv",
+      "sha256": "80b83d1358f5791a81398371f46d6495bee899674155c4797bd42ce7f3796c6a",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/auxiliary_family_counts.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/auxiliary_family_counts.csv",
+      "sha256": "4b48448358e574d805cf4e0730357ce2d17b1661a1902ee6e843fabff0e5fab5",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/current_demo_statistics_verified.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/current_demo_statistics_verified.csv",
+      "sha256": "f22276c68c92e35a29c0548c48c73ecf083af42573b0df864a1279518ee8db39",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/raw_panel_counts.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/raw_panel_counts.csv",
+      "sha256": "2056118a0ca72438bd6ece48d7071b96e21f0fe9c4dd51b719264ec9302a9bc3",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer36_selection_pairs.csv",
+      "repo_source": null,
+      "sha256": "7ca871ca1b962a233cef353d9a01f55e348127ad48cdd9d5996128744a79acce",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer_global_descriptive.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer_global_descriptive.csv",
+      "sha256": "b38d2c5b41a300faf01a12034b5fef6ec65b104354f156c52fcb44f455ee8b78",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/auxiliary_comparisons.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/auxiliary_comparisons.csv",
+      "sha256": "0e4927b34ede4b2bacae274dd000c0c1736cbdf90f722910490ef8d024f67b1a",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/prior_audit_inputs_verified.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/prior_audit_inputs_verified.csv",
+      "sha256": "8bde0676ee26e3f5e16488484597f2ef5ab144555200657744f7bfc7645d1fbc",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/cost_same_scope.csv",
+      "repo_source": null,
+      "sha256": "612151f276cfbd8dd48948b5611a68f24efe4dfa880d6d6f73649a02a27474ba",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer60_summary.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer60_summary.csv",
+      "sha256": "4bb73fe73e6668c796af610b054424fb95d4e8ab544c7164029f308a0bfb41c4",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer36_selection_summary.csv",
+      "repo_source": null,
+      "sha256": "7bfcf06bcb60012ef002f1b241f08d46edab83972c710f4732897fc4767bff9e",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/training_job_costs.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/training_job_costs.csv",
+      "sha256": "98e1f99f3da667b3d2baee9047947ef90ed2b48474343cd76f2a63742a8fbae0",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/documents.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/documents.csv",
+      "sha256": "7bd5e9ce2c55c52abbaed54245fcc6444d4a5c3c792d1249e28ebcd58acc9423",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer36_selection_rules_long.csv",
+      "repo_source": null,
+      "sha256": "dda6ec8bb8ff80893e6ce2a42b2b3fabc3b3d7189247756c731590deed1d6c4e",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/family_summary.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/family_summary.csv",
+      "sha256": "ddccca6835fe39e1d6ebb253860c5d5771dfe8392596c6a5e620597daf1a161c",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/matrix_21x15_from_raw.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/matrix_21x15_from_raw.csv",
+      "sha256": "7904fd8cd647532630f249247ec2de3c5855f991290fe933ad0d42d95e8dac5c",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/significance_counts.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/significance_counts.csv",
+      "sha256": "32d9c8b22d0ca811f270968af2b1e39707c468bf54b1752edbd6ea365793d27c",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/retrained_frozen_seed_provenance.csv",
+      "repo_source": null,
+      "sha256": "73861762ff5b6433162b002719f978a2a8cbb670f59b82dc6f66d6ad7cd3e2b2",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/primary_tradeoffs_display.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/primary_tradeoffs_display.csv",
+      "sha256": "a07d3403dd9be49f8e1e14d66ffff454d0b128926ef3fb5f9840247176e735a0",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/extension_comparisons_existing.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/extension_comparisons_existing.csv",
+      "sha256": "a99a04b1d7cfde7095fda45032d761a50260e420ee8a8de620fa898b3598e06c",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer36_raw.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer36_raw.csv",
+      "sha256": "92b63a8e8206b81ccf4ed5692329c128ef596af75c6a8040aadc5bd08022f400",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/node_speed_provenance.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/node_speed_provenance.csv",
+      "sha256": "c8229d9af03544fce7e0d6d111f5fc024aa1c3b1fea48b20340288b430435af0",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/main_summary_display.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/main_summary_display.csv",
+      "sha256": "81af5d60c4785d50c9e02f98ef6d6e5b6bba4d3de069c6c9e660b0e4d8727d49",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/workload_circuit_reuse.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/workload_circuit_reuse.csv",
+      "sha256": "e57136f1b1de5dee68a2642b19b9a25bae6cffcc85d4764754f64cfe85c9c40f",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/validation_baseline_rechecked.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/validation_baseline_rechecked.csv",
+      "sha256": "46c6f4ad3d2a1f0a6737ec0a2cda83a2648477b6e37c7a0e9a71fd5d9180c38e",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/corpus_filtered_counts.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/corpus_filtered_counts.csv",
+      "sha256": "0f979ea14b8ad7bd27427f840655073dce31d3f9a22285c70588afec47132aef",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer36_backend_rank_pairs.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer36_backend_rank_pairs.csv",
+      "sha256": "b0e212ec0474e611c99e28bb83da530175b603f27165b061409e907561bf3b23",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer360_summary.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer360_summary.csv",
+      "sha256": "4783426c0af191e398d09513b0bbbd81436120a781c769c253f4091351e581a7",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/extension_metrics_from_raw.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/extension_metrics_from_raw.csv",
+      "sha256": "7105ad51e42e6c271f10b05dff002b89e332de23bc3c077d82af44b23c7a6c16",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/auxiliary_noise_speed.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/auxiliary_noise_speed.csv",
+      "sha256": "bb9f5b3dcedd12651e3092a89b5ab6656f5f84223dc96f689ad723eaf975af5a",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer60_unique.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer60_unique.csv",
+      "sha256": "f3a98fc01d7388360ba6380ba696b168d406cbcff9afae9189e1b10fdc6231a8",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/priority_metrics.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/priority_metrics.csv",
+      "sha256": "f911552b657ee6a9e08358da48d33acaff24043dfaade3c83f4afb7541f6f681",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/primary_tails_display.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/primary_tails_display.csv",
+      "sha256": "4c61ddc5c106ec5e403ba1ccc5bc982319bf96110f58d0e44d78a4b16c20d78c",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/training_cost_by_scope.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/training_cost_by_scope.csv",
+      "sha256": "7e74942d7b13da97e4fad5b8a42535752a1e4b50ccbad008d7235588562fe75c",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/priority_tails_comparison_wide.csv",
+      "repo_source": null,
+      "sha256": "773e5b127eeecea0a21d59882e3b1b1c0123330d2ad819d19a36737d36f51651",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/priority_metrics_wide.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/priority_metrics_wide.csv",
+      "sha256": "a4e08ee04a8733688a93c11dfb1ff8c1a5dbcf706f490ce9ab5f91c5a94d467e",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer36_summary.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer36_summary.csv",
+      "sha256": "39097d725e6818e8afe519b84d88e2d8d516e5de3a848d2c981ae3fd3e8523bf",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/expanded_training_metadata.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/expanded_training_metadata.csv",
+      "sha256": "92bc798764609275a0b294532d2dce4597ad3baf2d10913c9f7e69d290df4731",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/cooperative_control_design.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/cooperative_control_design.csv",
+      "sha256": "7214ded4dc935f94391a21ec69b2eac83accb95fff88ac27d64fc343c2ed10cd",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/gamma_contrast_provenance.csv",
+      "repo_source": null,
+      "sha256": "1ec0dc5c981c330671d2e246242e458481463996b75d086820c70e807c31f1fa",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/external_corpus_by_family.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/external_corpus_by_family.csv",
+      "sha256": "2a3b1b41151fac811d4a7ddb0804814e42776c12373251e3d2f23507aa00a6eb",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer72_raw.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer72_raw.csv",
+      "sha256": "cd41bb1d175266ad32e80de7efde8350da0ed5b8b411380d92f4571b254c5daf",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/comparisons_all.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/comparisons_all.csv",
+      "sha256": "73ddbbe34d8e3c08b6f4213913fcce50263e169323b17d0cc8f88c5548018f2d",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/extension_dispersion_fallback.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/extension_dispersion_fallback.csv",
+      "sha256": "648c5f45f45c9c30889ca3db1027e0e7054f8884d1b1c1a44a30dc7fc8f71b36",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/aer60_zsuccess_intervals_recomputed.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/aer60_zsuccess_intervals_recomputed.csv",
+      "sha256": "d026ba5c87e2543d9689da31fe5ee2fcce2318bba380361c4621e8bff525f2ca",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/technical_directories_not_scientific_budget.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/technical_directories_not_scientific_budget.csv",
+      "sha256": "70f1ddff750bddfb0f6d9ee58a829624087a67532c9caf669f7017fc74c85c1b",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/priority_tails_comparison_long.csv",
+      "repo_source": null,
+      "sha256": "7ac691096bbda52ac7168cdff3f20c33560beae7295dc5d0b8c21ebffc088507",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/priority_score_dispersion.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/priority_score_dispersion.csv",
+      "sha256": "934df93fb51eaa4850a0163e0ae8aa468d40a81292af3de51be6d975495e26d1",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/metrics_all.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/metrics_all.csv",
+      "sha256": "2ff6142ca588683f1d4be050dbfc9d84d7344fbe0dc61516f12bf7a0742ac4bd",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/inputs_read_hashes.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/inputs_read_hashes.csv",
+      "sha256": "727ff64ea079d393d0307ccea2ac1da543df1fccd0e25e881bc88bbc032a169d",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "tables/external_priority_comparisons.csv",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/external_priority_comparisons.csv",
+      "sha256": "37586535bb1128deb22f07ee12ba0ef565d42994e1f77ffb7b5b84cbade95047",
+      "role": "Table regenerated/copied from v1 + new saved-raw analysis, see SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "metadata/SOURCE_INPUTS.json",
+      "repo_source": null,
+      "sha256": "92caaba0c6ea2a44b4c3115b1550e46f6e095018f1e5db86452fd6df80f6669b",
+      "role": "New analysis provenance; no inference",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "metadata/RETRAINED_FROZEN_PROVENANCE.json",
+      "repo_source": null,
+      "sha256": "f368db707cd9f6b4d6edc56f360cab4fa74438a24e7af6c04fa16739e1140ae6",
+      "role": "New analysis provenance; no inference",
+      "derivation": "scripts/generate_additional_tables.py",
+      "source_manifest": "metadata/SOURCE_INPUTS.json"
+    },
+    {
+      "bundle_path": "metadata/V1_INVENTORY_MANIFEST.json",
+      "repo_source": "results_summary/evidence_inventory_20261203_v1/INVENTORY_MANIFEST.json",
+      "sha256": "1da2a122781305351dfa6d54a79d3de141ca9f80475b069bde0ad3108a5dec9a",
+      "role": "Unchanged preceding inventory version"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/RAW_AUDIT.json",
+      "repo_source": "results_summary/report_review_20261202/RAW_AUDIT.json",
+      "sha256": "c6b23b62f47490a7cf85b66255fda6f212528eee6bf558cb3c7125d704dab3b6",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/WIDTH7_BEHAVIOR.json",
+      "repo_source": "results_summary/report_review_20261202/WIDTH7_BEHAVIOR.json",
+      "sha256": "7de0babe5e351e4389793f4085917e82a5bb80d37bf29f260cfdfa86be110090",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/CHECKPOINT_TENSOR_AUDIT.json",
+      "repo_source": "results_summary/report_review_20261202/CHECKPOINT_TENSOR_AUDIT.json",
+      "sha256": "2019257b689d208de75de3cbcd248cba9849c11bf299cdbe7bcda2730131f612",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/CHECKPOINT_TENSOR_DIMENSIONS.csv",
+      "repo_source": "results_summary/report_review_20261202/CHECKPOINT_TENSOR_DIMENSIONS.csv",
+      "sha256": "49edbd11e1a224c7c50338ef68bf6c297edfdd6b6aa76c7f61bbaef1ce5f87eb",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/REDUCED_RAW_AUDIT.json",
+      "repo_source": "results_summary/report_review_20261202/REDUCED_RAW_AUDIT.json",
+      "sha256": "f91a97d4ec8c9357b1ecfbe1ed28f139c38aa100c026bac153174ff69e4df57e",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/ARBITER_DIAGNOSTIC.json",
+      "repo_source": "results_summary/report_review_20261202/ARBITER_DIAGNOSTIC.json",
+      "sha256": "55c6e873893bc62a9d1883ef9b8ed24bbf79130bdfbb18a2963397ab703c29cf",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/ARBITER_DIAGNOSTIC_PROTOCOL.json",
+      "repo_source": "results_summary/report_review_20261202/ARBITER_DIAGNOSTIC_PROTOCOL.json",
+      "sha256": "31f3b454ac838af8f21c76ee7f72976cb4f4577f056f25c926d2b019f73ca026",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/DEMO_STATISTICS_OVERLAY.json",
+      "repo_source": "results_summary/report_review_20261202/DEMO_STATISTICS_OVERLAY.json",
+      "sha256": "9504dedefb2f57e1cde04ee6c1725ec26811a52271230df1a77de08c97b4d9ca",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/HOLM_CORRECTION_IMPACT.json",
+      "repo_source": "results_summary/report_review_20261202/HOLM_CORRECTION_IMPACT.json",
+      "sha256": "5632458e1f623f74847830aa0aa23cc3fb1a8da37bbeccff005c4c7d0b5a758e",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/REPORT_CHECK.json",
+      "repo_source": "results_summary/report_review_20261202/REPORT_CHECK.json",
+      "sha256": "5e4dd6cd3a35cf97dc0c2340fe730e34daa6ae304bc8c4e5f467ae9470d9d4a0",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/RENDER_REVIEW.json",
+      "repo_source": "results_summary/report_review_20261202/RENDER_REVIEW.json",
+      "sha256": "dc7167fe20eecdad0344816405567c5c9a41308e372207b1da16491d49f1b756",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/prior_audit/REPORT_SHA256SUMS",
+      "repo_source": "results_summary/report_review_20261202/REPORT_SHA256SUMS",
+      "sha256": "ae4977ea0a9bfb28335446cce985486f87cb69ee3bd2aaa60ac3dbcb1410adfb",
+      "role": "Existing audit evidence, not rerun inference/render"
+    },
+    {
+      "bundle_path": "metadata/environment/requirements.txt",
+      "repo_source": "requirements.txt",
+      "sha256": "9c5a560af62c1c0d93940a368c5b0d875e4fc22c216319bd1ab437323ac76fb9",
+      "role": "Declared dependency versions"
+    },
+    {
+      "bundle_path": "metadata/environment/requirements-report.txt",
+      "repo_source": "requirements-report.txt",
+      "sha256": "1cc7e9dfbbde10eb8537b78dd6ce02578db3abb21dc776e4066696f67feeba3e",
+      "role": "Declared dependency versions"
+    },
+    {
+      "bundle_path": "metadata/environment/requirements-rebuild.txt",
+      "repo_source": "requirements-rebuild.txt",
+      "sha256": "325c69b9ddfc25bd66e5422506449a6c1a535f5d4292ca5e8fec030c3d6c81db",
+      "role": "Declared dependency versions"
+    },
+    {
+      "bundle_path": "metadata/protocols/PRIMARY_PROTOCOL.json",
+      "repo_source": "results/rebuild_20261123_mqt_v3/PROTOCOL.json",
+      "sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/PRIMARY_FINAL_LOCK.json",
+      "repo_source": "results/rebuild_20261123_mqt_v3/FINAL_LOCK.json",
+      "sha256": "57ab34169aa3450e40e5aa0331d3747d46c0ede94dcffd4898d8b990d8d59a04",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/BUDGET_SELECTION.json",
+      "repo_source": "results/rebuild_20261123_mqt_v3/BUDGET_SELECTION.json",
+      "sha256": "9224280d576bad4e749da4ea289d6248d090b85e39a7fdf14dca3682f93e3380",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/MODEL_SELECTION.json",
+      "repo_source": "results/rebuild_20261123_mqt_v3/MODEL_SELECTION.json",
+      "sha256": "6829eaeff007d066d1fef42c3fc5d37c614a23a525a85bfdbdcb77749ef9c571",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/AUX_PROTOCOL.json",
+      "repo_source": "results/rebuild_20261123_mqt_aux_v3/AUX_PROTOCOL.json",
+      "sha256": "27cd263e878e187b92f51ede1c149d7ef521aa09a1fde8ef56ab8a1d72f88e72",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/AUX_LOCK.json",
+      "repo_source": "results/rebuild_20261123_mqt_aux_v3/AUX_LOCK.json",
+      "sha256": "89b8587fd5f4bd093ee26de91879fe8fe24aea5fe7a3a62a28111adbac5c3929",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/EXTERNAL_PROTOCOL.json",
+      "repo_source": "results/rebuild_20261123_external_mqt_v2/PROTOCOL.json",
+      "sha256": "008259702ca01ff3136605cbf762b12fd1c33a752f17f188b85a5feb2bb2e12b",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/EXTERNAL_CORPUS_MANIFEST.json",
+      "repo_source": "results/rebuild_20261123_external_mqt_v2/corpus/MANIFEST.json",
+      "sha256": "8d90c575b933b403cf08bc1282c391ebcedf37661c9fa25052dd794ccdc41edb",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/AER360_PROTOCOL.json",
+      "repo_source": "results/official/quantum_validation_repaired/repair_protocol.json",
+      "sha256": "39cf7c8c04b514a3229dbed00b5c4e2454de92581be0f101cefe0683b8b33615",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/AER72_PROTOCOL.json",
+      "repo_source": "results/post_submission_20261113_054813/quantum/protocol.json",
+      "sha256": "5f20d6b91327322c714431b36ae938a2570ac28d3432afa5ae0de4c5de283b2f",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/AER36_PROTOCOL.json",
+      "repo_source": "results/rebuild_mqt_aer_probe_20261123/PROTOCOL.json",
+      "sha256": "6a26be0f1b3be756554859b8b00bfa2b8a815afc424fe8e3f66a73d4150ea82b",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/EXTENSION_PROTOCOL.json",
+      "repo_source": "results/extensions_20261201_reduced_study_v1/PROTOCOL.json",
+      "sha256": "4cd62d6b00337a2f6dd1b4e5e0fcc3329b537403356fc685a58a9fac42372813",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/EXTENSION_BASELINE_SELECTION.json",
+      "repo_source": "results/extensions_20261201_reduced_study_v1/BASELINE_SELECTION.json",
+      "sha256": "1d04dda1e8c98590e1e3ed8d88b6f655ee028b7b0fbcabf6ba900e530ae9ba30",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/protocols/CALIBRATION.json",
+      "repo_source": "data/calibration.json",
+      "sha256": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+      "role": "Historical immutable metadata copy; no raw/checkpoints"
+    },
+    {
+      "bundle_path": "metadata/source_reference/rebuild/variants.py",
+      "repo_source": "rebuild/variants.py",
+      "sha256": "e88f3564fdb5145d81333fee3e11c36aa22d497b027b83585a890a10a9c16436",
+      "role": "Code reference only. Do not execute audits with historical output destinations."
+    },
+    {
+      "bundle_path": "metadata/source_reference/rebuild/research_environment.py",
+      "repo_source": "rebuild/research_environment.py",
+      "sha256": "f56645d032be1e484099e51603b955ad85383c81b6289945f49c9b3a895071b3",
+      "role": "Code reference only. Do not execute audits with historical output destinations."
+    },
+    {
+      "bundle_path": "metadata/source_reference/rebuild/factory.py",
+      "repo_source": "rebuild/factory.py",
+      "sha256": "f7ffec30213e98e0e303c3a33f8b6d8fe831931b848e122460125f426b55be70",
+      "role": "Code reference only. Do not execute audits with historical output destinations."
+    },
+    {
+      "bundle_path": "metadata/source_reference/src/env.py",
+      "repo_source": "src/env.py",
+      "sha256": "1a31618fd60b1c283206bdd2df3650fc03f496870340f5b00ca2114b7935d721",
+      "role": "Code reference only. Do not execute audits with historical output destinations."
+    },
+    {
+      "bundle_path": "metadata/source_reference/src/heuristics.py",
+      "repo_source": "src/heuristics.py",
+      "sha256": "615d61ed98156bc05a6277b26bc9607352229aa0ad6abb193eccf753b83ee3c8",
+      "role": "Code reference only. Do not execute audits with historical output destinations."
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/audit_report_raw_20261202.py",
+      "repo_source": "scripts/audit_report_raw_20261202.py",
+      "sha256": "8a3960c84406d31d06e288852f779ce1a17b8612ef2c0ccbd5ce9a7445d665ae",
+      "role": "Code reference only. Do not execute audits with historical output destinations."
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/audit_width7_behavior.py",
+      "repo_source": "scripts/audit_width7_behavior.py",
+      "sha256": "73a4b6b2edeaf1bb0f30fc5bc1bacd47eb44a3259bc9d1572539cb401fef63fa",
+      "role": "Code reference only. Do not execute audits with historical output destinations."
+    },
+    {
+      "bundle_path": "figures/validation_budget.png",
+      "repo_source": "results_summary/report_review_20261202/figures/validation_budget.png",
+      "sha256": "a4f171d8cdde9abaf5b7674229a373274f741c8761f9da5c353b29bc4c55dec6",
+      "role": "Existing grouped validation learning curve, no new plot/evaluation"
+    },
+    {
+      "bundle_path": "figures/validation_interaction.png",
+      "repo_source": "results_summary/report_review_20261202/figures/validation_interaction.png",
+      "sha256": "73c8a8ce5aea445d189a9840007db42083cbb639889df515a7e870f734bac25b",
+      "role": "Existing grouped validation learning curve, no new plot/evaluation"
+    },
+    {
+      "bundle_path": "figures/validation_nodes.png",
+      "repo_source": "results_summary/report_review_20261202/figures/validation_nodes.png",
+      "sha256": "9c87ee44abcdba87cd58c1079374f6ebf0b8af08e52c4618229130ec618c30ea",
+      "role": "Existing grouped validation learning curve, no new plot/evaluation"
+    },
+    {
+      "bundle_path": "figures/validation_rate.png",
+      "repo_source": "results_summary/report_review_20261202/figures/validation_rate.png",
+      "sha256": "8f3873b359f05181f1096a5aba5c00992f26a83c1505f1acb6a300954118662a",
+      "role": "Existing grouped validation learning curve, no new plot/evaluation"
+    },
+    {
+      "bundle_path": "figures/validation_reward.png",
+      "repo_source": "results_summary/report_review_20261202/figures/validation_reward.png",
+      "sha256": "4c92d3d0f86ebfbf55b4b915c00599cef04c4119d73eaf3464a08f7d4181bea6",
+      "role": "Existing grouped validation learning curve, no new plot/evaluation"
+    },
+    {
+      "bundle_path": "figures/validation_tasks.png",
+      "repo_source": "results_summary/report_review_20261202/figures/validation_tasks.png",
+      "sha256": "aaa50640357019e1cae7997e2f7a2541a4e8569352f1855533d3d0e994c59f3b",
+      "role": "Existing grouped validation learning curve, no new plot/evaluation"
+    },
+    {
+      "bundle_path": "figures/validation_width.png",
+      "repo_source": "results_summary/report_review_20261202/figures/validation_width.png",
+      "sha256": "08acde217cd2afc2ef98b5874cf73486204224564a17a6a59748bbe7d2a27a90",
+      "role": "Existing grouped validation learning curve, no new plot/evaluation"
+    },
+    {
+      "bundle_path": "tables/learning_curves_validation_mean_sd.csv",
+      "repo_source": "results_summary/rebuild_20261123_mqt_v3/curves/curve_mean_sd.csv",
+      "sha256": "ce32c37bf3eb683228c03f1a46866db29251bd89e63251a0ca5d0bcddd3bfe3f",
+      "role": "Existing aggregate of 630 saved validation curves"
+    },
+    {
+      "bundle_path": "scripts/export_current_tables.py",
+      "repo_source": "scripts/export_current_tables.py",
+      "sha256": "36199dd8951b1929d0b32b54d05809e19742ccf962b0460bcbce5d418ea8c7f3",
+      "role": "Current table entrypoint / guarded historical builder, no report generated"
+    },
+    {
+      "bundle_path": "scripts/build_current_report.py",
+      "repo_source": "scripts/build_current_report.py",
+      "sha256": "158b949d58ee18ac2afbd5e48ecbe034ba0614af76d7d220dce8971b499b6f99",
+      "role": "Current table entrypoint / guarded historical builder, no report generated"
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/build_report_revised_20261202.py",
+      "repo_source": "scripts/build_report_revised_20261202.py",
+      "sha256": "3f5961bc4dbd3999fddbd0dba9f4d889172904426f411712fecdf16e88ab0e38",
+      "role": "Reference source only, not a standalone execution command"
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/audit_width7_behavior.py",
+      "repo_source": "scripts/audit_width7_behavior.py",
+      "sha256": "73a4b6b2edeaf1bb0f30fc5bc1bacd47eb44a3259bc9d1572539cb401fef63fa",
+      "role": "Reference source only, not a standalone execution command"
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/quantum_state_check.py",
+      "repo_source": "scripts/quantum_state_check.py",
+      "sha256": "675ff1339e9a3726016a5f2f861b65e28edaacc5b7aea8150eb0c2196eca64af",
+      "role": "Reference source only, not a standalone execution command"
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/analyze_post_submission.py",
+      "repo_source": "scripts/analyze_post_submission.py",
+      "sha256": "f5cb410f9214f625efc9a833092e6e9cc1e7f4eb8039d35765fe8d5b3735b0d1",
+      "role": "Reference source only, not a standalone execution command"
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/repair_quantum.py",
+      "repo_source": "scripts/repair_quantum.py",
+      "sha256": "d112444a30111fc191a36f822b7aff9f0b072df4a6cbe9392d7c38857b65d010",
+      "role": "Reference source only, not a standalone execution command"
+    },
+    {
+      "bundle_path": "metadata/source_reference/scripts/rebuild_mqt_aer_probe.py",
+      "repo_source": "scripts/rebuild_mqt_aer_probe.py",
+      "sha256": "9fb85573597d838a618b6c7c1ba883c27d14df2f718bb75e7fbe240f50e773da",
+      "role": "Reference source only, not a standalone execution command"
+    }
+  ]
+}

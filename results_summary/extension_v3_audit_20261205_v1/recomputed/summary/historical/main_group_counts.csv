@@ -1,0 +1,25 @@
+case_group,algorithm,cases,higher,lower,not_rejected,not_testable,positive_practical_significant,negative_practical_significant,scope
+base,DDQN3,1,1,0,0,0,1,0,Descriptive observed cases; no score averaging across reward definitions
+base,DQN,1,1,0,0,0,1,0,Descriptive observed cases; no score averaging across reward definitions
+base,PPO,1,0,0,1,0,0,0,Descriptive observed cases; no score averaging across reward definitions
+multifactor,DDQN3,2,1,0,1,0,1,0,Descriptive observed cases; no score averaging across reward definitions
+multifactor,DQN,2,0,1,1,0,0,1,Descriptive observed cases; no score averaging across reward definitions
+multifactor,PPO,2,0,1,1,0,0,1,Descriptive observed cases; no score averaging across reward definitions
+reward_definition,DDQN3,2,2,0,0,0,2,0,Descriptive observed cases; no score averaging across reward definitions
+reward_definition,DQN,2,2,0,0,0,2,0,Descriptive observed cases; no score averaging across reward definitions
+reward_definition,PPO,2,0,0,2,0,0,0,Descriptive observed cases; no score averaging across reward definitions
+system_nodes,DDQN3,2,1,0,1,0,1,0,Descriptive observed cases; no score averaging across reward definitions
+system_nodes,DQN,2,1,0,1,0,1,0,Descriptive observed cases; no score averaging across reward definitions
+system_nodes,PPO,2,0,0,2,0,0,0,Descriptive observed cases; no score averaging across reward definitions
+system_rate,DDQN3,4,2,2,0,0,2,0,Descriptive observed cases; no score averaging across reward definitions
+system_rate,DQN,4,2,2,0,0,2,0,Descriptive observed cases; no score averaging across reward definitions
+system_rate,PPO,4,1,2,1,0,1,0,Descriptive observed cases; no score averaging across reward definitions
+system_tasks,DDQN3,4,3,0,1,0,2,0,Descriptive observed cases; no score averaging across reward definitions
+system_tasks,DQN,4,4,0,0,0,3,0,Descriptive observed cases; no score averaging across reward definitions
+system_tasks,PPO,4,1,1,2,0,1,0,Descriptive observed cases; no score averaging across reward definitions
+system_width,DDQN3,3,0,2,1,0,0,2,Descriptive observed cases; no score averaging across reward definitions
+system_width,DQN,3,0,2,1,0,0,2,Descriptive observed cases; no score averaging across reward definitions
+system_width,PPO,3,0,1,1,1,0,1,Descriptive observed cases; no score averaging across reward definitions
+training_budget,DDQN3,3,0,2,1,0,0,2,Descriptive observed cases; no score averaging across reward definitions
+training_budget,DQN,3,0,1,2,0,0,1,Descriptive observed cases; no score averaging across reward definitions
+training_budget,PPO,3,0,3,0,0,0,3,Descriptive observed cases; no score averaging across reward definitions

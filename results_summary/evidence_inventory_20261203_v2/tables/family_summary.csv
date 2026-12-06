@@ -1,0 +1,6 @@
+panel,family,higher,lower,not_rejected,not_testable,significant_positive_and_delta_ge_005,significant_negative_and_delta_le_minus005
+external,external_frozen63,32,4,26,1,32,4
+external,external_original189,182,0,4,3,182,0
+external,external_retuned63,27,12,23,1,27,12
+primary,main63,22,20,20,1,20,13
+primary,original189,181,0,5,3,181,0

@@ -1,0 +1,7 @@
+{
+  "valid_corrected_tables": true,
+  "bad_count_rejected": true,
+  "bad_placeholder_rejected": true,
+  "legacy_default_refused_without_creating_docx": true,
+  "scope": "CLI/statistical-schema tests only; no model evaluation or DOCX output"
+}

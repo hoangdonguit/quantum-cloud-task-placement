@@ -1,0 +1,9 @@
+{
+  "banks_sha256": "11ff7f5a1cc45528abaa5a391b2624bae8e426f2169e62bd2b4d4e4ebef27dd0",
+  "scope": "Frozen training-derived thresholds",
+  "train_runtime_terciles": [
+    3.73457782387002,
+    11.20296393156805
+  ],
+  "units": "simulated seconds,minimum feasible runtime"
+}

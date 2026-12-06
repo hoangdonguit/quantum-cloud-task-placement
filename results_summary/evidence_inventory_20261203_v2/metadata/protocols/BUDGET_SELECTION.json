@@ -1,0 +1,575 @@
+{
+  "pilot_rows": [
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.6032865933847811,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.6333798863467949,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6474819657675736,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.6199237813114312,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.6357862758469335,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6279378919111095,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.5854990251052572,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.6031834757680321,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6031820754839238,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.6167714953968674,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.6433158738633761,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6423278655382156,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.6298836998164449,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.6529383659035767,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6357283806443101,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.587135537931212,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.5951442375891672,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.5998570140796761,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.5964851930534131,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.624488642931097,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6468616909065058,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.6314210323195909,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.6402385874235195,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6524670297199466,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "base",
+      "score": 0.5723862911337758,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "base",
+      "score": 0.592224830538253,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "base",
+      "score": 0.6038175832021626,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4313692438234764,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4365611593257046,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.4604622213997043,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4227779239123554,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4388001340990111,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.4519190701058638,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4146117083973337,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4191814626592207,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.423972245880493,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4299431363232379,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.439296782213505,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.4494392856673772,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4327146448253358,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4386927848626668,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.4516501849530889,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4216628480593046,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4168860258002147,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.4287389791310446,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.438339335932747,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4517162763784665,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.44275201299493,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4192308461103249,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4526609007157032,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.4591124869560279,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "rate_r0.5",
+      "score": 0.4128284589348209,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "rate_r0.5",
+      "score": 0.4239157840979067,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "rate_r0.5",
+      "score": 0.4346547694055091,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.428103243453752,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.5856847864678888,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.5793835258153026,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.5887828900998681,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.5933147050083103,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.5975950551793983,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.4975570840912517,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.4460500795945215,
+      "seed": 1000
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.450161241455688,
+      "seed": 1000
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.5236914739243966,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.563434833291901,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.5645332528446777,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.5828929484653969,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.4883884174703498,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.5234074188064248,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.4561916647467983,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.4533838053458629,
+      "seed": 1001
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.5808328988039989,
+      "seed": 1001
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.4601135597722692,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.4942525482129714,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DDQN3",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.4755746757030908,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.5864268227897089,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.5500002889254085,
+      "seed": 1002
+    },
+    {
+      "algorithm": "DQN",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.5421479082939927,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 100000,
+      "case": "tasks_t600",
+      "score": 0.3551351380751221,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 300000,
+      "case": "tasks_t600",
+      "score": 0.4133234157858713,
+      "seed": 1002
+    },
+    {
+      "algorithm": "PPO",
+      "budget": 1000000,
+      "case": "tasks_t600",
+      "score": 0.5005679213477705,
+      "seed": 1002
+    }
+  ],
+  "protocol_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "rule": "Smallest common pilot budget within0.005 of every larger budget mean for each algorithm/anchor; then highest mean validation across3anchors\u00d73seeds; tie canonical candidate order; final checkpoints only",
+  "steps": 1000000,
+  "validation_only": true
+}

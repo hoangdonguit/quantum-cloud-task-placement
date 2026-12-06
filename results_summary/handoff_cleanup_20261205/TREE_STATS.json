@@ -1,0 +1,38 @@
+{
+  "before": {
+    "files": 265434,
+    "bytes": 25829690069
+  },
+  "after": {
+    "files": 223860,
+    "bytes": 22806421628
+  },
+  "removed_records_by_action": {
+    "archive": 41493,
+    "remove_cache": 107,
+    "merge": 4
+  },
+  "bytes_moved_or_cache_removed": 3051381613,
+  "paths": {
+    "docs": {
+      "before": {
+        "files": 36,
+        "bytes": 22236445
+      },
+      "after": {
+        "files": 37,
+        "bytes": 22271676
+      }
+    },
+    "data": {
+      "before": {
+        "files": 6,
+        "bytes": 17621545
+      },
+      "after": {
+        "files": 6,
+        "bytes": 17621545
+      }
+    }
+  }
+}

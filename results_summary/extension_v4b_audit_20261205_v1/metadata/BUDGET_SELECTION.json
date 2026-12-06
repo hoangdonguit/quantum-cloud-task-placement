@@ -1,0 +1,5 @@
+{
+  "criterion": "Fixed resource-selected common budget, no checkpoint selection using scores",
+  "selected": 500096,
+  "selection_split": "fixed_before_training"
+}

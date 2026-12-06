@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "browser": "Firefox",
+  "headless": false,
+  "profile": "isolated campaign profile, not user profile",
+  "source": "file:// offline HTML",
+  "cases": 3,
+  "traces": 21,
+  "case_and_policy_switch": true,
+  "play_pause": true,
+  "prev_next": true,
+  "range_input_dispatch": true,
+  "extension_and_aer_tables": true,
+  "screenshots": [
+    "demo_top.png",
+    "demo_extensions.png",
+    "demo_aer.png"
+  ],
+  "scope": "Real browser functional automation and captured screenshots; no science inference or visual PDF review"
+}

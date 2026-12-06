@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "source_clone": "/tmp/nt409_source_clone_20261206_7vibkst3/repo",
+  "method": "Actual clean clone of HEAD then overlay proposed uncommitted source changes; no staging/commit in either tree",
+  "raw_weights_present": false,
+  "old_large_moved_files_csv_present": false,
+  "tracked_report_archive_index_present": true,
+  "restore_prefix_map_present": true,
+  "source_links_demo_and_numeric_check_passed": true,
+  "environment": "Existing nt409-v2, not fresh install",
+  "candidate_files": 631,
+  "archive_restore_from_clone_files": 35,
+  "offline_render_from_clone_passed": true
+}

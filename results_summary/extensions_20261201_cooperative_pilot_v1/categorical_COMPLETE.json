@@ -1,0 +1,8 @@
+{
+  "scope": "Engineering pilot; one seed; no efficacy or independent confirmation",
+  "steps": 2048,
+  "train_fallbacks": 0,
+  "train_waits": 0,
+  "updates": 64,
+  "validation_sha256": "5f2ffb19cd342f8fd8c1883d0a356b707b93d81582a574a6032d7f35219b8ad0"
+}

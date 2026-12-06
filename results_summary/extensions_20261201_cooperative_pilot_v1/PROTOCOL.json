@@ -1,0 +1,70 @@
+{
+  "actor_modes": [
+    "local_bids",
+    "global_bids",
+    "categorical"
+  ],
+  "arbiter": "uniform feasible offering nodes; uniform feasible fallback; deterministic eval lowest node ID",
+  "budget": 2048,
+  "config": {
+    "arrival_mode": "poisson",
+    "arrival_rate": 0.5,
+    "beta": 1.0,
+    "data_protocol": "circuit",
+    "fail_penalty": 1.0,
+    "mask_infeasible": true,
+    "max_resched": 5,
+    "max_width": 27,
+    "n_tasks": 60,
+    "node_mods": {},
+    "node_names": [
+      "washington",
+      "kolkata",
+      "hanoi",
+      "perth",
+      "lagos"
+    ],
+    "observation_version": "compact58-v1",
+    "queue_capacity": 600,
+    "resched_delay": 1.0,
+    "reward_mode": "log1p",
+    "shots": 1024,
+    "t_max": 120.0
+  },
+  "discipline": "fifo",
+  "downtime": {},
+  "entropy_coefficient": 0.01,
+  "gamma": 1.0,
+  "gradient_norm": 0.5,
+  "information": "local actor: global4+own node; global actor/critic: full observation; shared actor parameters; central arbitration required",
+  "learning_rate": 0.0003,
+  "parent_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "rollout": 32,
+  "scope": "Engineering pilot; one seed; no efficacy or independent confirmation",
+  "seed": 4100,
+  "selection": "none; fixed budget and hyperparameters; same transitions and optimizer updates, not equal parameter counts or joint-action dimensions",
+  "sources": {
+    "extensions/cooperative.py": "ee7477c2c474324ce64d4edfea619ad10365ad766d7cf285b16121c0f2b36ad7",
+    "extensions/event_queue.py": "b70980eefe6213c85d174f1fe5979a01dc762cf8d0334621a380b17f4fa25144",
+    "extensions/gym_env.py": "82c89ac368110a819df93aba452d5a967baa8b68682f9564241d263e81b71f26",
+    "extensions/online.py": "b285c5ec5c71071ef7c14aae0d733b9be13262edf22723f5d28d214bc8e103c0",
+    "scripts/extension_cooperative_pilot.py": "2d80ed6205e0f792bb87c3fcad36ef507496dc5df397db27441409c42494171e",
+    "scripts/extension_reduced_pilot.py": "ebadeafb5c27086efea607958995b0e022333ea2f9ae161d398f8ba7ae44eb0a"
+  },
+  "train_seeds": [
+    72000,
+    72001,
+    72002,
+    72003,
+    72004,
+    72005,
+    72006,
+    72007
+  ],
+  "validation_seeds": [
+    82000,
+    82001,
+    82002
+  ],
+  "value_coefficient": 0.5
+}

@@ -1,0 +1,9 @@
+{
+  "models": 630,
+  "all_actual_input_tensors_match_compact58": true,
+  "all_saved_hyperparameters_match_active_job_config_and_validation_selection": true,
+  "ppo_saved_timesteps_match_job_budget": 210,
+  "scope": "All actual first-layer input tensors, saved hyperparameters, active job config/validation selection and model hashes. PPO saved timesteps checked; DQN step count remains STATUS evidence. No full model instantiation or inference.",
+  "script_sha256": "0cd540070a21277fae1b290d537e15645324ea37cbb329cfa4c991c091fdbfe4",
+  "lock_sha256": "57ab34169aa3450e40e5aa0331d3747d46c0ede94dcffd4898d8b990d8d59a04"
+}

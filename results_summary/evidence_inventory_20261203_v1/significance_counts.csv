@@ -1,0 +1,16 @@
+panel,family,algorithm,higher,lower,not_rejected,not_testable,significant_positive_and_delta_ge_005,significant_negative_and_delta_le_minus005
+external,external_frozen63,DDQN3,13,1,7,0,13,1
+external,external_frozen63,DQN,13,2,6,0,13,2
+external,external_frozen63,PPO,6,1,13,1,6,1
+external,external_original189,DDQN3,61,0,2,0,61,0
+external,external_original189,DQN,62,0,1,0,62,0
+external,external_original189,PPO,59,0,1,3,59,0
+external,external_retuned63,DDQN3,11,3,7,0,11,3
+external,external_retuned63,DQN,11,4,6,0,11,4
+external,external_retuned63,PPO,5,5,10,1,5,5
+primary,main63,DDQN3,10,6,5,0,9,4
+primary,main63,DQN,10,6,5,0,9,4
+primary,main63,PPO,2,8,10,1,2,5
+primary,original189,DDQN3,62,0,1,0,62,0
+primary,original189,DQN,62,0,1,0,62,0
+primary,original189,PPO,57,0,3,3,57,0

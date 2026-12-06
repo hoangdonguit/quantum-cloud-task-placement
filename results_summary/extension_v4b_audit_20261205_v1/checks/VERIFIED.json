@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "trajectories": 60,
+  "milestone_model_checks": 180,
+  "fixed_budget": 500096,
+  "total_training_steps": 30005760,
+  "evaluation_files": 86,
+  "raw_rows": 113000,
+  "elapsed_seconds": 13928.030365467072,
+  "scope": "SHA plus deserialized checkpoint tensor/optimizer/step checks; exact raw grids, pairing fingerprints, selection on validation and metric bounds. No new inference/training/Aer."
+}

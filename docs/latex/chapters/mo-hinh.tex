@@ -1,0 +1,133 @@
+\reportmainsection{2. Mô hình phân bổ và chỉ số đánh giá}
+
+\reportsubsection{2.1. Quyết định chọn nút}
+
+Một tác vụ gồm mạch lượng tử và số lượt thực thi (shots). Bộ tác vụ (workload) gồm các tác vụ và thời điểm đến dùng trong một phiên đánh giá. Tại mỗi quyết định, tác nhân quan sát đặc trưng tác vụ, các nút và tiến độ phiên rồi chọn một nút thực thi. Mặt nạ hành động loại các nút không đủ qubit khi chọn hành động và khi tính mục tiêu học. Mỗi nút của môi trường chính phục vụ một tác vụ tại một thời điểm theo thứ tự đến trước, phục vụ trước (FIFO).
+
+\begin{figure}[H]
+\centering\captionstyle{\centering}
+\includegraphics[width=0.976\linewidth]{graphics/system.png}
+\caption{Luồng quyết định của bộ lập lịch QCloudSim}\label{fig:system}
+\end{figure}
+
+Quan sát compact58 có dạng 5 + 10M + 3, với M là số nút. Năm đặc trưng tác vụ gồm độ rộng, độ sâu gốc, số cổng CX theo lớp 127 qubit, số shots và số lần thử lại. Mỗi nút cung cấp mười đặc trưng gồm khả thi, số qubit, CLOPS, lỗi hai qubit, lỗi đọc, T2, thời gian chờ, số tác vụ chưa hoàn thành q, thời gian thực thi ước lượng và chất lượng tương đối. Đại lượng q tính cả tác vụ đang chạy và đang chờ. Ba đặc trưng cuối theo dõi tiến độ, số tác vụ còn lại chuẩn hóa theo sức chứa hàng đợi 600 và giá trị log1p của độ trễ điều phối hiện tại. Quan sát có 38, 58 hoặc 108 chiều tương ứng với 3, 5 hoặc 10 nút.
+
+\begin{equation}
+b_i=\max(a_i+d_i,u_j),\qquad f_i=b_i+e_{ij}
+\label{eq:1}
+\end{equation}
+
+Trong (1), i là tác vụ và j là nút được chọn. Các biến a\textsubscript{i}, d\textsubscript{i} và u\textsubscript{j} lần lượt là thời điểm đến gốc, độ trễ điều phối tích lũy và thời điểm nút rảnh. Biến b\textsubscript{i} là thời điểm bắt đầu, f\textsubscript{i} là thời điểm kết thúc, e\textsubscript{ij} là thời gian thực thi. Đơn vị là giây mô phỏng. Công thức (1) biểu diễn quy tắc FIFO triển khai trong QCloudSim [10].
+
+\begin{equation}
+W_i=b_i-a_i,\qquad T_i=f_i-a_i=W_i+e_{ij}
+\label{eq:2}
+\end{equation}
+
+Trong (2), W\textsubscript{i} là thời gian chờ từ lúc tác vụ đến đến lúc bắt đầu. T\textsubscript{i} là thời gian hoàn thành tính từ lúc tác vụ đến. Phép phân rã thời gian chờ và thực thi dựa trên công thức (1) trong phần “Problem Formulation” của bài báo DRLQ [2].
+
+Khi một chính sách chọn nút thiếu qubit, môi trường ghi một lần thử lại (retry), cộng hình phạt và tăng độ trễ điều phối thêm 1 giây. Sau tối đa năm lần thử lại, QCloudSim sử dụng nút có sức chứa lớn nhất. Cơ chế này được khảo sát bằng GW-DRLQ, một luật chọn nút theo thời gian chờ có thể bỏ qua sức chứa. Các tác nhân DRL dùng mặt nạ khả thi.
+
+\reportsubsection{2.2. Dữ liệu mạch và tham số nút}
+
+Hai tệp QSimPy cung cấp đặc trưng các mạch MQT Bench đã biên dịch theo lớp 7, 16, 27 và 127 qubit [1, 12]. Nhóm chia theo cặp họ mạch - độ rộng. Tập huấn luyện có 45.236 bản ghi thuộc 444 nhóm. Tập thẩm định có 7.334 bản ghi thuộc 72 nhóm. Tập đánh giá ngoài huấn luyện có 7.430 bản ghi thuộc 72 nhóm khác. Các workload lấy mẫu từ các nhóm đã phân chia. Bộ đánh giá lịch sử từng được sử dụng trong quá trình phát triển, nên kết quả chính được trình bày theo thiết kế hồi cứu trên nhóm mạch giữ ngoài huấn luyện.
+
+Kịch bản Base dùng năm nút Washington, Kolkata, Hanoi, Perth và Lagos. Mỗi phiên gồm 60 tác vụ, với tốc độ đến Poisson 0,2 tác vụ/giây, độ rộng tối đa 27 qubit và 1.024 shots mỗi tác vụ. Các kịch bản thay đổi độ rộng, số nút, độ dài phiên, cường độ đến, ngân sách hoặc hàm mục tiêu theo Phụ lục A.
+
+\begin{equation}
+e_{ij}=\frac{D_{ij}S_i}{v_j},\qquad v_j=19{,}95\,C_j
+\label{eq:3}
+\end{equation}
+
+Trong (3), D\textsubscript{ij} là độ sâu mạch đã biên dịch theo lớp của nút j và S\textsubscript{i} là số shots. Đại lượng v\textsubscript{j} là thông lượng lớp độ sâu một trên giây mô hình (D1CPS). C\textsubscript{j} là CLOPS (Circuit Layer Operations Per Second), chỉ số thông lượng lớp mạch từ quy trình chuẩn [11]. Dạng thời gian thực thi xuất phát từ công thức (2) trong phần “Problem Formulation” của DRLQ [2]. Hệ số 19,95 được kế thừa từ mã IBMQNode của QSimPy tại commit nêu trong [12]. Giá trị thời gian trong báo cáo được tính theo mô hình này.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.280000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.130000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.120000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.280000\linewidth-2\tabcolsep\relax}}
+\caption{Thông số trong bản chụp mười nút lượng tử}\label{tab:nodes}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Nút} & \reporttablehead{Qubit} & \reporttablehead{QV} & \reporttablehead{CLOPS} & \reporttablehead{D1CPS} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Nút} & \reporttablehead{Qubit} & \reporttablehead{QV} & \reporttablehead{CLOPS} & \reporttablehead{D1CPS} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+sherbrooke & 127 & 32 & 904 & 18034,8 \\
+\rowcolor{ReportStripe} washington & 127 & 64 & 850 & 16957,5 \\
+kolkata & 27 & 128 & 2000 & 39900,0 \\
+\rowcolor{ReportStripe} mumbai & 27 & 128 & 1800 & 35910,0 \\
+cairo & 27 & 64 & 2400 & 47880,0 \\
+\rowcolor{ReportStripe} hanoi & 27 & 64 & 2300 & 45885,0 \\
+guadalupe & 16 & 32 & 2400 & 47880,0 \\
+\rowcolor{ReportStripe} perth & 7 & 32 & 2900 & 57855,0 \\
+lagos & 7 & 32 & 2700 & 53865,0 \\
+\rowcolor{ReportStripe} nairobi & 7 & 32 & 2600 & 51870,0 \\
+\end{longtable}\endgroup
+
+Bản chụp backend giả lập ngoại tuyến cung cấp thông số qubit, lỗi cổng và lỗi đọc. Lỗi một qubit, hai qubit và đọc kết quả được tổng hợp bằng trung vị. T2 là thời gian mất kết hợp pha và được đưa vào véc-tơ quan sát. Quantum Volume (QV) được lưu để mô tả nút. Đối chiếu QCloudSim với QSimPy trên ba cấu hình kiểm thử, tổng cộng chín tác vụ có cùng thời điểm đến, thời gian phục vụ và phân bổ, cho kết quả bắt đầu, kết thúc, chờ và thực thi khớp trong sai số 10\textsuperscript{-12} [15].
+
+\reportsubsection{2.3. Proxy chất lượng và hàm phần thưởng}
+
+\begin{equation}
+\begin{aligned}
+\log F_{ij}&=N_{2,ij}\log(1-\varepsilon_{2,j})\\
+ &\quad+N_{1,ij}\log(1-\varepsilon_{1,j})+N_{m,ij}\log(1-\varepsilon_{\mathrm{ro},j})
+\end{aligned}
+\label{eq:4}
+\end{equation}
+
+Trong (4), N\textsubscript{2}, N\textsubscript{1} và N\textsubscript{m} lần lượt là số cổng hai qubit, cổng một qubit và phép đo của mạch i theo lớp nút j. Các đại lượng \(\varepsilon\)\textsubscript{2}, \(\varepsilon\)\textsubscript{1} và \(\varepsilon\)\textsubscript{ro} là lỗi trung vị tương ứng của nút. Proxy tuyệt đối F\textsubscript{ij} được tính bằng hàm mũ của log F\textsubscript{ij}. Công thức dựa trên ý tưởng tích các xác suất không lỗi trong mục “Fidelity Performance Score” của QFOR [3]. Cách tổng hợp lỗi bằng trung vị và số cổng theo lớp tài nguyên là phần nhóm điều chỉnh. F biểu diễn chất lượng ước lượng của một lượt thực thi.
+
+\begin{equation}
+f_{\mathrm{rel},ij}=\exp\!\left(\log F_{ij}-\max_{k\in\mathcal A_i}\log F_{ik}\right)
+\label{eq:5}
+\end{equation}
+
+Trong (5), tập \(\mathcal{A}\)\textsubscript{i} chứa các nút đủ sức chứa cho tác vụ i. Proxy tương đối f\_rel,ij bằng F\textsubscript{ij} chia cho F lớn nhất trong tập này. Nó nằm trong [0, 1], với 1 ứng với nút có F lớn nhất trên cùng tác vụ. Tính trong miền logarit giúp ổn định khi F nhỏ. Phép chuẩn hóa do nhóm định nghĩa để so các lựa chọn của cùng một tác vụ [10].
+
+\begin{equation}
+c(T_i)=\frac{\ln(1+T_i/t_{\max})}{\ln 2}=\log_2(1+T_i/t_{\max})
+\label{eq:6}
+\end{equation}
+
+Công thức (6) chuẩn hóa thời gian hoàn thành T\textsubscript{i} bằng t\_max = 120 giây, sau đó tính chi phí log1p theo cơ số 2. Chi phí không có đơn vị, bằng 1 khi T\textsubscript{i} bằng 120 giây và tiếp tục tăng sau mốc này. Đây là hàm chi phí do nhóm chọn. Các kịch bản Clip và Linear dùng hàm chi phí khác, nên điểm chỉ được đối chiếu giữa các chính sách có cùng mục tiêu.
+
+\begin{equation}
+r_i=f_{\mathrm{rel},ij}-\beta\,c(T_i)
+\label{eq:7}
+\end{equation}
+
+Trong (7), r\textsubscript{i} là phần thưởng của tác vụ khi phân bổ thành công. Trọng số \(\beta\) điều chỉnh chi phí thời gian, với \(\beta\) = 1 ở Base. Việc kết hợp thời gian và chất lượng lấy cảm hứng từ DRLQ và QFOR [2, 3]. Hàm log1p và trọng số là cấu hình của QCloudSim [10].
+
+\begin{equation}
+p_\kappa=p_0(1+0{,}1\kappa),\qquad J=\frac{\sum_{i=1}^{N}r_i-\sum_{\ell\in\mathcal R}p_\ell}{N}
+\label{eq:8}
+\end{equation}
+
+Trong (8), p\textsubscript{0} = 1 là mức phạt gốc. Chỉ số \(\kappa\) bắt đầu từ 0 trước khi tăng bộ đếm thử lại. Hai lần thử lại đầu chịu phạt lần lượt là 1 và 1,1. Tập \(\mathcal{R}\) chứa các lần thử lại trong phiên, p\(\ell\) là mức phạt của lần thử lại \(\ell\) và N là số tác vụ. Điểm J bằng tổng phần thưởng tác vụ trừ tổng hình phạt, chia cho N. Hình phạt tăng theo số lần thử lại và cách tổng hợp J do nhóm quy định [10].
+
+Chẳng hạn, xét tác vụ 5 qubit có hai lựa chọn. Nút A chờ 0 giây, chạy 2 giây và có f\_rel = 0,90. Nút B chờ 3 giây, chạy 1 giây và có f\_rel = 1. Với \(\beta\) = 1, hai phần thưởng lần lượt là 0,87615 và 0,95269. GreedyFlow chọn A vì thời gian hoàn thành thấp hơn. FastestNode và GreedyScore chọn B theo thời gian thực thi và phần thưởng tương ứng.
+
+\reportsubsection{2.4. Đơn vị và cấp tổng hợp}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.560000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}}
+\caption{Chỉ số đánh giá và đơn vị}\label{tab:metrics}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Chỉ số} & \reporttablehead{Định nghĩa} & \reporttablehead{Đơn vị} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Chỉ số} & \reporttablehead{Định nghĩa} & \reporttablehead{Đơn vị} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Điểm J & Tổng phần thưởng trừ hình phạt, chia số tác vụ. Cao hơn có lợi. & Không đơn vị \\
+\rowcolor{ReportStripe} Thời gian T, W, e & Hoàn thành, chờ và thực thi. Lấy trung bình theo tác vụ. & Giây mô phỏng \\
+p95 và p99 của T & Trung bình các phân vị tính riêng theo phiên. & Giây mô phỏng \\
+\rowcolor{ReportStripe} F và f\_rel & Chất lượng ước lượng tuyệt đối và tương đối. & Không đơn vị \\
+Retry & Số lần thử lại do hành động thiếu sức chứa. & Lần/phiên \\
+\rowcolor{ReportStripe} SD seed hoặc workload & Độ lệch chuẩn tại cấp tổng hợp tương ứng. & Theo chỉ số \\
+WAIT và dự phòng & Chờ khi tập nút khả thi rỗng hoặc phân xử khi thiếu tín hiệu. Dùng ở phần mở rộng. & Lần/phiên \\
+\rowcolor{ReportStripe} Fidelity Aer & Độ trung thực trạng thái hoặc phân phối đầu ra. & Không đơn vị \\
+Accuracy và regret & Tỷ lệ chọn backend tối ưu và mức mất fidelity. & \% và không đơn vị \\
+\end{longtable}\endgroup
+
+Các phân vị p95 và p99 được tính trên các tác vụ của từng phiên rồi lấy trung bình qua workload và mô hình. Hai cột độ lệch chuẩn (SD) mô tả riêng biến thiên giữa seed huấn luyện và giữa workload. Các phép so về điểm sử dụng khoảng tin cậy (CI) của chênh lệch ghép cặp. Thời gian chờ, thực thi và hoàn thành được báo bằng giây mô phỏng. Proxy F và f\_rel dùng cho lập lịch, còn độ trung thực trạng thái và độ trung thực phân phối đầu ra được đo riêng trong thí nghiệm Aer.

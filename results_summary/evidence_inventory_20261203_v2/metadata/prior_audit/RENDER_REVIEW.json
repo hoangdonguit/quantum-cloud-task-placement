@@ -1,0 +1,107 @@
+{
+  "reviewed_utc": "2026-12-02T22:44:11.269493+00:00",
+  "docx": "docs/current/NT409_Project6_bao_cao_chinh_ly_20261202.docx",
+  "docx_sha256": "ef2c44fc885f97680ceb7487aed9cb4bacd88704bf9c51898404ccb960428f13",
+  "pdf": "docs/current/NT409_Project6_bao_cao_chinh_ly_20261202.pdf",
+  "pdf_sha256": "efb7f76ddd6cef54bc33ef97c8b3561b77b84a9127a7b508e8c24fa642add5cf",
+  "pages": 62,
+  "all_pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "method": "Visual contact-sheet review of every page, supported by PDF text/TOC/bounds checks. Earlier enlarged equation reviews plus current native XML checks. Not an independent human academic approval.",
+  "toc_headings_checked": 29,
+  "native_equations": 17,
+  "science_tables": 26,
+  "table_cells_checked": 3508,
+  "page_review_images": [
+    {
+      "path": "results_summary/report_review_20261202/page_review/pages_01_12.jpg",
+      "sha256": "9efa65b8673444860256c6a9dca5f751c8bd60cde37466b7e6ec0f7b471aaaba"
+    },
+    {
+      "path": "results_summary/report_review_20261202/page_review/pages_13_24.jpg",
+      "sha256": "80c535c723d43926507249370d0d9eaeefd10e073f077a77647515af6bb09684"
+    },
+    {
+      "path": "results_summary/report_review_20261202/page_review/pages_25_36.jpg",
+      "sha256": "a245b45e0f9bf431caa1fd7c150c248924fcc3e1a387470fcd23460085cea73e"
+    },
+    {
+      "path": "results_summary/report_review_20261202/page_review/pages_37_48.jpg",
+      "sha256": "d71dabf242011fba6dcd68d9e0855cca9e3c5da7dece5efab8ca1572f761040c"
+    },
+    {
+      "path": "results_summary/report_review_20261202/page_review/pages_49_60.jpg",
+      "sha256": "1c444987054b97ee33974304418fbad9fd6b576ee2bc294177fe7e695528ac06"
+    },
+    {
+      "path": "results_summary/report_review_20261202/page_review/pages_61_62.jpg",
+      "sha256": "82bee6be22858e6e92b9c0e3fe76990daf0dbff43af1ffc7fb77e2f66f796c69"
+    }
+  ],
+  "limits": [
+    "Word or another editor may reflow pages. Re-update fields and inspect a new export after editing.",
+    "Full document XML is not byte-identical to a fresh pre-render build."
+  ]
+}

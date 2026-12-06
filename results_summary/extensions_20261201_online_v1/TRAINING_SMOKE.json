@@ -1,0 +1,38 @@
+{
+  "records": [
+    {
+      "discipline": "fifo",
+      "downtime": false,
+      "inference_decisions": 20,
+      "masked_predictions_equal": true,
+      "model_parameters_equal": true,
+      "model_sha256": "0d3a2f57a46c815a8f1912533eceac4d0bd7c3206b0c221a6249d76a5de5c9ec",
+      "optimizer_state_equal": true,
+      "train_steps": 1024,
+      "wall_seconds": 0.6073289589999149
+    },
+    {
+      "discipline": "sjf",
+      "downtime": true,
+      "inference_decisions": 24,
+      "masked_predictions_equal": true,
+      "model_parameters_equal": true,
+      "model_sha256": "424658e8597eee58d0dfe4e8dfc22a8c3e64aa59f57927805e85535bd44bfdcb",
+      "optimizer_state_equal": true,
+      "train_steps": 1024,
+      "wall_seconds": 0.6313608550003664
+    }
+  ],
+  "remaining": [
+    "Scientific real-data adapter/protocol",
+    "Exact trainer rollout/RNG resume",
+    "Multi-agent learner and counterpart",
+    "Resource pilot before long runs"
+  ],
+  "scope": "Synthetic integration only, 2x1024 steps, one CPU thread. Not efficacy or exact training resume.",
+  "source_hashes": {
+    "extensions/gym_env.py": "82c89ac368110a819df93aba452d5a967baa8b68682f9564241d263e81b71f26",
+    "extensions/online.py": "b285c5ec5c71071ef7c14aae0d733b9be13262edf22723f5d28d214bc8e103c0",
+    "scripts/extension_training_smoke.py": "b44425d8e09d9e3c928df2b9bf3d3b107c4f1c7be3e0d3c8317a98e848dbfa7c"
+  }
+}

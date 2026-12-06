@@ -1,0 +1,274 @@
+{
+  "elapsed_seconds": 7.314258854006766,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "samples": [
+    {
+      "elapsed": 0.0017256020073546097,
+      "ram_available": 20956377088,
+      "temperatures": {
+        "acpitz": [
+          43.0,
+          27.8
+        ],
+        "coretemp": [
+          56.0,
+          53.0,
+          47.0,
+          56.0,
+          50.0,
+          50.0,
+          51.0
+        ],
+        "mt7921_phy0": [
+          38.0
+        ],
+        "nvme": [
+          41.85,
+          41.85,
+          44.85,
+          33.85,
+          44.85,
+          33.85
+        ]
+      }
+    },
+    {
+      "elapsed": 1.0190872710081749,
+      "ram_available": 19935748096,
+      "temperatures": {
+        "acpitz": [
+          60.0,
+          27.8
+        ],
+        "coretemp": [
+          65.0,
+          65.0,
+          59.0,
+          63.0,
+          63.0,
+          58.0,
+          56.0
+        ],
+        "mt7921_phy0": [
+          38.0
+        ],
+        "nvme": [
+          41.85,
+          41.85,
+          44.85,
+          33.85,
+          43.85,
+          33.85
+        ]
+      }
+    },
+    {
+      "elapsed": 2.0643375829968136,
+      "ram_available": 19171897344,
+      "temperatures": {
+        "acpitz": [
+          75.0,
+          27.8
+        ],
+        "coretemp": [
+          70.0,
+          69.0,
+          63.0,
+          70.0,
+          66.0,
+          62.0,
+          64.0
+        ],
+        "mt7921_phy0": [
+          38.0
+        ],
+        "nvme": [
+          41.85,
+          41.85,
+          44.85,
+          33.85,
+          43.85,
+          33.85
+        ]
+      }
+    },
+    {
+      "elapsed": 3.0931693379970966,
+      "ram_available": 18984484864,
+      "temperatures": {
+        "acpitz": [
+          76.0,
+          27.8
+        ],
+        "coretemp": [
+          72.0,
+          69.0,
+          61.0,
+          72.0,
+          66.0,
+          62.0,
+          64.0
+        ],
+        "mt7921_phy0": [
+          38.0
+        ],
+        "nvme": [
+          41.85,
+          41.85,
+          44.85,
+          33.85,
+          43.85,
+          33.85
+        ]
+      }
+    },
+    {
+      "elapsed": 4.147264254002948,
+      "ram_available": 18984079360,
+      "temperatures": {
+        "acpitz": [
+          71.0,
+          27.8
+        ],
+        "coretemp": [
+          73.0,
+          69.0,
+          60.0,
+          73.0,
+          67.0,
+          62.0,
+          66.0
+        ],
+        "mt7921_phy0": [
+          38.0
+        ],
+        "nvme": [
+          41.85,
+          41.85,
+          44.85,
+          33.85,
+          43.85,
+          33.85
+        ]
+      }
+    },
+    {
+      "elapsed": 5.199544299000991,
+      "ram_available": 18983993344,
+      "temperatures": {
+        "acpitz": [
+          72.0,
+          27.8
+        ],
+        "coretemp": [
+          73.0,
+          70.0,
+          63.0,
+          73.0,
+          69.0,
+          63.0,
+          64.0
+        ],
+        "mt7921_phy0": [
+          38.0
+        ],
+        "nvme": [
+          41.85,
+          41.85,
+          44.85,
+          33.85,
+          43.85,
+          33.85
+        ]
+      }
+    },
+    {
+      "elapsed": 6.269165764999343,
+      "ram_available": 19215949824,
+      "temperatures": {
+        "acpitz": [
+          72.0,
+          27.8
+        ],
+        "coretemp": [
+          58.0,
+          56.0,
+          55.0,
+          58.0,
+          56.0,
+          51.0,
+          57.0
+        ],
+        "mt7921_phy0": [
+          38.0
+        ],
+        "nvme": [
+          41.85,
+          41.85,
+          45.85,
+          34.85,
+          43.85,
+          34.85
+        ]
+      }
+    }
+  ],
+  "scope": "Short resource probe,not sustained thermal or scientific-performance validation",
+  "workers": [
+    {
+      "mode": "PPO_fifo",
+      "peak_rss_bytes": 431448064,
+      "status": "completed_resource_probe",
+      "steps": 2048,
+      "threads": 1,
+      "wall_seconds": 4.542203802993754
+    },
+    {
+      "mode": "PPO_sjf",
+      "peak_rss_bytes": 431091712,
+      "status": "completed_resource_probe",
+      "steps": 2048,
+      "threads": 1,
+      "wall_seconds": 4.417915676996927
+    },
+    {
+      "mode": "PPO_downtime",
+      "peak_rss_bytes": 431951872,
+      "status": "completed_resource_probe",
+      "steps": 2048,
+      "threads": 1,
+      "wall_seconds": 4.486178372986615
+    },
+    {
+      "mode": "local_bids",
+      "peak_rss_bytes": 428380160,
+      "status": "completed_resource_probe",
+      "steps": 2048,
+      "threads": 1,
+      "wall_seconds": 4.169324632995995
+    },
+    {
+      "mode": "global_bids",
+      "peak_rss_bytes": 427302912,
+      "status": "completed_resource_probe",
+      "steps": 2048,
+      "threads": 1,
+      "wall_seconds": 4.475893720999011
+    },
+    {
+      "mode": "categorical",
+      "peak_rss_bytes": 427896832,
+      "status": "completed_resource_probe",
+      "steps": 2048,
+      "threads": 1,
+      "wall_seconds": 4.536625562002882
+    }
+  ]
+}

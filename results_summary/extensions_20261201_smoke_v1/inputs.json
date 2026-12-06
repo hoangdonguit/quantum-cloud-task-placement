@@ -1,0 +1,1277 @@
+[
+  {
+    "assigned_tasks": [
+      {
+        "arrival": 7.989647082954503,
+        "duration": 8.167898005884275,
+        "identity": 0,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 13.920348779177367,
+        "duration": 16.69286259126076,
+        "identity": 1,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 20.60034847827626,
+        "duration": 11.26991391522284,
+        "identity": 2,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 38.671284666734664,
+        "duration": 0.9380693112090571,
+        "identity": 3,
+        "node": 3,
+        "quality": 0.8728122795742065
+      },
+      {
+        "arrival": 40.04922952256318,
+        "duration": 16.31347935055029,
+        "identity": 4,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 40.52365316318267,
+        "duration": 1.5398496240601505,
+        "identity": 5,
+        "node": 3,
+        "quality": 0.7905923902275558
+      },
+      {
+        "arrival": 42.58427367319199,
+        "duration": 0.5355998692383132,
+        "identity": 6,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 43.295919220730255,
+        "duration": 0.7610751015469709,
+        "identity": 7,
+        "node": 3,
+        "quality": 0.9083716448303704
+      },
+      {
+        "arrival": 52.37356320304357,
+        "duration": 0.23009247256071214,
+        "identity": 8,
+        "node": 3,
+        "quality": 0.9555563261494618
+      },
+      {
+        "arrival": 54.38248297604973,
+        "duration": 22.47287784679089,
+        "identity": 9,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 58.20555325090044,
+        "duration": 9.841647597254005,
+        "identity": 10,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 60.073045598454534,
+        "duration": 4.552598888525662,
+        "identity": 11,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 68.38185112734021,
+        "duration": 0.9380693112090571,
+        "identity": 12,
+        "node": 3,
+        "quality": 0.8728122795742065
+      },
+      {
+        "arrival": 72.56127069601568,
+        "duration": 19.995728451563693,
+        "identity": 13,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 76.24376340734976,
+        "duration": 18.857578729432277,
+        "identity": 14,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 81.0557190702062,
+        "duration": 7.9447313937016455,
+        "identity": 15,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 84.73669420641063,
+        "duration": 19.995728451563693,
+        "identity": 16,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 90.8761502678191,
+        "duration": 1.840739780485697,
+        "identity": 17,
+        "node": 3,
+        "quality": 0.7265956611909695
+      },
+      {
+        "arrival": 106.07770021056794,
+        "duration": 24.81612727470851,
+        "identity": 18,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 111.28756598244269,
+        "duration": 16.31347935055029,
+        "identity": 19,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 113.05453006850483,
+        "duration": 0.141595367729669,
+        "identity": 20,
+        "node": 3,
+        "quality": 0.9013478995087363
+      },
+      {
+        "arrival": 113.71801049070616,
+        "duration": 3.646080719038977,
+        "identity": 21,
+        "node": 3,
+        "quality": 0.6404753847579074
+      },
+      {
+        "arrival": 119.34078982872495,
+        "duration": 19.995728451563693,
+        "identity": 22,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 119.48961193794223,
+        "duration": 8.167898005884275,
+        "identity": 23,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 120.42891541149028,
+        "duration": 0.9380693112090571,
+        "identity": 24,
+        "node": 3,
+        "quality": 0.8728122795742065
+      },
+      {
+        "arrival": 134.33107292358702,
+        "duration": 3.325182521521194,
+        "identity": 25,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 135.2705138790281,
+        "duration": 0.12389594676346037,
+        "identity": 26,
+        "node": 3,
+        "quality": 0.9784752545883735
+      },
+      {
+        "arrival": 140.1290411107302,
+        "duration": 3.646080719038977,
+        "identity": 27,
+        "node": 3,
+        "quality": 0.6404753847579074
+      },
+      {
+        "arrival": 142.29438608989818,
+        "duration": 16.31347935055029,
+        "identity": 28,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 154.682367315145,
+        "duration": 3.548349133703825,
+        "identity": 29,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 168.29514626973832,
+        "duration": 0.2677999346191566,
+        "identity": 30,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 169.70924975500535,
+        "duration": 22.47287784679089,
+        "identity": 31,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 182.98986133612718,
+        "duration": 22.071177944862157,
+        "identity": 32,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 187.04147003668237,
+        "duration": 4.552598888525662,
+        "identity": 33,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 204.45716331569864,
+        "duration": 0.2677999346191566,
+        "identity": 34,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 205.1114219376477,
+        "duration": 4.552598888525662,
+        "identity": 35,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 212.27257458648967,
+        "duration": 0.12389594676346037,
+        "identity": 36,
+        "node": 3,
+        "quality": 0.9784752545883735
+      },
+      {
+        "arrival": 215.25189711430167,
+        "duration": 0.23009247256071214,
+        "identity": 37,
+        "node": 3,
+        "quality": 0.9555563261494618
+      },
+      {
+        "arrival": 219.67712932372666,
+        "duration": 24.81612727470851,
+        "identity": 38,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 221.00564081536564,
+        "duration": 57.376135992154296,
+        "identity": 39,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 246.52494535272584,
+        "duration": 0.6025498528931024,
+        "identity": 40,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 256.9996671513879,
+        "duration": 22.47287784679089,
+        "identity": 41,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 259.4143005628248,
+        "duration": 1.840739780485697,
+        "identity": 42,
+        "node": 3,
+        "quality": 0.7265956611909695
+      },
+      {
+        "arrival": 265.9651035968644,
+        "duration": 22.47287784679089,
+        "identity": 43,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 268.81068156378615,
+        "duration": 9.841647597254005,
+        "identity": 44,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 270.8296857828659,
+        "duration": 9.841647597254005,
+        "identity": 45,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 277.5650174278784,
+        "duration": 7.9447313937016455,
+        "identity": 46,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 283.31098544325897,
+        "duration": 11.26991391522284,
+        "identity": 47,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 284.4768363716754,
+        "duration": 0.6902774176821364,
+        "identity": 48,
+        "node": 3,
+        "quality": 0.9183248494014292
+      },
+      {
+        "arrival": 285.90607917827873,
+        "duration": 2.4548327340089355,
+        "identity": 49,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 287.289747645572,
+        "duration": 0.23009247256071214,
+        "identity": 50,
+        "node": 3,
+        "quality": 0.9555563261494618
+      },
+      {
+        "arrival": 288.24965628738045,
+        "duration": 57.376135992154296,
+        "identity": 51,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 289.78335990761593,
+        "duration": 22.47287784679089,
+        "identity": 52,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 296.5129637004228,
+        "duration": 24.81612727470851,
+        "identity": 53,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 298.0249009466667,
+        "duration": 0.12389594676346037,
+        "identity": 54,
+        "node": 3,
+        "quality": 0.9784752545883735
+      },
+      {
+        "arrival": 299.65884581169297,
+        "duration": 16.31347935055029,
+        "identity": 55,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 302.3514477716657,
+        "duration": 12.921346845374305,
+        "identity": 56,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 302.5808800271679,
+        "duration": 24.81612727470851,
+        "identity": 57,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 303.5155088938087,
+        "duration": 18.857578729432277,
+        "identity": 58,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 311.03349563862804,
+        "duration": 12.564280265882097,
+        "identity": 59,
+        "node": 2,
+        "quality": 1.0
+      }
+    ],
+    "seed": 60000
+  },
+  {
+    "assigned_tasks": [
+      {
+        "arrival": 3.223415207051235,
+        "duration": 0.40708668222279837,
+        "identity": 0,
+        "node": 3,
+        "quality": 0.9293581024419725
+      },
+      {
+        "arrival": 4.761583361792798,
+        "duration": 22.47287784679089,
+        "identity": 1,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 14.281828201113289,
+        "duration": 4.552598888525662,
+        "identity": 2,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 17.86082282517485,
+        "duration": 11.26991391522284,
+        "identity": 3,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 18.529991378489534,
+        "duration": 0.9380693112090571,
+        "identity": 4,
+        "node": 3,
+        "quality": 0.8728122795742065
+      },
+      {
+        "arrival": 22.14690383363948,
+        "duration": 4.552598888525662,
+        "identity": 5,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 32.85875447251473,
+        "duration": 18.857578729432277,
+        "identity": 6,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 39.69996982596358,
+        "duration": 0.141595367729669,
+        "identity": 7,
+        "node": 3,
+        "quality": 0.9013478995087363
+      },
+      {
+        "arrival": 52.58228729172577,
+        "duration": 0.3008901564255466,
+        "identity": 8,
+        "node": 3,
+        "quality": 0.954739556382015
+      },
+      {
+        "arrival": 72.48816082272586,
+        "duration": 1.5398496240601505,
+        "identity": 9,
+        "node": 3,
+        "quality": 0.7905923902275558
+      },
+      {
+        "arrival": 72.57350554764828,
+        "duration": 0.40708668222279837,
+        "identity": 10,
+        "node": 3,
+        "quality": 0.9293581024419725
+      },
+      {
+        "arrival": 81.31145903281855,
+        "duration": 2.4548327340089355,
+        "identity": 11,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 90.83504001572244,
+        "duration": 11.26991391522284,
+        "identity": 12,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 91.13955986349595,
+        "duration": 11.26991391522284,
+        "identity": 13,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 98.52370610852816,
+        "duration": 22.47287784679089,
+        "identity": 14,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 108.35101509136908,
+        "duration": 0.24779189352692074,
+        "identity": 15,
+        "node": 3,
+        "quality": 0.9551478539608228
+      },
+      {
+        "arrival": 108.78452035331867,
+        "duration": 8.34643129563038,
+        "identity": 16,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 111.31815794687955,
+        "duration": 0.2677999346191566,
+        "identity": 17,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 112.89715299543775,
+        "duration": 9.841647597254005,
+        "identity": 18,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 113.56311114206592,
+        "duration": 12.921346845374305,
+        "identity": 19,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 116.52455905529575,
+        "duration": 12.921346845374305,
+        "identity": 20,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 138.85744445124033,
+        "duration": 16.31347935055029,
+        "identity": 21,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 141.88969586237494,
+        "duration": 3.646080719038977,
+        "identity": 22,
+        "node": 3,
+        "quality": 0.6404753847579074
+      },
+      {
+        "arrival": 147.93046575695962,
+        "duration": 22.47287784679089,
+        "identity": 23,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 149.3580404821471,
+        "duration": 11.26991391522284,
+        "identity": 24,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 153.02686585815113,
+        "duration": 9.841647597254005,
+        "identity": 25,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 155.38488221871296,
+        "duration": 2.4548327340089355,
+        "identity": 26,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 157.75468102569636,
+        "duration": 0.6902774176821364,
+        "identity": 27,
+        "node": 3,
+        "quality": 0.9183248494014292
+      },
+      {
+        "arrival": 160.9406029303954,
+        "duration": 0.24779189352692074,
+        "identity": 28,
+        "node": 3,
+        "quality": 0.9551478539608228
+      },
+      {
+        "arrival": 167.37639076828822,
+        "duration": 16.69286259126076,
+        "identity": 29,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 179.1178945640574,
+        "duration": 0.2677999346191566,
+        "identity": 30,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 179.44590326033915,
+        "duration": 24.81612727470851,
+        "identity": 31,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 184.24591092160946,
+        "duration": 2.4548327340089355,
+        "identity": 32,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 188.10653866050353,
+        "duration": 8.34643129563038,
+        "identity": 33,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 194.33806052801663,
+        "duration": 12.921346845374305,
+        "identity": 34,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 207.54974566673897,
+        "duration": 0.141595367729669,
+        "identity": 35,
+        "node": 3,
+        "quality": 0.9013478995087363
+      },
+      {
+        "arrival": 212.07044056704189,
+        "duration": 3.548349133703825,
+        "identity": 36,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 212.18211990702986,
+        "duration": 24.81612727470851,
+        "identity": 37,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 216.2566859332397,
+        "duration": 4.552598888525662,
+        "identity": 38,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 229.8398300058145,
+        "duration": 9.841647597254005,
+        "identity": 39,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 233.59066345872174,
+        "duration": 8.34643129563038,
+        "identity": 40,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 236.7953743569424,
+        "duration": 0.6025498528931024,
+        "identity": 41,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 240.45796910112068,
+        "duration": 8.993614470960008,
+        "identity": 42,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 243.5556351072128,
+        "duration": 4.552598888525662,
+        "identity": 43,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 246.81523281288992,
+        "duration": 3.325182521521194,
+        "identity": 44,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 249.74341308924002,
+        "duration": 12.564280265882097,
+        "identity": 45,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 251.42316260843435,
+        "duration": 1.5398496240601505,
+        "identity": 46,
+        "node": 3,
+        "quality": 0.7905923902275558
+      },
+      {
+        "arrival": 252.2597855618401,
+        "duration": 0.9380693112090571,
+        "identity": 47,
+        "node": 3,
+        "quality": 0.8728122795742065
+      },
+      {
+        "arrival": 252.30491428409795,
+        "duration": 3.325182521521194,
+        "identity": 48,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 253.53009651827077,
+        "duration": 0.5355998692383132,
+        "identity": 49,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 258.73886387323057,
+        "duration": 8.993614470960008,
+        "identity": 50,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 260.3394281946045,
+        "duration": 0.7610751015469709,
+        "identity": 51,
+        "node": 3,
+        "quality": 0.9083716448303704
+      },
+      {
+        "arrival": 267.73331600671395,
+        "duration": 9.841647597254005,
+        "identity": 52,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 267.77203138159035,
+        "duration": 7.9447313937016455,
+        "identity": 53,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 270.99920994706844,
+        "duration": 0.6902774176821364,
+        "identity": 54,
+        "node": 3,
+        "quality": 0.9183248494014292
+      },
+      {
+        "arrival": 297.48204267937854,
+        "duration": 1.840739780485697,
+        "identity": 55,
+        "node": 3,
+        "quality": 0.7265956611909695
+      },
+      {
+        "arrival": 301.0564729149681,
+        "duration": 0.141595367729669,
+        "identity": 56,
+        "node": 3,
+        "quality": 0.9013478995087363
+      },
+      {
+        "arrival": 303.45981887604455,
+        "duration": 24.258210744251933,
+        "identity": 57,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 311.3994627566031,
+        "duration": 0.6025498528931024,
+        "identity": 58,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 317.3710467012526,
+        "duration": 3.325182521521194,
+        "identity": 59,
+        "node": 2,
+        "quality": 1.0
+      }
+    ],
+    "seed": 60001
+  },
+  {
+    "assigned_tasks": [
+      {
+        "arrival": 5.256814365451187,
+        "duration": 0.5355998692383132,
+        "identity": 0,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 5.372308052443359,
+        "duration": 0.5355998692383132,
+        "identity": 1,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 12.502876337573085,
+        "duration": 8.993614470960008,
+        "identity": 2,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 14.9589588705631,
+        "duration": 8.167898005884275,
+        "identity": 3,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 20.54717206958599,
+        "duration": 0.5355998692383132,
+        "identity": 4,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 27.884594782244797,
+        "duration": 4.552598888525662,
+        "identity": 5,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 28.336829395022036,
+        "duration": 24.81612727470851,
+        "identity": 6,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 33.735506688031876,
+        "duration": 8.167898005884275,
+        "identity": 7,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 41.63884380703334,
+        "duration": 18.857578729432277,
+        "identity": 8,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 43.71356288866579,
+        "duration": 19.995728451563693,
+        "identity": 9,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 44.338441524072515,
+        "duration": 11.26991391522284,
+        "identity": 10,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 45.014385373151256,
+        "duration": 24.258210744251933,
+        "identity": 11,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 46.62626156522165,
+        "duration": 0.9380693112090571,
+        "identity": 12,
+        "node": 3,
+        "quality": 0.8728122795742065
+      },
+      {
+        "arrival": 51.66809187538184,
+        "duration": 0.40708668222279837,
+        "identity": 13,
+        "node": 3,
+        "quality": 0.9293581024419725
+      },
+      {
+        "arrival": 52.247130541519205,
+        "duration": 0.40708668222279837,
+        "identity": 14,
+        "node": 3,
+        "quality": 0.9293581024419725
+      },
+      {
+        "arrival": 55.555827334805,
+        "duration": 0.12389594676346037,
+        "identity": 15,
+        "node": 3,
+        "quality": 0.9784752545883735
+      },
+      {
+        "arrival": 55.94362448402004,
+        "duration": 22.071177944862157,
+        "identity": 16,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 56.28833863333274,
+        "duration": 22.071177944862157,
+        "identity": 17,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 62.0103424090332,
+        "duration": 11.26991391522284,
+        "identity": 18,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 69.3260354004674,
+        "duration": 12.564280265882097,
+        "identity": 19,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 77.05582264373136,
+        "duration": 3.548349133703825,
+        "identity": 20,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 82.49125625756241,
+        "duration": 7.9447313937016455,
+        "identity": 21,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 89.40448178189804,
+        "duration": 2.4548327340089355,
+        "identity": 22,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 91.41103787578592,
+        "duration": 0.23009247256071214,
+        "identity": 23,
+        "node": 3,
+        "quality": 0.9555563261494618
+      },
+      {
+        "arrival": 93.57776931032753,
+        "duration": 1.840739780485697,
+        "identity": 24,
+        "node": 3,
+        "quality": 0.7265956611909695
+      },
+      {
+        "arrival": 100.7371820181263,
+        "duration": 0.6902774176821364,
+        "identity": 25,
+        "node": 3,
+        "quality": 0.9183248494014292
+      },
+      {
+        "arrival": 108.46312502070757,
+        "duration": 22.47287784679089,
+        "identity": 26,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 118.32910315990584,
+        "duration": 9.841647597254005,
+        "identity": 27,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 123.36151417293765,
+        "duration": 12.564280265882097,
+        "identity": 28,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 128.81591765394685,
+        "duration": 1.5398496240601505,
+        "identity": 29,
+        "node": 3,
+        "quality": 0.7905923902275558
+      },
+      {
+        "arrival": 132.79897348810664,
+        "duration": 7.9447313937016455,
+        "identity": 30,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 139.14259135879578,
+        "duration": 0.7610751015469709,
+        "identity": 31,
+        "node": 3,
+        "quality": 0.9083716448303704
+      },
+      {
+        "arrival": 143.09219619942544,
+        "duration": 0.40708668222279837,
+        "identity": 32,
+        "node": 3,
+        "quality": 0.9293581024419725
+      },
+      {
+        "arrival": 143.63965126679688,
+        "duration": 0.141595367729669,
+        "identity": 33,
+        "node": 3,
+        "quality": 0.9013478995087363
+      },
+      {
+        "arrival": 145.8819936611267,
+        "duration": 57.376135992154296,
+        "identity": 34,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 150.911414509878,
+        "duration": 22.071177944862157,
+        "identity": 35,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 153.9690242257423,
+        "duration": 22.47287784679089,
+        "identity": 36,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 157.75213945862797,
+        "duration": 57.376135992154296,
+        "identity": 37,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 158.77752563773393,
+        "duration": 16.69286259126076,
+        "identity": 38,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 165.58562334705996,
+        "duration": 18.857578729432277,
+        "identity": 39,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 171.98451875419897,
+        "duration": 0.2677999346191566,
+        "identity": 40,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 175.00984887220253,
+        "duration": 9.841647597254005,
+        "identity": 41,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 179.87710605099159,
+        "duration": 18.857578729432277,
+        "identity": 42,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 182.53560346916095,
+        "duration": 0.23009247256071214,
+        "identity": 43,
+        "node": 3,
+        "quality": 0.9555563261494618
+      },
+      {
+        "arrival": 182.82657816615253,
+        "duration": 0.5355998692383132,
+        "identity": 44,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 198.4991707684459,
+        "duration": 0.7610751015469709,
+        "identity": 45,
+        "node": 3,
+        "quality": 0.9083716448303704
+      },
+      {
+        "arrival": 205.92098718217363,
+        "duration": 57.376135992154296,
+        "identity": 46,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 222.6834189417736,
+        "duration": 12.564280265882097,
+        "identity": 47,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 223.08571784342485,
+        "duration": 1.840739780485697,
+        "identity": 48,
+        "node": 3,
+        "quality": 0.7265956611909695
+      },
+      {
+        "arrival": 224.09661990494246,
+        "duration": 0.5355998692383132,
+        "identity": 49,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 226.4665266720921,
+        "duration": 12.564280265882097,
+        "identity": 50,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 226.82160515396475,
+        "duration": 2.4548327340089355,
+        "identity": 51,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 229.68293929116084,
+        "duration": 8.993614470960008,
+        "identity": 52,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 229.95094119663057,
+        "duration": 16.69286259126076,
+        "identity": 53,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 247.04128422940596,
+        "duration": 12.921346845374305,
+        "identity": 54,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 250.18377458831827,
+        "duration": 24.81612727470851,
+        "identity": 55,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 254.85521464390837,
+        "duration": 3.325182521521194,
+        "identity": 56,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 256.61769489757273,
+        "duration": 3.325182521521194,
+        "identity": 57,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 260.0848971651626,
+        "duration": 22.071177944862157,
+        "identity": 58,
+        "node": 2,
+        "quality": 1.0
+      },
+      {
+        "arrival": 275.23076760472924,
+        "duration": 0.141595367729669,
+        "identity": 59,
+        "node": 3,
+        "quality": 0.9013478995087363
+      }
+    ],
+    "seed": 60002
+  }
+]

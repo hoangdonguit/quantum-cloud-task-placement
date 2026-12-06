@@ -1,3 +1,5 @@
+> Ghi chú cập nhật 05/12: tài liệu này giữ nhật ký kỹ thuật theo thời điểm, không phải trạng thái kết quả hiện tại. Expanded120 đã evaluation, v3/v4b đã kiểm toán. Xem [bàn giao hiện hành](current/HANDOFF.md). Các đường dẫn backup/ lịch sử đã được ánh xạ ra recovery ngoài repo trong MOVED_FILES.csv. Không dùng các câu “chưa evaluation” bên dưới làm trạng thái hiện hành.
+
 # NT409 rebuild — bàn giao chạy dài ngày 23/11/2026
 
 ## Trạng thái hiện tại
@@ -99,3 +101,13 @@ Danh sách commit được cập nhật ở docs/COMMIT_FILES.txt theo toàn b�
 ## Tiếp tục bằng bốn worker (25/11)
 
 Dùng `python -u scripts/rebuild_full_parallel.py --root results/rebuild_20261123_mqt_v3 --aux results/rebuild_20261123_mqt_aux_v3 --external results/rebuild_20261123_external_mqt_v2 --out results_summary/rebuild_20261123_mqt_v3` bằng interpreter nt409-v2. Controller lịch sử giữ nguyên; bản mới chỉ đổi điều phối training sang scripts/rebuild_parallel.py (4 process, mỗi process 1 thread). Worker, protocol, selection, final gates và thống kê không đổi. PARALLEL_OPERATIONS_V1.json khóa hash hai file điều phối mới, liên kết khóa lịch sử; không cập nhật metadata cũ. Dừng Ctrl+C một lần, chờ lưu/thoát rồi chạy lại đúng lệnh. Probe4 đã lưu 2000400 step/617.55s,4 exit0 và4 latest snapshot hash khớp. CPU peak96C và phần lớn mẫu >=90C ở ít nhất một sensor: chưa phê duyệt6 worker, cần theo dõi tản nhiệt khi chạy dài. Preflight/seal và subprocess smoke completion/stop/failure đạt; chưa tuyên bố đã chạy end-to-end toàn bộ controller mới.
+
+## Đợt nâng cấp mở rộng6worker — 02/12/2026
+
+Root hiện hành riêng: results/extensions_20261202_expanded_v2 (không dùng v1). Một lệnh: `python -u scripts/extension_expand.py run --root results/extensions_20261202_expanded_v2`.120job=2case(rate.5/tasks60 và600)×6cells(PPO FIFO/SJF/retrained downtime;local/global/categorical bids FIFO)×10seed4300–4309,49152step/job. Tổng5898240step; đã giữ98304step smoke. Chỉ một terminal controller; nó tự quản lý6worker/1CPUthread mỗiworker/nice5.
+
+Theo dõi `tail -f results/extensions_20261202_expanded_v2/run.log`; thống kê nhanh `python scripts/extension_expand.py status --root results/extensions_20261202_expanded_v2`. Ctrl+C một lần tại controller, chờ current4096-step chunk và snapshot xong/dấu nhắc; chạy lại đúng lệnh đểresume. RUN.lock chống chạy trùng, source/banks/protocol/baseline/checkpoint bindings được kiểm. Worker từchối job ngoài sealedinventory hoặc sau final lock; tối đa3failures rồi diagnose. Snapshot giữ cácgeneration đểtruy vết.
+
+28extensiontests đạt; full-bank128episode×tasks6006worker probe4096 rồi restore→8192đạt; SIGTERM controller smokeexit0/paused;12latest checkpoint hashes đạt. Nhiệt đo tới94C trongprobe ngắn, RAMavailable thấp nhất17.2GiB; không gọi đây là sustained thermal test. RUN_STATUS ghi latestresource; memoryguard dừng an toàn nếu available<2GiB;không tựtắt khi nóng. STATUS key peak_rss_bytes hiện là RSS tại cuối attempt, không phải peak đo đầy đủ; dùng resource samples cho bối cảnh,không báo nó như peak tuyệt đối.
+
+Lệnh trên CHỈ TRAINING; thành công=training_complete_pending_evaluation, chưa evaluator/statistics/report. Dùng nguồn/data/masterprotocol mới riêng, không sửa/reselect bộ đã khóa. Rootv1 chỉ là chuẩn bị kỹ thuật trước làm sạchmetadata và guard, chưa scientifictrain; giữ snapshot riêng. Templateprotocol từ reduced-studyv1 vẫn là dependency của prepare, checksum ghi trongmaster; bộ đang chuẩn bị đã có toànbanks/hash, không cần template đểrun. Ngân sách chung là transition, không bằng nhau episode count/optimizerupdates giữa thuật toán. Tập lịch sử đã được xem,nghiên cứu bổ sung hậu nghiệm; không independentconfirmation hoặc gộp Holm cũ.

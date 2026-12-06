@@ -1,0 +1,102 @@
+\reportmainsection{3. Chính sách và giao thức thực nghiệm}
+
+\reportsubsection{3.1. Heuristic và chọn đối chứng}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.220000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.490000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.290000\linewidth-2\tabcolsep\relax}}
+\caption{Luật của 12 heuristic cố định và họ tinh chỉnh}\label{tab:heuristics}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Chính sách} & \reporttablehead{Quy tắc chọn nút} & \reporttablehead{Chi tiết thực thi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Chính sách} & \reporttablehead{Quy tắc chọn nút} & \reporttablehead{Chi tiết thực thi} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Random & Chọn đều trong các nút khả thi & Khởi tạo lại ngẫu nhiên theo workload \\
+\rowcolor{ReportStripe} RoundRobin & Luân phiên nút, bỏ nút thiếu sức chứa & Trạng thái con trỏ riêng \\
+GW-DRLQ & Chờ ít nhất, có thể bỏ qua sức chứa & Khảo sát thử lại \\
+\rowcolor{ReportStripe} FastestNode & Thời gian thực thi e nhỏ nhất & Lọc khả thi, hòa theo chỉ số \\
+BestFidelity & log F lớn nhất & Lọc khả thi, hòa theo chỉ số \\
+\rowcolor{ReportStripe} GreedyWait & Ưu tiên thời gian chờ, rồi thực thi & So thứ tự từ điển \\
+LeastQueue & Ưu tiên số tác vụ chưa hoàn thành, rồi thời gian chờ và thực thi & So thứ tự từ điển \\
+\rowcolor{ReportStripe} GreedyFlow & Tổng thời gian chờ và thực thi nhỏ nhất & Ưu tiên thời gian hoàn thành \\
+HSpeed & D1CPS / (q + 1) lớn nhất & Luật nhóm, q gồm tác vụ đang chạy và đang chờ \\
+\rowcolor{ReportStripe} HFQueue & Lọc F \(\ge\) 0,9 trung bình F khả thi, rồi chọn chờ ít nhất & Luật nhóm, tính trong miền logarit \\
+Ratio & log F - log(wait + exec + 10\textsuperscript{-9}) lớn nhất & Luật do nhóm thiết kế \\
+\rowcolor{ReportStripe} GreedyScore & frel - \(\beta\) c(T dự đoán) lớn nhất & Tham lam theo phần thưởng \\
+GScoreTuned & Theo (9), tinh chỉnh m và \(\lambda\) & Họ 56 cấu hình tinh chỉnh \\
+\end{longtable}\endgroup
+
+\begin{equation}
+j^*=\operatorname*{arg\,max}_{j\in\mathcal A_i}\left[f_{\mathrm{rel},ij}-m\beta\,c(T_{ij})-\lambda\frac{e_{ij}}{t_{\max}}\right]
+\label{eq:9}
+\end{equation}
+
+Công thức (9) mô tả GreedyScoreTuned do nhóm xây dựng [10]. Nút j* tối đa hóa chất lượng tương đối sau khi trừ chi phí thời gian. Đại lượng T\textsubscript{ij} là thời gian hoàn thành dự đoán khi gán tác vụ i cho nút j. Hệ số m nhân trọng số thời gian \(\beta\), còn \(\lambda\) điều chỉnh hình phạt trực tiếp lên thời gian thực thi đã chuẩn hóa. Tập \(\mathcal{A}\)\textsubscript{i} giới hạn việc chọn trong các nút đủ sức chứa.
+
+Đối chứng SelectedBaseline của bộ chính được chọn từ 12 heuristic cố định và 56 cấu hình GreedyScoreTuned. Lưới m gồm tám giá trị từ 0,5 đến 8 và lưới \(\lambda\) gồm bảy giá trị từ 0 đến 4. Các giá trị thử cụ thể được lưu với cấu hình trong [15]. Mỗi kịch bản chọn ứng viên có điểm thẩm định cao nhất. Trường hợp hòa dùng thứ tự ứng viên cố định. Đối chứng được khóa trước phép đánh giá tương ứng. Phụ lục A ghi tên và tham số của đối chứng trong từng kịch bản.
+
+\reportsubsection{3.2. Thuật toán học và cấu hình}
+
+MaskablePPO dùng thư viện SB3-Contrib và tối ưu chính sách theo các đợt trải nghiệm mới [4, 5]. Mạng chính sách (actor) xuất xác suất hành động sau khi áp dụng mặt nạ khả thi. Mạng giá trị (critic) hỗ trợ ước lượng mức lợi thế của hành động. DQN dùng bộ nhớ kinh nghiệm, mạng Q chính và mạng Q mục tiêu được đồng bộ định kỳ [6]. DDQN3 kết hợp cơ chế tách chọn và định giá hành động của Double DQN, kiến trúc Dueling và mục tiêu chiết khấu ba bước [7, 8, 13]. Hai thuật toán dựa trên Q được triển khai bằng PyTorch. Phụ lục C trình bày mục tiêu học và nguồn công thức.
+
+\begin{equation}
+G_t=\sum_{k=0}^{H-1}\gamma^k r_{t+k}
+\label{eq:10}
+\end{equation}
+
+Trong (10), G\textsubscript{t} là tổng phần thưởng chiết khấu từ quyết định t, H là số bước còn xét và r\textsubscript{t+k} là phần thưởng ở bước t + k. Hệ số \(\gamma\) giảm trọng số phần thưởng về sau khi tối ưu chính sách. Công thức dựa trên định nghĩa return của Sutton và Barto [13]. Điểm đánh giá J ở (8) được tổng hợp trực tiếp trong mỗi phiên.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.220000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.480000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.300000\linewidth-2\tabcolsep\relax}}
+\caption{Cấu hình huấn luyện của bộ chính}\label{tab:hyper}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Thành phần} & \reporttablehead{Giá trị} & \reporttablehead{Phạm vi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Thành phần} & \reporttablehead{Giá trị} & \reporttablehead{Phạm vi} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Quan sát & compact58, dạng 5 + 10M + 3 & M là số nút \\
+\rowcolor{ReportStripe} Mạng & MLP hai lớp 128 \(\times\) 128 & Cả ba thuật toán \\
+PPO & lr 0,0003, \(\gamma\) 0,99, entropy 0,01 & Rollout 400, lô 200, 10 lượt cập nhật \\
+\rowcolor{ReportStripe} DQN và DDQN3 & lr 0,0001, \(\gamma\) 0,99, mạng mục tiêu đồng bộ mỗi 2.000 bước & Lô 128, bộ nhớ 50.000 \\
+Lịch cập nhật Q & Bắt đầu sau 1.000 bước, chu kỳ 2 bước & DQN và DDQN3 \\
+\rowcolor{ReportStripe} Khám phá Q & Giảm xác suất chọn ngẫu nhiên trong 40.000 bước & DQN và DDQN3 \\
+Ngân sách & 1.000.000 bước/mô hình, ngoài các kịch bản S20k/S50k/S300k & Lựa chọn trên thẩm định \\
+\rowcolor{ReportStripe} Điểm đánh giá & \(\beta\) = 1, t\_max = 120 giây tại Base & Điểm log1p \\
+\end{longtable}\endgroup
+
+Một bước môi trường là một lần tương tác. Việc thử lại có thể tiêu tốn bước trước khi phân bổ thành công. Với phiên 60 tác vụ và mỗi tác vụ chỉ cần một quyết định, 100 bước xử lý hết một phiên và 40 tác vụ của phiên tiếp theo. PPO thực hiện nhiều lượt cập nhật trên lô dữ liệu sau mỗi đợt thu thập. DQN và DDQN3 cập nhật theo chu kỳ quy định trong bảng cấu hình.
+
+\reportsubsection{3.3. Phân chia, ngân sách và thống kê}
+
+Khi đánh giá cùng kịch bản, các chính sách nhận cùng danh sách mạch, số shots, thời điểm đến và cấu hình nút. Trạng thái hàng đợi tiến triển theo quyết định của từng chính sách. Mã định danh của từng workload được kiểm tra để ghép cặp đúng đầu vào. Thử ngân sách ghi các mốc 100.000, 300.000 và 1.000.000 bước trên 27 quỹ đạo. Tinh chỉnh dùng 12 ứng viên cho mỗi thuật toán, ba kịch bản và ba seed, tổng cộng 324 lần chạy. Cấu hình được chốt theo điểm thẩm định [15].
+
+\begin{equation}
+J_{\mathrm{mean}}=\frac{1}{10}\sum_{s=1}^{10}\left(\frac{1}{500}\sum_{w=1}^{500}J_{s,w}\right)
+\label{eq:11}
+\end{equation}
+
+Trong (11), s đánh số 10 seed huấn luyện 2000-2009, w đánh số 500 workload 90000-90499 và J(s, w) là điểm của mô hình s trên workload w. Trung bình của mỗi seed được tính trên 500 workload, sau đó lấy trung bình qua 10 seed. SD seed tính trên 10 trung bình theo mô hình. SD workload tính trên 500 trung bình theo workload sau khi lấy trung bình qua mô hình.
+
+\begin{equation}
+\begin{aligned}
+\Delta_{s,w}&=J^{\mathrm{DRL}}_{s,w}-J^{\mathrm{baseline}}_w,\\
+\Delta_s&=\frac{1}{500}\sum_{w=1}^{500}\Delta_{s,w},\qquad H_0:\mathbb E_s[\Delta_s]=0
+\end{aligned}
+\label{eq:12}
+\end{equation}
+
+Chênh lệch \(\Delta\)(s, w) trong (12) là điểm DRL trừ điểm đối chứng trên cùng workload. Kiểm định t hai phía dùng 10 giá trị chênh lệch trung bình \(\Delta\)\textsubscript{s}, với 9 bậc tự do khi phương sai khác 0. Giả thuyết H\textsubscript{0} phát biểu kỳ vọng chênh lệch theo quá trình huấn luyện bằng 0 trên bộ workload đã cố định. Nhãn cao hơn hoặc thấp hơn yêu cầu p sau Holm nhỏ hơn 0,05 và dùng dấu của \(\Delta\). Nhãn chưa bác bỏ H\textsubscript{0} cho biết phép kiểm chưa xác định được chênh lệch có ý nghĩa thống kê. Khoảng tin cậy 95\% dùng bootstrap chéo 5.000 lần qua seed và workload, chưa hiệu chỉnh nhiều phép so. Việc hiệu chỉnh Holm được thực hiện riêng cho main63, original189, hai họ ngoài miền và từng họ phân tích bổ sung [14, 15]. Ngưỡng 0,005 dùng để mô tả độ lớn chênh lệch.
+
+\begin{equation}
+B=27+324+551{,}10+720=1\,622{,}10
+\label{eq:13}
+\end{equation}
+
+Trong (13), B là tổng bước môi trường, tính bằng triệu bước, của thử ngân sách, tinh chỉnh DRL, bộ chính và phân tích bổ sung. Bộ chính có 630 lần huấn luyện. Các kịch bản S20k/S50k/S300k dùng ngân sách riêng nên bộ chính có tổng 551,10 triệu bước. Khi so bộ cũ và bộ mới, phạm vi chung gồm bộ chính và tinh chỉnh DRL, tương ứng 67,26 và 875,10 triệu bước. Các đợt theo sự kiện được hạch toán riêng ở Mục 6.
+
+Tại W7, cả 10 mô hình PPO chọn Hanoi trên 30.000 trạng thái chung, tương ứng 300.000 cặp mô hình - quyết định. Phương sai giữa seed bằng 0 khiến kiểm định t không xác định. Báo cáo giữ điểm và CI mô tả theo workload. Giá trị giữ chỗ p\_for\_holm = 1 duy trì vị trí trong họ 63 phép so và chỉ được dùng khi hiệu chỉnh [15].
+
+\clearpage

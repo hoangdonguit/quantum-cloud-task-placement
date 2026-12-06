@@ -1,0 +1,33 @@
+{
+  "recorded_unix": 1796405004.9232154,
+  "scope": "Read-only source provenance; existing banks locked separately",
+  "sources": [
+    {
+      "path": "data/calibration.json",
+      "sha256": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a"
+    },
+    {
+      "path": "results/rebuild_20261123_mqt_v3/corpus/train.npz",
+      "sha256": "27984360d4b7a47b8c840ec0167d4785b4a1f03f1bb06e3f5674af52916beb90"
+    },
+    {
+      "path": "results/rebuild_20261123_mqt_v3/corpus/val.npz",
+      "sha256": "2a3c4711675e56c4653dabe81ac8875cecf3da4d4dfe42c526d9781606dcd70d"
+    },
+    {
+      "path": "results/rebuild_20261123_mqt_v3/corpus/confirmation.npz",
+      "sha256": "4e72d59ec8c43df60288403478a2cdfe563b93207046fae1ff8243a499211b47"
+    }
+  ],
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "stable-baselines3": "2.9.2",
+    "sb3-contrib": "2.9.2",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.2",
+    "qiskit-ibm-runtime": "0.51.0"
+  }
+}

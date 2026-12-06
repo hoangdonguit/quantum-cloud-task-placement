@@ -1,0 +1,133 @@
+{
+  "prior_raw_audit_hashed_inputs_unchanged": 3716,
+  "auxiliary_raw_files_reaggregated": 1484,
+  "aer_rank_matches": 17,
+  "aer_rank_mismatches": [
+    {
+      "family": "bv",
+      "logical_qubits": 3,
+      "proxy_best": "perth",
+      "state_fidelity_best": "lagos",
+      "match": false,
+      "perth_proxy_with_readout": 0.8838632172804741,
+      "perth_proxy_gate_only": 0.965444629473582,
+      "perth_state_fidelity_before_readout": 0.965670015451774,
+      "perth_TV_output_including_readout": 0.1240234375,
+      "lagos_proxy_with_readout": 0.5494497752796842,
+      "lagos_proxy_gate_only": 0.957469456454264,
+      "lagos_state_fidelity_before_readout": 0.9681107590004884,
+      "lagos_TV_output_including_readout": 0.626953125
+    }
+  ],
+  "aer360_checkpoint_json_max_error": 1.1102230246251565e-16,
+  "aer_missing_error_ops": {
+    "360": 0,
+    "72": 0
+  },
+  "external_corpus_manifest_hashes_verified": 186,
+  "external_group_overlap": 0,
+  "downtime_baseline_dataframes_equal": true,
+  "arbiter_rows": 800,
+  "width7": {
+    "common_states": 30000,
+    "models": 10,
+    "model_state_comparisons": 300000,
+    "reference_episodes": 500,
+    "model_episode_equivalents": 5000,
+    "new_inference_this_inventory": false,
+    "prior_artifact_script_matches": true
+  },
+  "demo_top_keys": [
+    "cases",
+    "train_seed",
+    "workload_seed"
+  ],
+  "demo_statistics_overlay": {
+    "scope": "Aggregate-statistics overlay only; no new inference, no trace change",
+    "comparison_path": "results_summary/report_review_20261202/recomputed/primary/comparison.csv",
+    "comparison_sha256": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b",
+    "trace_sha256": "3a6de0ae3940c0c07af7698927b2f9e2ea002cd96dec9728e7756e377749d8d5",
+    "changes": [
+      {
+        "case": "base",
+        "policy": "PPO",
+        "old_p_holm": 1.0,
+        "new_p_holm": 1.0
+      },
+      {
+        "case": "base",
+        "policy": "DQN",
+        "old_p_holm": 2.6854883364101146e-07,
+        "new_p_holm": 2.7302464753503573e-07
+      },
+      {
+        "case": "base",
+        "policy": "DDQN3",
+        "old_p_holm": 0.0010995742164622,
+        "new_p_holm": 0.001124009199050301
+      },
+      {
+        "case": "rate_r0.5",
+        "policy": "PPO",
+        "old_p_holm": 7.656502962990227e-05,
+        "new_p_holm": 7.803743404586263e-05
+      },
+      {
+        "case": "rate_r0.5",
+        "policy": "DQN",
+        "old_p_holm": 0.0072909351328424,
+        "new_p_holm": 0.007487987433730084
+      },
+      {
+        "case": "rate_r0.5",
+        "policy": "DDQN3",
+        "old_p_holm": 2.025314946551404e-05,
+        "new_p_holm": 2.0614812848826757e-05
+      },
+      {
+        "case": "interaction_overload",
+        "policy": "PPO",
+        "old_p_holm": 0.0038618717264688,
+        "new_p_holm": 0.003953821053289553
+      },
+      {
+        "case": "interaction_overload",
+        "policy": "DQN",
+        "old_p_holm": 0.0331703158131337,
+        "new_p_holm": 0.03424032600065347
+      },
+      {
+        "case": "interaction_overload",
+        "policy": "DDQN3",
+        "old_p_holm": 0.2892229032213258,
+        "new_p_holm": 0.3098816820228487
+      }
+    ],
+    "script_sha256": "7910b78bc287e8cd0a0b90a57cdc0b3244c92118573335ce54a2ea8518714cc0",
+    "previous_comparison_sha256": "b3baba161d6721c9cbfa9fff24d0c68b8173c07828d1e50a19f8e261d17bc1e3"
+  },
+  "no_training_no_aer_no_evaluation": true,
+  "CI_scope": "Historical planned comparisons: prior bootstrap reused after raw hash check. New 12 post-hoc descriptive contrasts: fresh crossed bootstrap5000, no p/Holm claim.",
+  "timestamp_utc": "2026-12-03T15:19:19.063560+00:00",
+  "input_reconstruction": "42 confirmation case panels regenerate index/arrival hashes exactly; no policy evaluation",
+  "demo_comparisons_freshly_checked": 9,
+  "extension_raw_rows_read": 4600,
+  "extension_raw_pairing": "All 46 files have same ordered workload IDs 96000–96099; bank/source bindings reused from prior audited manifest, no new environment run",
+  "expanded_training_only": {
+    "jobs": 120,
+    "steps": 5898240,
+    "status_counts": {
+      "completed_training": 120
+    },
+    "evaluation_csvs": 0
+  },
+  "protected_documents_unchanged_this_inventory": true,
+  "aer_360_design_keys_bounds_checked": 360,
+  "aer360_distinct_after_only_Bell_topology_dedup": 330,
+  "aer_72_design_keys_bounds_checked": 72,
+  "aer_36_design_keys_bounds_checked": 36,
+  "aer72_script_hash_matches": true,
+  "aer36_saved_file_hashes_checked": 40,
+  "aer72_raw_hash_matches_prior_analysis": true,
+  "new_posthoc_retrained_frozen_contrasts": 12
+}

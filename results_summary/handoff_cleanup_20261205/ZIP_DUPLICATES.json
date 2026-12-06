@@ -1,0 +1,4 @@
+{
+  "groups": [],
+  "retained_reason": "Path-bound historical manifests; do not remove based on duplicate bytes alone"
+}

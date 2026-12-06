@@ -1,0 +1,178 @@
+\reportmainsection{4. Kết quả lập lịch chính}
+
+\reportsubsection{4.1. So sánh với heuristic}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.170000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.170000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.240000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.240000\linewidth-2\tabcolsep\relax}}
+\caption{Kết quả 63 phép so với SelectedBaseline}\label{tab:main_count}\\\hline
+\rowcolor{ReportLight} \reporttablehead{DRL} & \reporttablehead{Cao hơn} & \reporttablehead{Thấp hơn} & \reporttablehead{Chưa bác bỏ H\textsubscript{0}} & \reporttablehead{Không kiểm định} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{DRL} & \reporttablehead{Cao hơn} & \reporttablehead{Thấp hơn} & \reporttablehead{Chưa bác bỏ H\textsubscript{0}} & \reporttablehead{Không kiểm định} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+PPO & 2 & 8 & 10 & 1 \\
+DQN & 10 & 6 & 5 & 0 \\
+DDQN3 & 10 & 6 & 5 & 0 \\
+Tổng & 22 & 20 & 20 & 1 \\
+\end{longtable}\endgroup
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.300000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.130000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.130000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.130000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.130000\linewidth-2\tabcolsep\relax}}
+\caption{Kết quả theo nhóm kịch bản}\label{tab:main_group}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Nhóm} & \reporttablehead{Phép so} & \reporttablehead{Cao} & \reporttablehead{Thấp} & \reporttablehead{Chưa bác bỏ} & \reporttablehead{KĐ} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Nhóm} & \reporttablehead{Phép so} & \reporttablehead{Cao} & \reporttablehead{Thấp} & \reporttablehead{Chưa bác bỏ} & \reporttablehead{KĐ} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Base & 3 & 2 & 0 & 1 & 0 \\
+\rowcolor{ReportStripe} Độ rộng & 9 & 0 & 5 & 3 & 1 \\
+Số nút & 6 & 2 & 0 & 4 & 0 \\
+\rowcolor{ReportStripe} Số tác vụ & 12 & 8 & 1 & 3 & 0 \\
+Cường độ đến & 12 & 5 & 6 & 1 & 0 \\
+\rowcolor{ReportStripe} Ngân sách & 9 & 0 & 6 & 3 & 0 \\
+Hàm mục tiêu & 6 & 4 & 0 & 2 & 0 \\
+\rowcolor{ReportStripe} Tổ hợp nhiều yếu tố & 6 & 1 & 2 & 3 & 0 \\
+\end{longtable}\endgroup
+
+KĐ là số phép kiểm định không xác định. Hai mươi trong 22 phép cao hơn có \(\Delta\) từ 0,005 trở lên. Mười ba trong 20 phép thấp hơn có \(\Delta\) từ -0,005 trở xuống. Ở Base, DQN và DDQN3 cao hơn SelectedBaseline. Cả ba thuật toán cao hơn ở R0,5. Khi tăng tải đồng thời với số tác vụ tại OL, PPO và DQN thấp hơn, còn DDQN3 chưa bác bỏ H\textsubscript{0}. Nhóm ngân sách có hai phép thấp hơn tại mỗi mốc riêng. Các kịch bản Clip và Linear có hàm mục tiêu khác log1p, nên kết quả thống kê được đọc trong từng kịch bản.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.160000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.270000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.190000\linewidth-2\tabcolsep\relax}}
+\caption{Số kịch bản có điểm trung bình cao hơn, thấp hơn hoặc bằng ba heuristic gốc}\label{tab:original}\\\hline
+\rowcolor{ReportLight} \reporttablehead{DRL} & \reporttablehead{Heuristic} & \reporttablehead{Cao hơn} & \reporttablehead{Thấp hơn} & \reporttablehead{Bằng nhau} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{DRL} & \reporttablehead{Heuristic} & \reporttablehead{Cao hơn} & \reporttablehead{Thấp hơn} & \reporttablehead{Bằng nhau} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+PPO & FastestNode & 19 & 0 & 0 \\
+\rowcolor{ReportStripe} PPO & LeastQueue & 19 & 0 & 0 \\
+PPO & BestFidelity & 18 & 0 & 1 \\
+\rowcolor{ReportStripe} DQN & FastestNode & 19 & 0 & 0 \\
+DQN & LeastQueue & 19 & 0 & 0 \\
+\rowcolor{ReportStripe} DQN & BestFidelity & 18 & 1 & 0 \\
+DDQN3 & FastestNode & 19 & 0 & 0 \\
+\rowcolor{ReportStripe} DDQN3 & LeastQueue & 19 & 0 & 0 \\
+DDQN3 & BestFidelity & 18 & 1 & 0 \\
+\end{longtable}\endgroup
+
+Trong 19 kịch bản có cùng mục tiêu log1p, cả ba DRL đạt điểm trung bình cao hơn FastestNode và LeastQueue ở 19 kịch bản. Trước BestFidelity, DQN và DDQN3 có 18 kịch bản cao hơn và một kịch bản thấp hơn. PPO có 18 kịch bản cao hơn và bằng điểm ở W7. Đây là thống kê mô tả theo trung bình. Kiểm định trực tiếp với ba heuristic có họ original189 riêng [15]. Ma trận đủ 315 điểm và 63 phép so với SelectedBaseline nằm ở Phụ lục B.
+
+\reportsubsection{4.2. Đánh đổi về chất lượng và thời gian}
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.108000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.194000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.140000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.140000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.139000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.135000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.144000\linewidth-2\tabcolsep\relax}}
+\caption{Phân rã chất lượng và thời gian tại Base và R0,5}\label{tab:time_a}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Ca} & \reporttablehead{Chính sách} & \reporttablehead{Điểm J} & \reporttablehead{T (s)} & \reporttablehead{W (s)} & \reporttablehead{e (s)} & \reporttablehead{f\_rel} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Ca} & \reporttablehead{Chính sách} & \reporttablehead{Điểm J} & \reporttablehead{T (s)} & \reporttablehead{W (s)} & \reporttablehead{e (s)} & \reporttablehead{f\_rel} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Base & BL & 0,76426 & 13,91 & 6,91 & 7,00 & 0,91133 \\
+\rowcolor{ReportStripe} Base & PPO & 0,75993 & 13,92 & 6,01 & 7,91 & 0,90335 \\
+Base & DQN & 0,78273 & 12,62 & 4,35 & 8,26 & 0,91436 \\
+\rowcolor{ReportStripe} Base & DDQN3 & 0,77668 & 12,40 & 4,06 & 8,34 & 0,90551 \\
+Base & GreedyFlow & 0,68981 & 9,40 & 1,98 & 7,42 & 0,79354 \\
+\rowcolor{ReportStripe} R0,5 & BL & 0,57018 & 34,38 & 27,34 & 7,03 & 0,87999 \\
+R0,5 & PPO & 0,59061 & 26,86 & 17,92 & 8,94 & 0,84305 \\
+\rowcolor{ReportStripe} R0,5 & DQN & 0,59313 & 26,36 & 16,33 & 10,03 & 0,83342 \\
+R0,5 & DDQN3 & 0,60171 & 26,73 & 17,58 & 9,15 & 0,84968 \\
+\rowcolor{ReportStripe} R0,5 & GreedyFlow & 0,46034 & 24,87 & 16,50 & 8,37 & 0,70908 \\
+\end{longtable}\endgroup
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.108000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.194000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.140000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.140000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.139000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.135000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.144000\linewidth-2\tabcolsep\relax}}
+\caption{Phân rã chất lượng và thời gian tại T600 và OL}\label{tab:time_b}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Ca} & \reporttablehead{Chính sách} & \reporttablehead{Điểm J} & \reporttablehead{T (s)} & \reporttablehead{W (s)} & \reporttablehead{e (s)} & \reporttablehead{f\_rel} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Ca} & \reporttablehead{Chính sách} & \reporttablehead{Điểm J} & \reporttablehead{T (s)} & \reporttablehead{W (s)} & \reporttablehead{e (s)} & \reporttablehead{f\_rel} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+T600 & BL & 0,73065 & 10,65 & 3,37 & 7,28 & 0,84706 \\
+\rowcolor{ReportStripe} T600 & PPO & 0,74026 & 13,28 & 4,75 & 8,52 & 0,87485 \\
+T600 & DQN & 0,75864 & 13,29 & 4,52 & 8,77 & 0,89165 \\
+\rowcolor{ReportStripe} T600 & DDQN3 & 0,74551 & 13,13 & 4,22 & 8,92 & 0,87696 \\
+T600 & GreedyFlow & 0,68087 & 9,72 & 2,29 & 7,43 & 0,78786 \\
+\rowcolor{ReportStripe} OL & BL & -0,42498 & 333,07 & 325,60 & 7,47 & 0,82030 \\
+OL & PPO & -0,87399 & 496,25 & 488,61 & 7,64 & 0,75271 \\
+\rowcolor{ReportStripe} OL & DQN & -0,49467 & 306,30 & 298,32 & 7,98 & 0,75853 \\
+OL & DDQN3 & -0,47764 & 300,71 & 292,60 & 8,10 & 0,74617 \\
+\rowcolor{ReportStripe} OL & GreedyFlow & -0,83225 & 363,48 & 354,84 & 8,64 & 0,68042 \\
+\end{longtable}\endgroup
+
+BL trong các bảng là SelectedBaseline của từng kịch bản. Tại Base, DQN có điểm 0,78273 và thời gian hoàn thành 12,62 giây, so với 0,76426 và 13,91 giây của SelectedBaseline. Chênh lệch thời gian đến chủ yếu từ thời gian chờ giảm. Tại R0,5, cả ba DRL giảm thời gian chờ nhưng cũng giảm f\_rel so với đối chứng. Tại T600, DQN đạt f\_rel = 0,89165, cao hơn mức 0,84706. Mức tăng chất lượng tương đối đi cùng mức tăng cả thời gian chờ và thời gian thực thi.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.200000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.180000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.220000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.220000\linewidth-2\tabcolsep\relax}}
+\caption{Proxy F và trung bình các phân vị thời gian theo phiên}\label{tab:tails}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{Chính sách} & \reporttablehead{F} & \reporttablehead{TB p95 (s)} & \reporttablehead{TB p99 (s)} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{Chính sách} & \reporttablehead{F} & \reporttablehead{TB p95 (s)} & \reporttablehead{TB p99 (s)} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Base & BL & 0,3687 & 48,17 & 64,50 \\
+\rowcolor{ReportStripe} Base & PPO & 0,3682 & 45,93 & 85,63 \\
+Base & DQN & 0,3732 & 36,45 & 85,81 \\
+\rowcolor{ReportStripe} Base & DDQN3 & 0,3708 & 37,01 & 87,16 \\
+R0,5 & BL & 0,3570 & 134,13 & 158,09 \\
+\rowcolor{ReportStripe} R0,5 & PPO & 0,3478 & 92,52 & 147,36 \\
+R0,5 & DQN & 0,3579 & 95,49 & 188,92 \\
+\rowcolor{ReportStripe} R0,5 & DDQN3 & 0,3521 & 99,51 & 155,91 \\
+T600 & BL & 0,3616 & 35,53 & 59,25 \\
+\rowcolor{ReportStripe} T600 & PPO & 0,3629 & 43,96 & 139,07 \\
+T600 & DQN & 0,3731 & 32,51 & 154,27 \\
+\rowcolor{ReportStripe} T600 & DDQN3 & 0,3708 & 33,90 & 156,25 \\
+OL & BL & 0,3350 & 1537,39 & 1826,84 \\
+\rowcolor{ReportStripe} OL & PPO & 0,3452 & 1731,43 & 1957,64 \\
+OL & DQN & 0,3288 & 1176,33 & 1452,63 \\
+\rowcolor{ReportStripe} OL & DDQN3 & 0,3343 & 1206,58 & 1498,38 \\
+\end{longtable}\endgroup
+
+DQN có trung bình p99 theo phiên cao hơn đối chứng 33,04\% ở Base, 19,50\% ở R0,5 và 160,38\% ở T600. Ví dụ, tại T600, p99 tăng từ 59,25 lên 154,27 giây mặc dù p95 giảm từ 35,53 xuống 32,51 giây. Các chênh lệch phân vị này được báo theo thống kê mô tả. Tại OL, DQN có thời gian hoàn thành thấp hơn đối chứng nhưng điểm thấp hơn do chất lượng tương đối trung bình cũng giảm.
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.210000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.230000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.280000\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}m{\dimexpr 0.280000\linewidth-2\tabcolsep\relax}}
+\caption{Độ lệch chuẩn của điểm theo seed và workload}\label{tab:spread}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{DRL} & \reporttablehead{SD seed} & \reporttablehead{SD workload} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Kịch bản} & \reporttablehead{DRL} & \reporttablehead{SD seed} & \reporttablehead{SD workload} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Base & PPO & 0,0141 & 0,0653 \\
+\rowcolor{ReportStripe} Base & DQN & 0,0027 & 0,0564 \\
+Base & DDQN3 & 0,0050 & 0,0561 \\
+\rowcolor{ReportStripe} R0,5 & PPO & 0,0058 & 0,0833 \\
+R0,5 & DQN & 0,0121 & 0,0699 \\
+\rowcolor{ReportStripe} R0,5 & DDQN3 & 0,0076 & 0,0734 \\
+T600 & PPO & 0,0139 & 0,0214 \\
+\rowcolor{ReportStripe} T600 & DQN & 0,0078 & 0,0213 \\
+T600 & DDQN3 & 0,0107 & 0,0201 \\
+\rowcolor{ReportStripe} OL & PPO & 0,2130 & 0,0973 \\
+OL & DQN & 0,0468 & 0,0923 \\
+\rowcolor{ReportStripe} OL & DDQN3 & 0,0594 & 0,0860 \\
+\end{longtable}\endgroup
+
+Độ phân tán theo seed của DQN tại Base là 0,0027 trong khi SD qua workload là 0,0564. Ở OL, PPO có SD seed 0,2130. Hai cấp tổng hợp giúp phân biệt độ nhạy theo khởi tạo huấn luyện với biến động theo đầu vào. Các chính sách trong các bảng trọng tâm không phát sinh retry trong lượt đánh giá này.
+
+\reportsubsection{4.3. Đường học trên tập thẩm định}
+
+\begin{figure}[H]
+\centering\captionstyle{\centering}
+\includegraphics[width=0.976\linewidth]{graphics/main.png}
+\caption{Đường học thẩm định tại Base, R0,5, T600 và OL}\label{fig:main}
+\end{figure}
+
+Mỗi đường biểu diễn điểm thẩm định trung bình của 10 mô hình cùng thuật toán và kịch bản. Vùng tô là một SD giữa seed ở mỗi mốc. Tập thẩm định được dùng để theo dõi quá trình học và chọn cấu hình. Kết luận so sánh chính sách dựa vào workload đánh giá riêng. Phụ lục D trình bày thêm đường học theo độ rộng và ngân sách.

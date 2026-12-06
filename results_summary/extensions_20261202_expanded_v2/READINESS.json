@@ -1,0 +1,26 @@
+{
+  "budget_per_job": 49152,
+  "checkpoint_files_verified": 12,
+  "completed_training_jobs": 120,
+  "full_bank_probe_resume_steps": [
+    4096,
+    8192
+  ],
+  "jobs": 120,
+  "peak_coretemp_sample_celsius": 94,
+  "pending": [
+    "Complete120trainingjobs",
+    "Lock/evaluate expanded models with tails/strata/fallback",
+    "Separate exploratory statistics/report"
+  ],
+  "probe_workers": 6,
+  "raw_root": "results/extensions_20261202_expanded_v2",
+  "recorded_training_steps": 5898240,
+  "retained_steps": 98304,
+  "signal_smoke": "SIGTERM -> snapshots ->controllerexit0/paused",
+  "source_sha256": "cb14db1dec559f1e5c87f47fcbd914feb66cff65abd135423bb5de7f9e430a0c",
+  "study_training_status": "120completed_training;expanded final evaluation pending",
+  "tests_passed": 28,
+  "thermal_scope": "Short probes only;not sustained validation;temperature sampled,not auto-paused",
+  "total_steps": 5898240
+}

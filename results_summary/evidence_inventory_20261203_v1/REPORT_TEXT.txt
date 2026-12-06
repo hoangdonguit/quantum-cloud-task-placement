@@ -1,0 +1,1758 @@
+NT409 • Project 6
+
+                 NT409 - TÍNH TOÁN LƯỢNG TỬ VÀ ỨNG DỤNG
+       Đồ án 6: Phân bổ tác vụ lượng tử - So sánh heuristic và học tăng cường sâu
+                                      Thành viên:
+                                                          Mức độ hoàn thành công
+Tên thành viên                          MSSV
+                                                                   việc
+Nguyễn Đăng Khoa                    24520820                      100%
+Nguyễn Thành Nghĩa                  24521147                      100%
+Hoàng Xuân Đồng                     23520297                      100%
+                   Giảng viên hướng dẫn: Thạc sĩ Phan Trung Phát
+              BÁO CÁO CHỈNH LÝ - NGÀY 02 THÁNG 12 NĂM 2026
+     Kho mã nguồn: https://github.com/hoangdonguit/quantum-cloud-task-placement
+
+
+
+
+                                        Trang 1
+NT409 • Project 6
+
+                                                         MỤC LỤC
+1. Câu hỏi nghiên cứu và kết quả chính.................................................................................3
+2. Hệ thống, hành động và thời gian hoàn thành....................................................................3
+3. Dữ liệu, runtime và chất lượng ước lượng.........................................................................4
+3.1. Dữ liệu và cách phân chia............................................................................................... 4
+3.2. Thời gian thực thi và nguồn tham số...............................................................................5
+3.3. Chỉ số chất lượng và hàm mục tiêu.................................................................................6
+3.4. Chỉ số đánh giá và cấp tổng hợp.....................................................................................7
+4. Chính sách và cấu hình học................................................................................................ 9
+4.1. Heuristic và đối chứng tinh chỉnh.................................................................................10
+4.2. Ba thuật toán DRL.........................................................................................................11
+5. Giao thức, thống kê và rà soát tính đúng..........................................................................13
+5.1. Chọn cấu hình trước đánh giá........................................................................................13
+5.2. Đơn vị lấy mẫu và họ kiểm định................................................................................... 14
+5.3. Trường hợp suy biến PPO ở W7...................................................................................14
+6. Kết quả tổng hợp và đánh đổi vận hành...........................................................................15
+6.1. So với ba heuristic gốc và đối chứng mạnh...................................................................18
+6.2. Base, cường độ đến và bộ tác vụ dài.............................................................................19
+7. Đánh giá ngoài miền và phân tích bổ sung......................................................................21
+7.1. Nguồn và mức độc lập của bộ ngoài miền....................................................................21
+7.2. Thiết kế từng phép so bổ sung.......................................................................................24
+8. Hàng đợi, gián đoạn tài nguyên và phối hợp tác nhân.....................................................25
+9. Các bộ kiểm chứng Aer và phạm vi kết luận...................................................................30
+10. Giới hạn và kết luận....................................................................................................... 31
+Tài liệu tham khảo................................................................................................................ 31
+Phụ lục A. Kịch bản và đối chứng đã chọn..........................................................................33
+Phụ lục B. Thay đổi giao thức giữa hai bộ...........................................................................40
+Phụ lục C. Các phép so bổ sung theo chiều chênh lệch.......................................................42
+Phụ lục D. Mục tiêu học và các đường học..........................................................................55
+Phụ lục E. Truy vết và tái lập...............................................................................................61
+
+
+
+
+                                                            Trang 2
+NT409 • Project 6
+
+1. Câu hỏi nghiên cứu và kết quả chính
+    Đồ án khảo sát bài toán phân bổ tác vụ lượng tử trực tuyến. Mỗi khi một mạch đến hệ
+thống, bộ điều phối chọn tài nguyên thực thi dựa trên hàng đợi và chất lượng ước lượng.
+Câu hỏi nghiên cứu là: học tăng cường sâu (Deep Reinforcement Learning, DRL) có lợi
+trong điều kiện nào so với phương pháp kinh nghiệm (heuristic) đã tinh chỉnh, và lợi ích đó
+đi kèm đánh đổi thời gian ra sao?
+   Bộ thực nghiệm chính gồm 21 kịch bản, ba thuật toán DRL và 12 heuristic cố định.
+SelectedBaseline là đối chứng mạnh được chọn riêng cho mỗi kịch bản từ 68 ứng viên trên
+tập thẩm định (validation). Mỗi cặp kịch bản - DRL có 10 seed huấn luyện, tức 10 giá trị
+khởi tạo bộ sinh số ngẫu nhiên. Mỗi mô hình được đánh giá trên cùng 500 bộ tác vụ
+(workload). Seed mới không đồng nghĩa với mạch lượng tử mới.
+   Ba thuật toán được so sánh là Maskable Proximal Policy Optimization (MaskablePPO,
+ký hiệu PPO trong bảng), Deep Q-Network (DQN) và DDQN3. DDQN3 là tổ hợp do
+nhóm triển khai, gồm Double DQN, kiến trúc Dueling và mục tiêu ba bước. Báo cáo tách
+kết quả cao hơn về trung bình khỏi kết luận có ý nghĩa thống kê và giữ lại các trường hợp
+DRL thua đối chứng.
+   Dữ liệu gốc tái lập bảng ban đầu với 22 thắng, 21 thua và 20 trường hợp chưa bác bỏ
+H₀. H₀ giả định trung bình chênh lệch điểm theo seed huấn luyện bằng 0, với bộ workload
+cố định. Một phép so PPO tại W7 có phương sai theo seed bằng 0, khiến kiểm định t không
+xác định, nhưng mã tổng hợp cũ gán p = 0. Bản chỉnh lý giữ nguyên kết quả đo, đánh dấu
+phép so này là không kiểm định được và dành cho nó một vị trí bảo thủ trong hiệu chỉnh
+Holm. Bảng 1 trình bày kết quả đã đính chính.
+   Nhãn cao hơn hoặc thấp hơn trong bảng kiểm định yêu cầu p đã hiệu chỉnh Holm nhỏ
+hơn 0,05. Chưa bác bỏ H₀ không chứng minh tương đương. Trường hợp không kiểm định
+được vẫn có trung bình, chênh lệch và khoảng tin cậy mô tả, nhưng không được suy diễn ý
+nghĩa thống kê từ p = 0.
+Bảng 1. Kết quả kiểm định chính sau rà soát
+DRL          Cao hơn          Thấp hơn        Chưa bác bỏ          Không kiểm định
+PPO                       2               8                     10                1
+DQN                      10               6                      5                0
+DDQN3                    10               6                      5                0
+
+2. Hệ thống, hành động và thời gian hoàn thành
+    Trong bộ chính, hành động của tác nhân là chọn một nút xử lý. Mỗi nút phục vụ một tác
+vụ tại một thời điểm theo nguyên tắc đến trước phục vụ trước (First In First Out, FIFO),
+không ngắt tác vụ đang chạy. Mặt nạ khả thi loại nút thiếu qubit khi chọn hành động và khi
+tính mục tiêu học. Véc-tơ quan sát compact58 mô tả tác vụ, thuộc tính nút, hàng đợi, thời
+gian/chất lượng ước lượng và ba đặc trưng tiến độ hoặc tuổi bộ điều phối. Kích thước
+tương ứng là 58, 38 và 108 với 5, 3 và 10 nút.
+
+
+                                         Trang 3
+NT409 • Project 6
+
+    Một tác vụ (task) gồm một mạch và số lần thực thi yêu cầu (shots). Bộ tác vụ
+(workload) gồm danh sách tác vụ và thời điểm đến. Nút (node) là tài nguyên xử lý lượng
+tử. Trạng thái đầy đủ của simulator được phân biệt với véc-tơ quan sát mà tác nhân nhận
+được. Checkpoint là bản lưu mô hình. Các tên trường như state, observation, action và
+mask được giữ nguyên trong mã và tệp bằng chứng để truy vết.
+                                 bi =max ( ai +d i , u j ) , f i =bi +e i j (1)
+
+    Trong (1), i chỉ tác vụ và j chỉ nút được chọn. a ᵢ là thời điểm đến gốc, d ᵢ là độ trễ điều
+phối tích lũy, uᵢ là thời điểm nút j rảnh, còn bᵢ và fᵢlà thời điểm bắt đầu và kết thúc. Tất cả
+có đơn vị giây mô phỏng. Quy tắc FIFO này do nhóm thực thi với giả định một tác vụ chạy
+trên mỗi nút. Nó không mô tả độ trễ đám mây đã đo trên phần cứng.
+                                W i =bi − ai , T i =f i − ai =W i +e i j (2)
+
+    Trong (2), Wᵢ = bᵢ - aᵢ là thời gian chờ từ lúc đến đến lúc bắt đầu. T ᵢ = f ᵢ - a ᵢ là thời gian
+hoàn thành, gồm thời gian chờ và thời gian thực thi e ᵢⱼ. Phép phân rã kế thừa DRLQ, Mục
+III-B, công thức (1) [2]. T không phải thống kê t của phép kiểm và không phải thời gian
+kết thúc toàn bộ bộ tác vụ.
+   Xét một tác vụ 5 qubit có thể chạy trên hai nút. Nút A chờ 0 s, thực thi 2 s và có f_rel =
+0,9. Nút B chờ 3 s, thực thi 1 s và có f_rel = 1. Với β = 1, t_max = 120 s và hàm chi phí
+log1p, phần thưởng lần lượt xấp xỉ 0,87615 và 0,95269. FastestNode chọn B, GreedyFlow
+chọn A và GreedyScore chọn B. Ví dụ cho thấy điểm tổng hợp cao hơn có thể đi cùng thời
+gian hoàn thành dài hơn.
+   Khi chọn nút thiếu qubit, simulator áp dụng hình phạt thử lại (retry) và tăng đồng hồ
+điều phối thêm 1 s. Sau tối đa năm lần thử lại, hệ thống chọn dự phòng nút lớn nhất. Độ trễ
+điều phối còn lại được chuyển sang tác vụ kế tiếp. DRLQ_GreedyWait cố ý bỏ qua sức
+chứa để khảo sát cơ chế phân lịch lại. Với chính sách có mặt nạ khả thi, nhánh này thường
+không xảy ra. Đây không phải bản tái hiện đầy đủ DRLQ.
+
+3. Dữ liệu, runtime và chất lượng ước lượng
+
+3.1. Dữ liệu và cách phân chia
+    Hai CSV từ QSimPy chứa đặc trưng MQT Bench đã biên dịch theo lớp tài nguyên
+ibmq7/16/27/127. Nhóm gộp hai nguồn rồi chia theo cặp họ mạch - độ rộng, giữ nguyên
+thứ tự và số lần xuất hiện của bản ghi. Tập huấn luyện có 45.236 bản ghi thuộc 444 nhóm,
+tập thẩm định có 7.334 bản ghi thuộc 72 nhóm và tập giữ ngoài huấn luyện có 7.430 bản
+ghi thuộc 72 nhóm. Ba tập không giao nhóm. Bản ghi lặp không phải ứng dụng độc lập. Do
+thiếu QASM gốc, chưa thể chứng minh mọi mạch độc lập hoàn toàn về định danh hoặc
+chức năng.
+   Tập đánh giá lịch sử đã được xem trong quá trình phát triển. Đổi seed hoặc tăng từ 200
+lên 500 bộ tác vụ không tạo một tập đánh giá mù mới. Vì vậy, kết quả chính là phân tích
+hồi cứu trên các nhóm được giữ ngoài huấn luyện. Giới hạn này vẫn được giữ khi diễn giải
+kết quả và không thay đổi bằng cách đặt lại tên tập dữ liệu.
+
+                                                  Trang 4
+NT409 • Project 6
+
+3.2. Thời gian thực thi và nguồn tham số
+                                          Di j Si
+                                 ei j =           , v j =19.95 C j (3)
+                                           vj
+
+    Trong (3), Dᵢ ⱼ là độ sâu mạch sau biên dịch theo lớp tài nguyên của nút j, S ᵢ là số shots
+và vⱼ là thông lượng lớp độ sâu một mỗi giây mô hình (Depth-1 Circuit Per Second,
+D1CPS). Cⱼ là CLOPS. Công thức eᵢⱼ = Dᵢⱼ Sᵢ/vⱼ kế thừa DRLQ, Mục III-B, công thức (2)
+[2]. Riêng phép vⱼ = 19,95 Cⱼ kế thừa mã IBMQNode của QSimPy tại commit đã khóa
+[12]. Nguồn công thức runtime và nguồn hệ số chuyển đổi là hai mức bằng chứng khác
+nhau.
+    CLOPS (Circuit Layer Operations Per Second) đo thông lượng lớp mạch trong một quy
+trình chuẩn. Theo Wack và cộng sự, Mục III.3 [11], quy trình này gồm cả chi phí biên dịch
+và vận hành, không phải xung nhịp cổng vật lý. Phụ lục VI bàn về mạch độ sâu một nhưng
+không xác minh chính xác hệ số 19,95 cho mười nút của đồ án. Quantum Volume (QV) là
+chỉ số chuẩn không đơn vị, khác số qubit. QV được lưu nhưng không trực tiếp tham gia
+phần thưởng hoặc runtime. Tốc độ trong bản chụp tham số chưa được đo độc lập cho
+workload hiện tại.
+   Dữ liệu hiệu chuẩn (calibration) lấy từ các backend giả lập ngoại tuyến của Qiskit. Lỗi
+một qubit, hai qubit và đọc kết quả được tổng hợp bằng trung vị. T1/T2 và thời lượng cổng
+được lưu trong JSON. T2 là một đặc trưng quan sát, không phải hạng suy giảm kết hợp
+tường minh trong chỉ số F. Sức chứa nút là cố định. Điều kiện width ≤ 27 chỉ lọc độ rộng
+mạch đầu vào, không sinh ngẫu nhiên sức chứa nút.
+Bảng 2. Thông số nút trong bản chụp hiệu chuẩn
+Nút                          Qubit       QV            CLOPS          D1CPS
+sherbrooke                          127           32             904          18034,8
+washington                          127           64             850          16957,5
+kolkata                               27        128            2000           39900,0
+mumbai                                27        128            1800           35910,0
+cairo                                 27          64           2400           47880,0
+hanoi                                 27          64           2300           45885,0
+guadalupe                             16          32           2400           47880,0
+perth                                  7          32           2900           57855,0
+lagos                                  7          32           2700           53865,0
+nairobi                                7          32           2600           51870,0
+   CLOPS giữ nguyên giá trị trong bản chụp tham số. D1CPS được suy ra bằng hệ số
+19,95 và có đơn vị lớp độ sâu một mỗi giây mô hình, không phải số cổng lượng tử mỗi
+giây. T1/T2 tính bằng µs, thời lượng cổng hai qubit tính bằng ns. Các lỗi một qubit, hai
+qubit và đọc kết quả không có đơn vị. Nhóm không điều chỉnh các giá trị này để khớp kết
+quả mong muốn.
+
+
+
+
+                                                Trang 5
+NT409 • Project 6
+
+3.3. Chỉ số chất lượng và hàm mục tiêu
+                                     log F i j =N 2 ,i j log ( 1 − ε 2 , j )
+                                                                                         (4)
+                           + N 1 ,i j log ( 1− ε 1 , j ) + N m ,i j log ( 1− ε r o , j )
+
+    Trong (4), N₂,ᵢⱼ, N₁,ᵢⱼ và Nₘ,ᵢⱼ là số cổng hai qubit, cổng một qubit và phép đo theo lớp
+tài nguyên. ε₂,ⱼ, ε₁,ⱼ và ε_ro,ⱼ là lỗi trung vị tương ứng của nút. F ᵢⱼ = exp(log F ᵢⱼ) là chỉ số
+thay thế cho khả năng không lỗi trong một lần thực thi, không phải xác suất cả 1.024 shots
+đều không lỗi. Ý tưởng tích các xác suất không lỗi liên quan QFOR, Mục 3.3.1 [3]. Cách
+dùng số cổng theo lớp và lỗi trung vị là phần nhóm thích nghi.
+
+                                                (
+                              f r e l ,i j =exp log F i j − max log F i k
+                                                               k ∈ Ai            ) (5)
+    Trong (5), Aᵢ là tập nút đủ qubit cho tác vụ i. f_rel,ᵢⱼ chuẩn hóa F của nút j theo F lớn
+nhất trên cùng tác vụ và tập khả thi. Đại lượng này không đơn vị, nằm trong [0,1]. Tính
+trong miền logarit giúp ổn định khi F nhỏ. F và f_rel không đồng nhất với độ trung thực
+trạng thái (state fidelity) hoặc xác suất đầu ra đúng. Giá trị của nút không khả thi không
+được xem là chất lượng đã đo.
+                                        ln ( 1+T i /t max )
+                           c ( T i )=                       =log 2 ( 1+T i /t max ) (6)
+                                              ln 2
+   Trong (6), c(Tᵢ ) là chi phí thời gian không đơn vị và t_max = 120 s là thang chuẩn hóa
+do nhóm chọn. c(120 s) = 1, nhưng log1p không bị chặn tại 1 nên thời gian lớn hơn 120 s
+có thể làm phần thưởng âm. Nhóm thiết kế biến thể này bên cạnh chi phí bị chặn và chi phí
+tuyến tính. Hai kịch bản đổi hàm chi phí có mục tiêu khác, không được so điểm gốc như
+cùng một thước đo.
+                                           r i =f r e l ,i j − β c ( T i ) (7)
+
+   Trong (7), rᵢ là phần thưởng khi phân bổ thành công tác vụ, β là trọng số thời gian
+không đơn vị. Kịch bản Base dùng β = 1. Tham số này điều chỉnh đánh đổi giữa chất lượng
+và thời gian. Ý tưởng kết hợp hai mục tiêu lấy cảm hứng từ bài toán lập lịch quan tâm chất
+lượng, nhưng chuẩn hóa log1p và tham số của (6)-(7) là thiết kế của nhóm [10].
+                                                               N
+
+                                                              ∑ r i − ∑ p ℓ (8)
+                                                                        ℓ∈R
+                             p κ = p 0 ( 1+0.1 κ ) , J = i=1
+                                                                        N
+   Trong (8), κ đếm số lần thử lại trước lần thất bại đang xét. p ₀ = 1 là mức phạt gốc, nên
+mức phạt tăng theo 1 + 0,1κ. N là số tác vụ của phiên xử lý (episode) và R là tập lần thử lại
+bị phạt. J là điểm đánh giá phiên (score), bằng tổng phần thưởng tác vụ trừ hình phạt rồi
+chia N, không chiết khấu. Mẫu số không phải số lần cập nhật tham số hoặc số shots. Cơ
+chế phạt và chuyển tiếp độ trễ điều phối do nhóm thiết kế.
+
+
+
+
+                                                      Trang 6
+NT409 • Project 6
+
+
+3.4. Chỉ số đánh giá và cấp tổng hợp
+Bảng 3. Các chỉ số được sử dụng, phần 1/2
+Tên/ký hiệu     Định nghĩa                  Đơn vị         Chiều tốt   Cấp tổng hợp                 Nơi tính
+Điểm J          Theo (8), gồm hình phạt     Không đơn      Cao         Tác vụ → phiên → seed/bộ     src/env.py:metrics
+                                            vị                         đánh giá
+Hoàn thành T    Kết thúc - đến gốc          s mô phỏng     Thấp        Tác vụ, TB mỗi phiên         src/env.py:step
+Thời gian chờ   Bắt đầu - đến gốc           s mô phỏng     Thấp        Tác vụ, TB mỗi phiên         src/env.py:step
+W
+Thực thi e      Độ sâu × shots / D1CPS      s mô phỏng     Thấp        Tác vụ/nút                   src/env.py
+F               exp(log F) theo (4)         Không đơn      Cao         Tác vụ, TB mỗi phiên         src/env.py:_prep
+                                            vị
+f_rel           F / F lớn nhất khả thi      Không đơn      Cao         Tác vụ, TB mỗi phiên         src/env.py:_prep
+                                            vị
+p95/p99(T)      Phân vị tác vụ trong một    s mô phỏng     Thấp        Sau đó lấy TB qua workload   src/env.py:metrics
+                workload
+SD seed         SD của TB theo seed         Cùng đơn vị    Không là    10 seed của bộ đánh giá      Script tổng hợp
+                                            chỉ số         mục tiêu
+
+
+
+
+                                                          Trang 7
+NT409 • Project 6
+
+Bảng 4. Các chỉ số được sử dụng, phần 2/2
+Tên/ký hiệu   Định nghĩa                       Đơn vị          Chiều tốt    Cấp tổng hợp           Nơi tính
+SD workload   SD của các TB workload sau lấy   Cùng đơn vị     Không là     500 workload           Script tổng hợp
+              TB qua seed                      chỉ số          mục tiêu
+CI 95%        Khoảng bootstrap chênh lệch      Cùng đơn vị     Diễn giải    Seed và workload       Script kiểm toán
+              ghép cặp                         chỉ số          phạm vi
+Thử lại       Số lần phạt do không khả thi     Lần             Thấp         Phiên                  src/env.py
+Dự phòng tín Không có tín hiệu, dùng phân xử   Tỷ lệ/tác vụ    Chẩn đoán    Chỉ hệ phối hợp        extensions/
+hiệu          dự phòng                                                                             cooperative.py
+Độ trung thực Kỳ vọng ma trận mật độ nhiễu     Không đơn       Cao          Chỉ bộ Aer mới         Bộ kiểm Aer mới
+trạng thái    trên trạng thái lý tưởng thuần   vị
+TV (biến      ½ tổng |p_noisy - p_ideal|       Không đơn       Thấp         Phân phối đầu ra Aer   Bộ kiểm Aer mới
+phân toàn                                      vị
+phần)
+Z-success     Tần suất 0…0 hoặc 1…1 của        Xác suất        Cao theo     Chỉ bộ Aer cũ          Bộ kiểm Aer cũ
+              Bell/GHZ                                         định nghĩa
+
+
+
+
+                                                              Trang 8
+NT409 • Project 6
+
+    Độ lệch chuẩn (standard deviation, SD) khác sai số chuẩn. Khoảng tin cậy (confidence
+interval, CI) không mô tả độ phân tán của từng phiên. p95/p99 được tính trong mỗi
+workload rồi lấy trung bình, không tính bằng cách gộp mọi tác vụ. Heuristic xác định
+không có trục seed huấn luyện, nên SD trên trục này được ghi không áp dụng, không điền
+bằng 0. Nhánh dự phòng do không có tín hiệu nhận tác vụ trong cooperative khác với thử
+lại vì thiếu qubit và khác nhánh chọn nút lớn nhất của simulator chính.
+
+4. Chính sách và cấu hình học
+
+
+
+
+                                        Trang 9
+NT409 • Project 6
+
+
+4.1. Heuristic và đối chứng tinh chỉnh
+Bảng 5. Cơ chế 12 heuristic và họ tinh chỉnh
+Chính sách                    Cơ chế                                                   Lưu ý
+Random                        Chọn đều trong các nút khả thi                           Khởi tạo lại ngẫu nhiên theo workload
+RoundRobin                    Luân phiên nút, bỏ nút thiếu sức chứa                    Trạng thái con trỏ riêng
+DRLQ_GreedyWait               Chờ ít nhất, bỏ qua sức chứa                             Khảo sát thử lại
+FastestNode                   Thời gian thực thi e nhỏ nhất                            Lọc khả thi, hòa theo chỉ số
+BestFidelity                  log F lớn nhất                                           Lọc khả thi, hòa theo chỉ số
+GreedyWait                    Ưu tiên thời gian chờ, rồi thực thi                      So thứ tự từ điển
+LeastQueue                    Ưu tiên số tác vụ chờ, thời gian chờ, rồi thực thi       So thứ tự từ điển
+GreedyFlow                    Tổng thời gian chờ và thực thi nhỏ nhất                  Không tối ưu trực tiếp điểm J
+HybridQueueSpeed              D1CPS / (q + 1) lớn nhất                                 Luật nhóm, q là số tác vụ chờ
+HybridFidelityQueue           Lọc F ≥ 0,9 trung bình F khả thi, rồi chọn chờ ít nhất   Luật nhóm, tính trong miền logarit
+HybridEfficiencyRatio         log F - log(wait + exec + 10⁻⁹) lớn nhất                 Luật do nhóm thiết kế
+GreedyScore                   f_rel - β c(T dự đoán) lớn nhất                          Tham lam theo phần thưởng
+GreedyScoreTuned              Theo (9), tinh chỉnh m và λ                              Họ luật nhóm, khác nhãn SelectedBaseline
+
+
+
+
+                                                              Trang 10
+NT409 • Project 6
+
+
+                                            (
+                         j * =arg max f r e l ,i j − m β c ( T i j ) − λ
+                                   j ∈ Ai
+                                                                            ei j
+                                                                           t max   ) (9)
+    Trong (9), j* là nút được chọn, Aᵢ là tập khả thi và T ᵢⱼ là thời gian hoàn thành dự đoán
+từ trạng thái hiện tại cùng tuổi bộ điều phối. m điều chỉnh trọng số thời gian. λ phạt thêm
+thời gian thực thi đã chuẩn hóa eᵢⱼ/t_max. Hai tham số không có đơn vị. Đây là họ luật do
+nhóm xây dựng. Tập thẩm định chọn từ 12 heuristic và 56 cặp: m ∈ {0,5;1;1,5;2;3;4;6;8},
+λ ∈ {0;0,125;0,25;0,5;1;2;4}. Nếu hòa, chọn ứng viên đứng trước trong thứ tự cố định.
+SelectedBaseline là tên đối chứng đã khóa theo kịch bản, không phải giá trị lớn nhất trên
+tập đánh giá.
+
+4.2. Ba thuật toán DRL
+    MaskablePPO dùng SB3-Contrib [5], còn DQN/DDQN3 được triển khai bằng PyTorch.
+MaskablePPO gồm mạng chính sách (actor) và mạng giá trị (critic), cập nhật theo mục tiêu
+PPO có chặn tỉ số xác suất, đồng thời loại hành động không khả thi. DQN dùng bộ nhớ
+kinh nghiệm (replay buffer), mạng chính đang học và mạng mục tiêu được đồng bộ định
+kỳ. DDQN3 bổ sung phép tách chọn/định giá của Double DQN, kiến trúc Dueling và mục
+tiêu ba bước. Mạng MLP (Multilayer Perceptron) là mạng nhiều lớp kết nối đầy đủ. Tổ hợp
+DDQN3 không phải bản tái hiện đầy đủ Rainbow. Phân tích loại bỏ thành phần dùng để
+kiểm tra vai trò của chúng, không mặc định mọi thành phần đều có lợi. Không gian chọn
+nút hữu hạn phù hợp với phân phối hành động của PPO và giá trị Q theo từng hành động
+của DQN. PPO dùng đợt trải nghiệm mới, còn DQN/DDQN3 tái sử dụng kinh nghiệm
+trong bộ nhớ. Các mục tiêu học được định nghĩa ở Phụ lục D.
+
+
+
+
+                                                Trang 11
+NT409 • Project 6
+
+Bảng 6. Cấu hình đã chọn trên tập thẩm định
+Tham số               Bộ chính mới                                        Ý nghĩa/nguồn
+Quan sát              compact58: 5 + 10M + 3                              M là số nút, không dùng lại checkpoint 55 chiều
+Mạng/bộ nhớ           MLP 128×128, bộ nhớ 50.000 mẫu                      Kiến trúc học, không đổi simulator
+PPO                   lr 3e-4; γ 0,99; entropy 0,01                       Thu 400 bước, lô 200 mẫu, 10 lượt học trên lô
+DQN/DDQN3             lr 1e-4; γ 0,99; target 2.000 step                  Batch 128; train_freq 2; learning_starts 1.000
+Khám phá              Giảm ε trong 40.000 bước                            Theo bước môi trường, không tỷ lệ ngân sách
+Ngân sách             1 triệu bước/lần chạy, trừ trục ngân sách riêng     Chọn bằng khảo sát thẩm định
+Bộ tác vụ Base        60 tác vụ, Poisson 0,2 tác vụ/s, 1.024 shots        Width ≤ 27. Node: washington, kolkata, hanoi, perth, lagos
+Seed huấn             Huấn luyện 2000-2009, đánh giá 90000-90499          10 × 500 trong mỗi kịch bản
+luyện/đánh giá
+β và t_max            β = 1; t_max = 120 s                                Đổi β và đổi hàm phần thưởng là nghiên cứu riêng
+   Trong bảng cấu hình, lr là tốc độ học và entropy là hệ số khuyến khích khám phá của PPO. Thu thập 400 bước tạo dữ liệu cho các lô
+200 mẫu, được duyệt qua 10 lượt. Với DQN/DDQN3, train_freq = 2 là chu kỳ cập nhật, learning_starts = 1.000 là số bước trước khi bắt
+đầu học từ bộ nhớ. ε ở dòng khám phá là xác suất chọn ngẫu nhiên, khác ε chặn tỉ số của PPO trong (17).
+
+
+
+
+                                                             Trang 12
+NT409 • Project 6
+
+    Một bước môi trường (step) là một lần tương tác. Thử lại có thể tốn bước mà chưa hoàn
+tất tác vụ. Nếu không thử lại và mỗi phiên có 60 tác vụ, 10 bước xử lý 10 tác vụ. 100 bước
+đi hết một phiên rồi xử lý 40 tác vụ của phiên tiếp theo. Shots là số lần thực thi mạch trong
+một tác vụ. Một lần cập nhật tham số khác một bước môi trường: PPO cập nhật nhiều lô
+mẫu nhỏ sau một đợt thu thập trải nghiệm, còn DQN cập nhật theo train_freq. Mạng mục
+tiêu DQN được đồng bộ theo bước môi trường trong phiên bản này.
+
+5. Giao thức, thống kê và rà soát tính đúng
+
+5.1. Chọn cấu hình trước đánh giá
+    Quy trình một kịch bản bắt đầu bằng tạo bộ tác vụ, dựng véc-tơ quan sát và mặt nạ khả
+thi, chọn nút, cập nhật hàng đợi, độ trễ và phần thưởng. Huấn luyện ghi đường học trên tập
+thẩm định. Sau đó chọn ngân sách, siêu tham số và đối chứng bằng thẩm định, khóa mô
+hình, cấu hình, phân chia và hash trước khi đánh giá cuối. Trong cùng kịch bản, mọi chính
+sách nhận cùng danh sách mạch, shots, thời điểm đến và thuộc tính nút. Hàng đợi tiến triển
+riêng theo chính sách, còn dấu vân tay đầu vào (fingerprint) phải khớp để ghép cặp.
+    Thử nghiệm ngân sách gồm 27 quỹ đạo huấn luyện, ghi mốc
+100.000/300.000/1.000.000 bước trên cùng đường học. Quy tắc chọn mức nhỏ nhất có
+điểm thẩm định cách các mức lớn hơn không quá 0,005 trên mọi thuật toán và kịch bản đại
+diện đã chọn một triệu bước. Tinh chỉnh DRL gồm 324 lần chạy: 12 ứng viên/thuật toán ×
+3 kịch bản × 3 seed. Cấu hình được chọn theo trung bình chín tổ hợp thẩm định. Kiểm toán
+tính lại điểm từ 324 CSV thẩm định cuối và 81 CSV tại các mốc, không chỉ đọc tệp trạng
+thái.
+    Tệp COMPLETE gắn kết quả với hash của khóa lựa chọn. Mã thực thi cũng tách lựa
+chọn cấu hình khỏi đánh giá cuối. Các bằng chứng này kiểm tra tính nhất quán của tệp và
+quy trình, nhưng không phải dấu thời gian độc lập chứng minh tập đánh giá chưa từng
+được xem. Vì tập đánh giá lịch sử đã được xem trong phát triển, bộ chính không được mô
+tả là một xác nhận mù mới.
+                                         H −1
+                                    G t = ∑ γ k r t +k (10)
+                                         k=0
+
+
+   Trong (10), G_t là tổng phần thưởng chiết khấu từ quyết định t, H là số bước còn xét
+trong quỹ đạo, r_{t+k} là phần thưởng và γ là hệ số chiết khấu. Mục tiêu học này theo
+Sutton và Barto, Mục 3.3 [13]. γ không chiết khấu điểm đánh giá J. Bộ chính dùng γ = 0,99
+đã chọn trước đánh giá. Phân tích gamma bổ sung không được dùng để chọn lại cấu hình
+chính sau khi xem kết quả.
+   Bộ chính có 630 lần huấn luyện (21 × 3 × 10). Các kịch bản ngân sách giữ riêng
+20k/50k/300k nên tổng là 551,10 triệu bước. Cộng 27 triệu bước thử ngân sách, 324 triệu
+bước tinh chỉnh và 720 triệu bước phân tích bổ sung, tổng là 1.622,10 triệu bước. Không
+cộng trùng các mốc trên cùng quỹ đạo hoặc gộp chạy thử kỹ thuật vào ngân sách khoa học.
+Thời lượng trong STATUS là tổng thời gian thực của từng tiến trình, gồm huấn luyện,
+
+
+
+                                          Trang 13
+NT409 • Project 6
+
+thẩm định và lưu mô hình, không phải thời gian trôi qua toàn máy hay thời gian CPU
+thuần.
+
+5.2. Đơn vị lấy mẫu và họ kiểm định
+
+                                                     (                      ) (11)
+                                                10              500
+                                        1      1
+                             J m e a n= ∑         ∑J
+                                       10 s=1 500 w=1 s , w
+
+   Trong (11), s = 1,…,10 đánh số seed huấn luyện 2000-2009. w = 1,…,500 đánh số
+workload 90000-90499. J_s,w là điểm của mô hình seed s trên workload w. Trung bình
+chính được lấy qua các trung bình theo seed, không coi 5.000 ô là 5.000 quan sát độc lập.
+SD huấn luyện tính từ 10 trung bình, còn SD workload tính từ 500 trung bình sau khi lấy
+trung bình qua seed.
+                                  Δ s , w =J sD, wR L − J bwa s e l i n e
+                                     500
+                                  1                                     (12)
+                           Δs=       ∑
+                                 500 w=1
+                                         Δ s , w , H 0 : E s ( Δ s ) =0
+
+   Trong (12), Δ_s,w là chênh lệch điểm ghép cặp DRL - đối chứng. Heuristic xác định
+dùng cùng véc-tơ điểm theo workload ở mọi seed. Δ_s là trung bình chênh lệch trên bộ
+workload cố định. H₀ xét kỳ vọng Δ_s theo tính ngẫu nhiên của quá trình huấn luyện bằng
+0, có điều kiện trên bộ workload này. Kiểm định t dùng 10 trung bình đó, không dùng
+5.000 ô như các mẫu độc lập.
+   CI 95% dùng bootstrap chéo 5.000 lần trên hai trục seed và workload của chênh lệch
+ghép cặp. CI chưa hiệu chỉnh đa so sánh. p_Holm được hiệu chỉnh riêng cho main63,
+original189, external retuned63, external frozen63 và từng họ phân tích bổ sung. CI và p
+phản ánh các phạm vi bất định khác nhau. Ngưỡng chênh lệch thực tiễn 0,005 được xét
+cùng dấu và độ lớn, không thay thế ngưỡng p = 0,05 và không phải phép kiểm tương
+đương.
+    Trong trường hợp thông thường, thống kê t bằng trung bình Δ_s chia cho SD của
+Δ_s/√10, dùng 9 bậc tự do và kiểm hai phía. p-value là xác suất đuôi dưới H ₀ theo mô hình
+kiểm định, không phải xác suất H₀ đúng. Holm sắp các p và điều chỉnh theo số phép so còn
+lại trong từng họ. Thống kê t khác thời gian hoàn thành T.
+                    B=27+324+551 ,10+720=1.622 ,10 triệu bước (13)
+   Trong (13), B là tổng ngân sách tính bằng triệu bước, chỉ gồm bộ chính và phân tích bổ
+sung mới. Bộ lịch sử có ngân sách và bộ workload khác, nên chi phí của nó không được
+dùng để mô tả lần thực nghiệm mới.
+
+5.3. Trường hợp suy biến PPO ở W7
+   Mười mô hình PPO W7 có hash tệp và tensor khác nhau, nhưng đều chọn Hanoi trên
+30.000 trạng thái của 500 workload, trùng BestFidelity. Vì chính sách truyền thẳng được
+đánh giá xác định, cùng hành động trên toàn quỹ đạo và cùng quy luật chuyển trạng thái
+dẫn đến cùng quỹ đạo trong phạm vi này. Các chỉ số đối chiếu lại cũng khớp dữ liệu gốc.
+
+
+                                                  Trang 14
+NT409 • Project 6
+
+Đây là kiểm hành vi có mục tiêu của 10 mô hình W7, không phải chạy lại toàn bộ 630 mô
+hình.
+   Do điểm theo workload giống nhau giữa các seed, độ phân tán seed quan sát bằng 0. SD
+khoảng 1,17×10⁻¹⁶ trong bảng trước là sai số làm tròn khi tổng hợp. Nhánh mã với SD = 0
+và trung bình khác 0 tạo p = 0. Ở bộ ngoài miền, sai số làm tròn tương tự có thể tạo p rất
+nhỏ. Bản chỉnh lý không áp dụng kiểm định t cho các trường hợp suy biến này, nhưng vẫn
+giữ trung bình, chênh lệch và CI mô tả theo workload.
+   Để giữ nguyên số phép so đã định sau khi xem kết quả, vị trí suy biến vẫn tham gia hiệu
+chỉnh Holm với giá trị giữ chỗ bảo thủ p_for_holm = 1. Đây không phải p hợp lệ của kiểm
+định t suy biến. Bảng ban đầu vẫn tái lập được, nhưng không còn cơ sở kết luận PPO W7
+thua có ý nghĩa theo seed. Chênh lệch khoảng -0,00224 còn nhỏ hơn ngưỡng thực tiễn
+0,005 về độ lớn. Không kiểm định được không đồng nghĩa tương đương.
+
+6. Kết quả tổng hợp và đánh đổi vận hành
+   Tên kịch bản được viết tắt để tránh ngắt các identifier dài. Phụ lục A ánh xạ tên đầy đủ.
+Hai bảng sau chứa đủ 21 × 15 điểm trung bình. Dấu * chỉ chính sách có trung bình cao
+nhất trong nhóm 15 cố định, không biểu thị thắng có ý nghĩa thống kê hoặc vượt mọi đối
+chứng tinh chỉnh. CSV giữ độ chính xác gốc. Điểm và chênh lệch được làm tròn nhất quán,
+còn p rất nhỏ dùng ký pháp khoa học.
+
+
+
+
+                                         Trang 15
+NT409 • Project 6
+
+Bảng 7. Điểm trung bình, phần 1/2
+Kịch bản   Random      RR          GW-DRLQ Fastest      BestF        GWait      LeastQ       GFlow
+Base           0,36759     0,34045   -0,22973   0,56868      0,39155    0,65832      0,65298     0,68981
+OL            -1,47602    -1,46148   -4,24783  -1,40734     -2,61379   -0,80999     -0,89233    -0,83225
+WB            -2,74845    -2,60537   -5,81193  -2,21046     -2,13192   -1,61892     -1,62727    -1,62509
+N10            0,47693     0,49125    0,48583   0,33020      0,39155    0,57104      0,57107     0,57208
+N3             0,11622     0,10368   -1,96487   0,48207      0,24167    0,54439      0,51797     0,54439
+R0,05          0,52272     0,51790    0,39439   0,85525      0,88219    0,79588      0,79580     0,81681
+R0,1           0,47680     0,46867    0,31439   0,79941      0,78783    0,73324      0,73235     0,76978
+R0,5           0,17190     0,15870   -1,94007   0,26545     -0,06547    0,47846      0,44311     0,46034
+R1             0,04627     0,03292   -2,34810   0,17152     -0,20010    0,33429      0,26056     0,31485
+Clip           0,43087     0,41389   -0,19785   0,62464      0,47920    0,68399      0,67878     0,71522
+Linear         0,37917     0,33281   -0,20534   0,59137      0,41464    0,68362      0,67797     0,71522
+S20k           0,36759     0,34045   -0,22973   0,56868      0,39155    0,65832      0,65298     0,68981
+S300k          0,36759     0,34045   -0,22973   0,56868      0,39155    0,65832      0,65298     0,68981
+S50k           0,36759     0,34045   -0,22973   0,56868      0,39155    0,65832      0,65298     0,68981
+T120           0,29502     0,23145   -0,30898   0,38962      0,07381    0,65279      0,64678     0,68244
+T20            0,44834     0,44293   -0,08109   0,73366      0,68455    0,66597      0,66107     0,70899
+T300           0,15041     0,02398   -0,35060   0,01714     -0,58434    0,65216      0,64602     0,67881
+T600           0,00158    -0,18021   -0,34364  -0,36189     -1,22334    0,65305      0,64755     0,68087
+W7             0,81090     0,81111    0,85599   0,85872      0,98176    0,81616      0,81616     0,81735
+W16            0,67481     0,66969    0,60568   0,87226      0,89454    0,81570      0,81555     0,84159
+W50           -1,34931    -1,03690   -4,09801  -0,79737     -0,76032   -0,77981     -0,78044    -0,77434
+
+
+
+
+                                                  Trang 16
+NT409 • Project 6
+
+Bảng 8. Điểm trung bình, phần 2/2
+Kịch bản   HSpeed        HFQueue      Ratio          GScore         PPO          DQN              DDQN3
+Base             0,68904      0,73319        0,74360        0,75182      0,75993 0,78273 *               0,77668
+OL              -0,81102     -0,60014       -0,49058       -0,63916     -0,87399       -0,49467   -0,47764 *
+WB              -1,62094     -1,64857       -1,43253       -1,53428     -1,54286       -1,42402   -1,35168 *
+N10              0,56912      0,71776        0,78274        0,80493      0,81337 0,81809 *               0,81780
+N3               0,55500      0,51733        0,58807        0,57839      0,58020        0,60528   0,63198 *
+R0,05            0,80821      0,84640        0,87188 0,90023 *           0,89855        0,89535          0,89668
+R0,1             0,76362      0,81112        0,83376 0,86275 *           0,85989        0,86116          0,86128
+R0,5             0,47723      0,56956        0,56383        0,56943      0,59061        0,59313   0,60171 *
+R1               0,33194      0,46465        0,46368        0,47962      0,48582 0,51073 *               0,50893
+Clip             0,71580      0,76201        0,77138        0,78106      0,78803 0,81291 *               0,80594
+Linear           0,71565      0,75875        0,77091        0,77946      0,79769 0,81026 *               0,80586
+S20k             0,68904      0,73319        0,74360 0,75182 *           0,65877        0,73755          0,70975
+S300k            0,68904      0,73319        0,74360        0,75182      0,73600        0,74927   0,76465 *
+S50k             0,68904      0,73319        0,74360        0,75182      0,73249 0,75908 *               0,73248
+T120             0,68215      0,70539        0,72607        0,72123      0,75561        0,75797   0,76089 *
+T20              0,70687      0,77138        0,78295        0,81216      0,80865        0,81612   0,81657 *
+T300             0,67889      0,67348        0,71540        0,70112      0,74303 0,75498 *               0,74869
+T600             0,68001      0,66485        0,71523        0,69738      0,74026 0,75864 *               0,74551
+W7               0,79972      0,87968        0,92937 0,98400 *           0,98176        0,97888          0,97829
+W16              0,83437      0,85461        0,88942 0,93069 *           0,92701        0,92097          0,92584
+W50             -0,77820     -0,75642       -0,74566 -0,73084 *         -0,74033       -0,74516         -0,74513
+
+
+
+
+                                                    Trang 17
+NT409 • Project 6
+
+
+6.1. So với ba heuristic gốc và đối chứng mạnh
+Bảng 9. So sánh trung bình trên 19 kịch bản log1p
+DRL          Heuristic                   Cao hơn         Thấp hơn       Bằng nhau
+PPO          FastestNode                             19              0               0
+PPO          LeastQueue                              19              0               0
+PPO          BestFidelity                            18              0               1
+DQN          FastestNode                             19              0               0
+DQN          LeastQueue                              19              0               0
+DQN          BestFidelity                            18              1               0
+DDQN3        FastestNode                             19              0               0
+DDQN3        LeastQueue                              19              0               0
+DDQN3        BestFidelity                            18              1               0
+   Bảng so ba heuristic gốc mô tả trung bình, không dùng p_Holm63 cho phép so này.
+Kiểm định với chúng thuộc họ original189. Vượt các luật đơn giản không thay thế yêu cầu
+so với heuristic mạnh đã tinh chỉnh. Sau rà soát, có 22 trường hợp DRL cao hơn
+SelectedBaseline có ý nghĩa thống kê. Một số chênh lệch nhỏ hơn 0,005, nên ý nghĩa thống
+kê không tự chứng minh lợi ích vận hành lớn.
+
+
+
+
+                                       Trang 18
+NT409 • Project 6
+
+
+6.2. Base, cường độ đến và bộ tác vụ dài
+Bảng 10. Phân rã chỉ số tại Base
+Chính sách                Điểm               T (s)              Wait (s)              Exec (s)              f_rel
+SelectedBaseline                   0,76426           13,90954               6,90606               7,00348           0,91133
+PPO                                0,75993           13,92335               6,01167               7,91168           0,90335
+DQN                                0,78273           12,61717               4,35259               8,26458           0,91436
+DDQN3                              0,77668           12,40306               4,06015               8,34292           0,90551
+GreedyFlow                         0,68981            9,39831               1,98157               7,41674           0,79354
+Bảng 11. Phân rã chỉ số tại R0,5
+Chính sách                Điểm           T (s)                  Wait (s)              Exec (s)              f_rel
+SelectedBaseline                 0,57018             34,37581              27,34261               7,03319           0,87999
+PPO                              0,59061             26,86118              17,92023               8,94095           0,84305
+DQN                              0,59313             26,36033              16,33151              10,02882           0,83342
+DDQN3                            0,60171             26,73270              17,58483               9,14787           0,84968
+GreedyFlow                       0,46034             24,87014              16,49988               8,37025           0,70908
+Bảng 12. Phân rã chỉ số tại T600
+Chính sách               Điểm                T (s)              Wait (s)              Exec (s)              f_rel
+SelectedBaseline                   0,73065           10,65172               3,36954               7,28217           0,84706
+PPO                                0,74026           13,27608               4,75203               8,52405           0,87485
+DQN                                0,75864           13,29437               4,51943               8,77494           0,89165
+DDQN3                              0,74551           13,13467               4,21916               8,91551           0,87696
+GreedyFlow                         0,68087            9,72080               2,28849               7,43230           0,78786
+
+
+
+
+                                                         Trang 19
+NT409 • Project 6
+
+Bảng 13. Phân rã chỉ số tại OL
+Chính sách              Điểm                T (s)               Wait (s)               Exec (s)             f_rel
+SelectedBaseline                 -0,42498           333,06960              325,60261              7,46699           0,82030
+PPO                              -0,87399           496,24577              488,60801              7,63776           0,75271
+DQN                              -0,49467           306,30012              298,31804              7,98207           0,75853
+DDQN3                            -0,47764           300,70761              292,60305              8,10455           0,74617
+GreedyFlow                       -0,83225           363,48331              354,84337              8,63994           0,68042
+
+
+
+
+                                                         Trang 20
+NT409 • Project 6
+
+   Tại T600, DQN có điểm 0,75864 so với đối chứng 0,73065, nhưng thời gian hoàn thành
+trung bình là 13,29437 s so với 10,65172 s. Thời gian chờ tương ứng 4,51943/3,36954 s và
+thời gian thực thi 8,77494/7,28217 s. Vì phần thưởng còn ưu tiên f_rel, điểm tốt hơn không
+có nghĩa mọi chỉ số đều tốt hơn. Phân rã chỉ ra nơi chênh lệch thời gian phát sinh, chưa
+chứng minh quan hệ nhân quả từ quỹ đạo đơn lẻ.
+   Tại R0,5, cả ba DRL cao hơn SelectedBaseline trong họ main63. Tại OL, PPO và DQN
+thua, còn DDQN3 chưa bác bỏ H₀. Tại Base, DQN/DDQN3 thắng nhưng PPO chưa bác bỏ
+H₀. Demo dùng một seed và workload cố định để minh họa cả thắng và thua. Một quỹ đạo
+minh họa không thay thế kết quả trung bình, CI hoặc kiểm định.
+   Ở W50, tác vụ rộng hơn 27 qubit chỉ có Washington đủ sức chứa trong cụm Base. Mặt
+nạ khả thi thu hẹp lựa chọn của mọi chính sách. Học cách chọn nút không thể loại bỏ giới
+hạn sức chứa này. Đây là ràng buộc cấu trúc của mô hình, không phải bằng chứng độc lập
+giải thích mọi chênh lệch điểm ở W50.
+
+7. Đánh giá ngoài miền và phân tích bổ sung
+
+7.1. Nguồn và mức độc lập của bộ ngoài miền
+   Bộ ngoài miền (external) được sinh bằng MQT Bench 2.2.1, gồm bv, graphstate, qaoa,
+wstate, cdkm_ripple_carry_adder và draper_qft_adder. Hai họ mạch cộng chỉ hỗ trợ một
+phần độ rộng dự kiến. Sau kiểm hợp lệ có 38 mạch thẩm định và 54 mạch xác nhận. Độ
+rộng dự kiến lần lượt là {2,7,12,16,20,27,35,45} và {4,6,9,13,18,23,26,31,37,43,50}. Bảng
+kê ghi các cặp họ mạch - độ rộng còn lại. Hai tập không giao nhóm.
+   Biên dịch dùng liên kết đường thẳng theo lớp 7/16/27/127, mức tối ưu hóa 1, trivial
+layout và basic routing. Seed sinh mạch là 981001 cho thẩm định và 982001 cho xác nhận.
+Nhóm kiểm đủ 630 hash để giữ nguyên trọng số từ bộ chính. Đối chứng frozen giữ ứng
+viên đã chọn ở bộ chính cho từng kịch bản. Đối chứng retuned được chọn lại từ 68 ứng
+viên trên tập thẩm định ngoài miền. Chỉ trường hợp giữ nguyên mới đánh giá khả năng
+chuyển giao không thích nghi.
+
+
+
+
+                                        Trang 21
+NT409 • Project 6
+
+Bảng 14. Bộ ngoài miền sau xử lý kiểm định suy biến
+Đối chứng           DRL         Cao hơn            Thấp hơn         Chưa bác bỏ        Không kiểm định
+Tinh chỉnh lại      PPO                        5                5                 10                     1
+Tinh chỉnh lại      DQN                       11                4                  6                     0
+Tinh chỉnh lại      DDQN3                     11                3                  7                     0
+Giữ nguyên          PPO                        6                1                 13                     1
+Giữ nguyên          DQN                       13                2                  6                     0
+Giữ nguyên          DDQN3                     13                1                  7                     0
+
+
+
+
+                                                         Trang 22
+NT409 • Project 6
+
+   500 workload ngoài miền tái sử dụng 54 mạch, không phải 500 mạch độc lập. Lọc độ
+rộng làm một số kịch bản dùng ít mạch hơn. Họ mạch và cách biên dịch cùng thay đổi nên
+chưa tách được ảnh hưởng riêng. CSV lịch sử thiếu QASM, vì vậy chưa chứng minh tuyệt
+đối không trùng định danh hoặc chức năng mạch. Đây là bằng chứng chuyển giao theo
+phân phối đã khai báo, không phải xác nhận phần cứng.
+
+
+
+
+                                      Trang 23
+NT409 • Project 6
+
+
+7.2. Thiết kế từng phép so bổ sung
+   Phân tích bổ sung (auxiliary) gồm 195 phép so, mỗi phép so có 10 seed huấn luyện và 500 workload ghép cặp. Chênh lệch Δ luôn là
+điểm biến thể trừ điểm đối chứng được chỉ rõ. Phụ lục C ghi biến thể, chiều so, ngân sách, chế độ giữ nguyên hay huấn luyện lại và mã đối
+chứng. Dữ liệu gốc cùng bảng truy vết cho phép lần tới mô hình, cấu hình và seed tương ứng.
+Bảng 15. Ý nghĩa các họ phân tích bổ sung
+Họ               Biến thể                           Đối chứng                               Chế độ/ngân sách          Họ Holm
+Tách thành       DDQN3 bỏ Double/Dueling            DDQN3 đầy đủ, cùng kịch bản/seed        Huấn luyện lại 1M                        9
+phần             hoặc n-step
+Nhóm đặc         Bỏ một nhóm đặc trưng của          Tác nhân đủ đặc trưng, cùng kịch        Huấn luyện lại 1M                       36
+trưng            từng DRL                           bản/seed
+Gamma            γ 0,95 hoặc 0,99 tại T600          Cùng DRL γ 0,90                         Huấn luyện lại 1M                        6
+Beta             β 0,5 hoặc 2 tại Base              Đối chứng tinh chỉnh lại, cùng β        Huấn luyện lại 1M                        6
+Nhiễu ước        σ 0,1 hoặc 0,3                     Đối chứng nhận cùng ước lượng           Huấn luyện lại 1M                        6
+lượng                                               nhiễu
+Tốc độ           Tốc độ đồng loạt 0,8/1,25          Đối chứng tinh chỉnh lại, cùng tốc độ   Huấn luyện lại 1M                        6
+Biến động môi    Giữ mô hình Base ở 21 điều         Đối chứng giữ nguyên/tinh chỉnh lại     Không học lại tác nhân                 126
+trường           kiện biến động                     theo điều kiện
+
+
+
+
+                                                                Trang 24
+NT409 • Project 6
+
+   Chín phép so loại bỏ thành phần DDQN3 đều chưa bác bỏ H ₀. Điều đó không chứng
+minh thành phần vô ích hoặc hai mô hình tương đương. Loại thông tin hàng đợi làm giảm
+điểm ở cả chín phép so tương ứng. Loại thông tin thời gian còn lại/tuổi điều phối làm giảm
+điểm ở hai phép so. Các nhóm estimates và node_static có thông tin dư thừa, nên kết quả
+chưa có ý nghĩa không chứng minh tác nhân không dùng chúng. Gamma 0,95/0,99 cao hơn
+0,90 ở sáu phép so đã khóa của bộ mới. Không dùng kết quả này để chọn lại cấu hình
+chính sau đánh giá hoặc gộp với đợt gamma ba seed của bộ lịch sử.
+   Thay β làm đổi chính hàm mục tiêu. Vì vậy chỉ so tác nhân với đối chứng dùng cùng β,
+không xếp điểm giữa các β như cùng thước đo. Nhiễu ước lượng là nhiễu tổng hợp trong
+véc-tơ quan sát, không phải nhiễu lượng tử hay lỗi phần cứng đã đo. Khi khảo sát biến
+động môi trường (stress), mô hình tác nhân được giữ nguyên. Đối chứng retuned thích nghi
+bằng thẩm định, còn frozen không có bước này. Phụ lục báo cả hai chiều chênh lệch và độ
+lớn so với 0,005, không chỉ đếm p nhỏ.
+
+8. Hàng đợi, gián đoạn tài nguyên và phối hợp tác nhân
+    Nghiên cứu rút gọn dùng kịch bản R0,5/T60, năm seed 4100-4104, 49.152 bước mỗi
+mô hình và 100 workload ghép cặp. Môi trường theo sự kiện khác compact58, phần
+thưởng phát khi tác vụ hoàn thành và γ = 1. PPO được huấn luyện riêng cho FIFO và
+Shortest Job First (SJF), tức ưu tiên tác vụ chờ có thời gian thực thi ước lượng ngắn nhất.
+Khi khảo sát nút ngừng hoạt động, mô hình PPO FIFO được giữ nguyên, không huấn luyện
+lại. Kết luận ở đây chỉ dựa trên nghiên cứu đã có dữ liệu đánh giá.
+    Trong kịch bản ngừng hoạt động, nút tạm dừng nhận và bắt đầu tác vụ mới. Tác vụ
+đang chạy được hoàn tất, tác vụ chờ giữ trong hàng đợi, không chuyển sang nút khác. Nếu
+không còn nút khả dụng, WAIT là hành động hợp lệ duy nhất và thời gian tiến tới sự kiện
+tiếp theo. Tác nhân không biết lịch ngừng hoạt động tương lai. FIFO và SJF đều không
+ngắt tác vụ đang chạy. SJF dùng thời gian thực thi ước lượng chính xác theo mô hình của
+các tác vụ đã chờ. Khác biệt về thời điểm phát thưởng, quan sát và WAIT khiến checkpoint
+bộ chính không tương thích.
+
+
+
+
+                                         Trang 25
+NT409 • Project 6
+
+Bảng 16. Thông tin quan sát và đối chứng hệ phối hợp
+Chính sách           Thông tin chính sách             Hành động/phân xử                            Giá trị/phần thưởng
+Tín hiệu cục bộ      4 đặc trưng chung và đặc trưng   Mỗi nút một tín hiệu Bernoulli, dùng chung   Mạng giá trị tập trung, phần
+                     nút mình                         tham số mạng                                 thưởng hoàn thành chung
+Tín hiệu toàn cục    Toàn bộ véc-tơ quan sát          Cùng tín hiệu và bộ phân xử như local_bids   Cùng mạng giá trị, bộ tối ưu và
+                                                                                                   ngân sách
+Chọn nút trực tiếp   Toàn bộ véc-tơ quan sát          Chọn trực tiếp một nút                       Cùng mạng giá trị, bộ tối ưu và
+                                                                                                   ngân sách
+
+
+
+
+                                                             Trang 26
+NT409 • Project 6
+
+   Khi huấn luyện, bộ phân xử chọn đều trong các nút khả thi đã phát tín hiệu nhận tác vụ.
+Nếu không có tín hiệu, nó chọn đều trong tập khả thi. Nếu tập này rỗng, hệ thống chờ. Khi
+đánh giá, tín hiệu được xác định bằng ngưỡng và bộ phân xử chọn nút có chỉ số nhỏ nhất,
+đúng giao thức đã khóa. Không chọn lại quy tắc sau khi xem tập đánh giá. Cùng số bước
+môi trường không có nghĩa cùng số tham số, chiều hành động hoặc số lần cập nhật giữa
+PPO và bộ học tùy biến. Hệ vẫn có phân xử tập trung, không phải MAPPO (PPO đa tác
+nhân) hay hệ hoàn toàn phi tập trung.
+Bảng 17. Chẩn đoán phân xử trên thẩm định, không chọn lại chính sách
+Chế độ                 Nút chỉ số nhỏ       Ngẫu nhiên đều        Δ ngẫu nhiên - đầu
+                       nhất
+global_bids                        0,11933               0,27705              0,15772
+local_bids                         0,08664               0,23388              0,14724
+   Chẩn đoán hậu nghiệm giữ luật phát tín hiệu xác định, chỉ đổi quy tắc phân xử thành
+chọn đều ngẫu nhiên trong tập ứng viên của trạng thái hiện tại. Mỗi chế độ có năm mô
+hình, 20 workload thẩm định và ba lần lặp ngẫu nhiên, tổng cộng 800 phiên, không huấn
+luyện mới. Điểm thay đổi cho thấy bộ phân xử có ảnh hưởng. Do quỹ đạo tiến triển riêng,
+tập tín hiệu sau đó có thể khác nhau. Phép đo không tái hiện đầy đủ huấn luyện vì không
+lấy mẫu lại tín hiệu Bernoulli. Không dùng chẩn đoán để chọn mô hình hoặc kết luận ưu
+thế thống kê.
+Bảng 18. Tỷ lệ chọn dự phòng trên bộ đánh giá
+Chế độ                              Điểm TB                  Dự phòng/tác vụ
+local_bids                                           0,19989                0,05947
+global_bids                                          0,23851                0,05897
+categorical                                          0,40239                0,00000
+
+
+
+
+                                        Trang 27
+NT409 • Project 6
+
+Bảng 19. Các phép so rút gọn, ba họ hiệu chỉnh queue1/MARL2/baseline4
+Phép so                                        Δ điểm          CI 95%                 p Holm         Diễn giải
+PPO SJF - FIFO                                       0,08880   [0,05111; 0,14162]          0,02913   Cao hơn
+local_bids - global_bids                            -0,03862   [-0,39700; 0,42418]         0,87380   Chưa bác bỏ
+local_bids - categorical                            -0,20249   [-0,32256; -0,09242]        0,06973   Chưa bác bỏ
+PPO FIFO - đối chứng tinh chỉnh                     -0,06622   [-0,12845; -0,02443]        0,29884   Chưa bác bỏ
+PPO SJF - đối chứng tinh chỉnh                      -0,04453   [-0,05960; -0,02998]        0,02141   Thấp hơn
+PPO giữ nguyên khi gián đoạn - đối chứng chỉnh      -0,05659   [-0,11096; -0,01883]        0,29884   Chưa bác bỏ
+lại
+PPO giữ nguyên khi gián đoạn - đối chứng giữ        -0,05659   [-0,11096; -0,01883]        0,29884 Chưa bác bỏ
+nguyên
+
+
+
+
+                                                           Trang 28
+NT409 • Project 6
+
+   PPO với SJF cao hơn PPO với FIFO trong phạm vi khảo sát, nhưng vẫn thấp hơn đối
+chứng tinh chỉnh cùng dùng SJF. Chưa có bằng chứng local_bids vượt global_bids hoặc
+categorical sau Holm2. Năm seed hạn chế khả năng phát hiện chênh lệch. Không suy từ
+một kịch bản rằng nhiều tác nhân tốt hơn hoặc tương đương một tác nhân. Tỷ lệ chọn dự
+phòng khoảng 6% chỉ phản ánh không có tín hiệu nhận tác vụ, chưa đo toàn bộ bất đồng
+hay hiệu quả phối hợp.
+   Đối chứng frozen và retuned khi nút ngừng hoạt động cho dữ liệu giống nhau vì hai
+bước lựa chọn đều chọn ứng viên số 9: GreedyScoreTuned với m = 1 và λ = 1. Điểm thẩm
+định FIFO và downtime khác nhau, nhưng chính sách cuối giống nhau. Cùng luật xác định,
+môi trường và bộ tác vụ dẫn đến cùng chỉ số. Đây không phải sao chép nhầm hoặc hai
+bằng chứng độc lập về thích nghi. Với SJF, đối chứng có m = 4 và λ = 0,5 nên là luật khác.
+
+
+
+
+                                        Trang 29
+NT409 • Project 6
+
+
+9. Các bộ kiểm chứng Aer và phạm vi kết luận
+Bảng 20. Hai bộ Aer sử dụng các đại lượng riêng
+Bộ kiểm             Thiết lập                                   Đại lượng                          Giới hạn
+Cũ: 360 cấu hình    Perth/Lagos/Nairobi; Bell/GHZ chain/star;   Z-success, CI Wilson, F theo ánh   Không đo state fidelity; n = 2:
+                    n = 2-7; opt = 0/2, 5 seed, 8.192 shots     xạ/trung vị                        chain/star trùng mạch
+Mới: 36 cấu hình    6 họ mạch × logical width 3/5/7 ×           Độ trung thực trước đọc, TV        ISA và qubit thực mô phỏng
+                    Perth/Lagos, 2.048 shots, ma trận mật độ    gồm lỗi đọc/lấy mẫu, F có/không    đều 7, không đánh giá bộ điều
+                                                                lỗi đọc                            phối có/không nhiễu
+
+
+
+
+                                                            Trang 30
+NT409 • Project 6
+
+   Bộ Aer cũ khảo sát vị trí ánh xạ, backend, mức tối ưu hóa và seed trên Bell/GHZ. Z-
+success là tần suất kết quả 0…0 hoặc 1…1. CI Wilson chỉ phản ánh nhiễu lấy mẫu shots.
+Bộ Aer mới mở rộng họ mạch và dùng trạng thái tham chiếu để tính độ trung thực trạng
+thái trước khi đọc kết quả. F ở đây dùng số cổng của mạch đã ánh xạ và lỗi trung vị, còn
+mô hình nhiễu Aer dùng lỗi theo từng cổng. Chúng không phải cùng một mô hình nhiễu.
+Khoảng cách biến phân toàn phần (total variation, TV) còn gồm lỗi đọc và sai số lấy mẫu
+hữu hạn. Các đại lượng này không có cùng định nghĩa, nên không gộp thành một độ trung
+thực hay một sai số tuyệt đối trung bình chung.
+    Bộ Aer mới có độ rộng logic 3/5/7, nhưng mạch sau biên dịch theo tập lệnh backend
+(ISA) và số qubit thực sự mô phỏng đều là 7 trên hai backend giả lập. Cách diễn đạt 3-7
+qubit thực mô phỏng ở bản trước chưa chính xác. Thứ hạng theo F có tính lỗi đọc và độ
+trung thực trạng thái trước đọc khớp 17/18 cặp họ mạch - độ rộng. Đây chỉ là quan sát mô
+tả, không dùng để hiệu chỉnh F hoặc đổi phần thưởng. Không có so sánh toàn bộ bộ điều
+phối trong hai môi trường có/không nhiễu và chưa có phép đo QPU thật.
+
+10. Giới hạn và kết luận
+   Các giới hạn còn lại gồm tập đánh giá lịch sử đã xem, dữ liệu lặp, thiếu QASM gốc,
+hiệu chuẩn tĩnh và đặc trưng theo lớp tài nguyên. Ước lượng thời gian/chất lượng dựa
+chính xác vào simulator, còn tính Markov đầy đủ của véc-tơ quan sát chưa được chứng
+minh. Runtime và hệ số CLOPS chưa có xác thực vật lý độc lập. Bộ ngoài miền có ít mạch
+và đổi đồng thời họ mạch/cách biên dịch. Nghiên cứu phối hợp rút gọn chỉ có một kịch
+bản, năm seed và phân xử tập trung. Tăng workload hoặc báo p nhỏ không loại bỏ các giới
+hạn đó.
+    Kết quả ủng hộ lợi thế DRL trong một số điều kiện, chưa chứng minh ưu thế tổng quát
+so với heuristic tinh chỉnh. T600 cho thấy điểm cao hơn có thể đi cùng thời gian hoàn
+thành dài hơn. Chưa tách được lợi ích rõ ràng của từng thành phần DDQN3. Hệ phối hợp
+rút gọn chưa vượt các đối chứng và chịu ảnh hưởng của bộ phân xử. Nhóm giữ các kết quả
+bất lợi, phân biệt tính đúng của phép tổng hợp với tính xác thực vật lý và giới hạn kết luận
+trong mô phỏng đã công bố.
+
+Tài liệu tham khảo
+    [1] H. T. Nguyen, M. Usman và R. Buyya. QSimPy: A Learning-centric Simulation
+Framework         for     Quantum      Cloud        Resource      Management.      2024.
+https://arxiv.org/html/2405.01021v1. Dữ liệu: https://github.com/Cloudslab/qsimpy.
+    [2] H. T. Nguyen, M. Usman và R. Buyya. DRLQ: A Deep Reinforcement Learning-
+based Task Placement for Quantum Cloud Computing. 2024. Vị trí tham khảo trong bài
+gốc:       mục      III-B     “Problem  Formulation”,   công      thức     (1)-(2).
+https://arxiv.org/html/2407.02748v1.
+  [3] H. T. Nguyen, M. Usman và R. Buyya. QFOR: A Fidelity-aware Orchestrator for
+Quantum Computing Environments using Deep Reinforcement Learning. 2025. Vị trí tham
+
+
+
+                                         Trang 31
+NT409 • Project 6
+
+khảo trong bài gốc: mục 3.3.1 “Fidelity Performance Score” và mục 5.2 “Performance
+Study”. https://arxiv.org/html/2508.04974v1.
+    [4] J. Schulman và cộng sự. Proximal Policy Optimization Algorithms. 2017. Vị trí
+tham khảo trong bài gốc: mục 3 “Clipped Surrogate Objective”, công thức (7).
+https://arxiv.org/abs/1707.06347.
+   [5] Stable-Baselines3 Contrib. Tài liệu Maskable PPO, phiên bản 2.9.2, truy cập ngày
+17/11/2026. https://sb3-contrib.readthedocs.io/en/master/modules/ppo_mask.html.
+   [6] V. Mnih và cộng sự. Human-level control through deep reinforcement learning.
+Nature, 518, tr. 529-533, 2015. https://www.nature.com/articles/nature14236.
+   [7] H. van Hasselt, A. Guez và D. Silver. Deep Reinforcement Learning with Double
+Q-learning. AAAI, 2016, bản thảo arXiv 2015. https://arxiv.org/abs/1509.06461.
+   [8] Z. Wang và cộng sự. Dueling Network Architectures for Deep Reinforcement
+Learning. ICML, 2016. Vị trí tham khảo trong bài gốc: mục 3 “The Dueling Network
+Architecture”, công thức (9). https://arxiv.org/abs/1511.06581.
+   [9] NT409 Suggested Course Project Topics. Project 6, trang 5-6, đề môn học năm
+2026.
+  [10] Nhóm tác giả. Mã nguồn, protocol và artifact bộ rebuild hoàn tất ngày 02/12/2026.
+Các đường dẫn và fingerprint tương ứng được liệt kê tại Phụ lục E và manifest kiểm toán.
+Repository: https://github.com/hoangdonguit/quantum-cloud-task-placement.
+   [11] A. Wack và cộng sự. Scale, Quality, and Speed: three key attributes to measure the
+performance of near-term quantum computers. arXiv:2110.14108v2, 2021. Vị trí tham
+khảo trong bài gốc: mục III.3 “Circuit Layer Operations per Second Benchmark” và mục
+VI “Appendix: Depth-1 Circuit Performance”. https://arxiv.org/abs/2110.14108v2.
+    [12] QSimPy, snapshot tại commit a1b2b84f1c96ff1289be0ef2067a3779f656ac8f, tệp
+IBMQNode.py                                 và                           QNode.py.
+https://github.com/qachub/qsimpy/tree/a1b2b84f1c96ff1289be0ef2067a3779f656ac8f.
+   [13] R. S. Sutton và A. G. Barto. Reinforcement Learning: An Introduction. Ấn bản 2,
+MIT Press, 2018. Vị trí tham khảo trong sách: mục 3.3 “Returns and Episodes” và chương
+7 “n-step Bootstrapping”. https://mitpress.mit.edu/9780262039246/reinforcement-
+learning/.
+   [14] S. Holm. A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian
+Journal of Statistics, 6(2), tr. 65-70, 1979. https://www.jstor.org/stable/4615733.
+
+
+
+
+                                        Trang 32
+NT409 • Project 6
+
+
+Phụ lục A. Kịch bản và đối chứng đã chọn
+Bảng 21. Ánh xạ tên hiển thị sang mã định danh
+Hiển thị            Identifier
+Base                base
+W7                  width_w07
+W16                 width_w16
+W50                 width_w50
+N3                  nodes_n3
+N10                 nodes_n10
+T20                 tasks_t20
+T120                tasks_t120
+T300                tasks_t300
+T600                tasks_t600
+R0,05               rate_r0.05
+R0,1                rate_r0.1
+R0,5                rate_r0.5
+R1                  rate_r1.0
+S20k                steps_s20k
+S50k                steps_s50k
+S300k               steps_s300k
+WB                  interaction_wide_busy
+OL                  interaction_overload
+Clip                reward_legacy
+Linear              reward_linear
+
+
+
+
+                                                 Trang 33
+NT409 • Project 6
+
+Bảng 22. SelectedBaseline theo thẩm định từng kịch bản
+Kịch bản    Ứng viên                                                      m         λ             Điểm đánh giá TB
+Base        GreedyScoreTuned_m2_l0.125                                          2        0.125                        0,76426
+OL          GreedyScoreTuned_m0.5_l4                                          0.5             4                      -0,42498
+WB          GreedyScoreTuned_m0.5_l4                                          0.5             4                      -1,46868
+N10         GreedyScoreTuned_m3_l0                                              3             0                       0,81853
+N3          HybridEfficiencyRatio                                               -             -                       0,58807
+R0,05       GreedyScoreTuned_m1.5_l4                                          1.5             4                       0,90035
+R0,1        GreedyScoreTuned_m2_l1                                              2             1                       0,86422
+R0,5        GreedyScoreTuned_m1_l4                                              1             4                       0,57018
+R1          GreedyScoreTuned_m1_l4                                              1             4                       0,48446
+Clip        GreedyScoreTuned_m1_l0.125                                          1        0.125                        0,78099
+Linear      GreedyScoreTuned_m3_l0                                              3             0                       0,79430
+S20k        GreedyScoreTuned_m2_l0.125                                          2        0.125                        0,76426
+S300k       GreedyScoreTuned_m2_l0.125                                          2        0.125                        0,76426
+S50k        GreedyScoreTuned_m2_l0.125                                          2        0.125                        0,76426
+T120        GreedyScoreTuned_m6_l0.25                                           6         0.25                        0,73922
+T20         GreedyScoreTuned_m1_l2                                              1             2                       0,81158
+T300        GreedyScoreTuned_m6_l0                                              6             0                       0,73376
+T600        GreedyScoreTuned_m8_l0                                              8             0                       0,73065
+W7          GreedyScoreTuned_m1.5_l4                                          1.5             4                       0,98399
+W16         GreedyScoreTuned_m2_l2                                              2             2                       0,93180
+W50         GreedyScoreTuned_m1.5_l0.5                                        1.5           0.5                      -0,73034
+Bảng 23. 63 phép so chính sau rà soát
+Kịch bản    DRL        TB              Δ            CI 95%                          p Holm           Diễn giải
+Base        PPO              0,75993       -0,00433 [-0,01318; 0,00373]                      1,00000 Chưa bác bỏ
+
+
+                                                          Trang 34
+NT409 • Project 6
+
+Kịch bản   DRL      TB              Δ              CI 95%                 p Holm             Diễn giải
+Base       DQN            0,78273        0,01847   [0,01531; 0,02159]             2,73e-07   Cao hơn
+Base       DDQN3          0,77668        0,01242   [0,00832; 0,01632]              0,00112   Cao hơn
+W7         PPO            0,98176       -0,00224   [-0,00235; -0,00213]   Không áp dụng      Không kiểm định
+W7         DQN            0,97888       -0,00511   [-0,01191; -0,00138]            1,00000   Chưa bác bỏ
+W7         DDQN3          0,97829       -0,00571   [-0,00986; -0,00244]            0,31605   Chưa bác bỏ
+W16        PPO            0,92701       -0,00480   [-0,00777; -0,00217]            0,19644   Chưa bác bỏ
+W16        DQN            0,92097       -0,01083   [-0,01516; -0,00671]            0,03424   Thấp hơn
+W16        DDQN3          0,92584       -0,00597   [-0,00849; -0,00387]            0,03424   Thấp hơn
+W50        PPO           -0,74033       -0,00999   [-0,01353; -0,00699]            0,01132   Thấp hơn
+W50        DQN           -0,74516       -0,01482   [-0,02096; -0,01038]            0,02519   Thấp hơn
+W50        DDQN3         -0,74513       -0,01479   [-0,02132; -0,00917]            0,03945   Thấp hơn
+N3         PPO            0,58020       -0,00787   [-0,01301; -0,00350]            0,19524   Chưa bác bỏ
+N3         DQN            0,60528        0,01721   [0,00830; 0,02544]              0,03424   Cao hơn
+N3         DDQN3          0,63198        0,04392   [0,03756; 0,05002]             6,52e-07   Cao hơn
+N10        PPO            0,81337       -0,00516   [-0,00969; -0,00103]            0,65483   Chưa bác bỏ
+N10        DQN            0,81809       -0,00043   [-0,00351; 0,00220]             1,00000   Chưa bác bỏ
+N10        DDQN3          0,81780       -0,00072   [-0,00291; 0,00149]             1,00000   Chưa bác bỏ
+T20        PPO            0,80865       -0,00293   [-0,00444; -0,00134]            0,04200   Thấp hơn
+T20        DQN            0,81612        0,00454   [0,00226; 0,00662]              0,00647   Cao hơn
+T20        DDQN3          0,81657        0,00498   [0,00326; 0,00680]             2,44e-05   Cao hơn
+T120       PPO            0,75561        0,01639   [0,01084; 0,02130]              0,00647   Cao hơn
+T120       DQN            0,75797        0,01874   [0,01404; 0,02356]              0,00068   Cao hơn
+T120       DDQN3          0,76089        0,02167   [0,01634; 0,02653]              0,00056   Cao hơn
+T300       PPO            0,74303        0,00927   [0,00297; 0,01568]              0,30988   Chưa bác bỏ
+T300       DQN            0,75498        0,02122   [0,01655; 0,02585]              0,00058   Cao hơn
+T300       DDQN3          0,74869        0,01493   [0,00576; 0,02324]              0,17372   Chưa bác bỏ
+
+
+                                                        Trang 35
+NT409 • Project 6
+
+Kịch bản   DRL      TB              Δ              CI 95%                 p Holm              Diễn giải
+T600       PPO            0,74026        0,00961   [0,00180; 0,01798]               0,65483   Chưa bác bỏ
+T600       DQN            0,75864        0,02799   [0,02283; 0,03189]              6,53e-05   Cao hơn
+T600       DDQN3          0,74551        0,01486   [0,00803; 0,02082]               0,04200   Cao hơn
+R0,05      PPO            0,89855       -0,00180   [-0,00259; -0,00109]             0,03424   Thấp hơn
+R0,05      DQN            0,89535       -0,00500   [-0,00624; -0,00380]             0,00166   Thấp hơn
+R0,05      DDQN3          0,89668       -0,00367   [-0,00537; -0,00239]             0,03849   Thấp hơn
+R0,1       PPO            0,85989       -0,00433   [-0,00635; -0,00260]             0,04252   Thấp hơn
+R0,1       DQN            0,86116       -0,00306   [-0,00458; -0,00168]             0,03424   Thấp hơn
+R0,1       DDQN3          0,86128       -0,00294   [-0,00428; -0,00179]             0,02334   Thấp hơn
+R0,5       PPO            0,59061        0,02043   [0,01581; 0,02481]               7,8e-05   Cao hơn
+R0,5       DQN            0,59313        0,02295   [0,01453; 0,03095]               0,00749   Cao hơn
+R0,5       DDQN3          0,60171        0,03154   [0,02569; 0,03714]              2,06e-05   Cao hơn
+R1         PPO            0,48582        0,00136   [-0,00432; 0,00709]              1,00000   Chưa bác bỏ
+R1         DQN            0,51073        0,02627   [0,02278; 0,02960]              2,16e-07   Cao hơn
+R1         DDQN3          0,50893        0,02447   [0,01974; 0,02853]               1,8e-05   Cao hơn
+S20k       PPO            0,65877       -0,10549   [-0,14750; -0,06513]             0,03415   Thấp hơn
+S20k       DQN            0,73755       -0,02671   [-0,03506; -0,01986]             0,00333   Thấp hơn
+S20k       DDQN3          0,70975       -0,05451   [-0,07112; -0,03923]             0,00521   Thấp hơn
+S50k       PPO            0,73249       -0,03177   [-0,03699; -0,02585]             8,3e-05   Thấp hơn
+S50k       DQN            0,75908       -0,00518   [-0,00866; -0,00200]             0,19644   Chưa bác bỏ
+S50k       DDQN3          0,73248       -0,03178   [-0,04143; -0,02294]             0,00501   Thấp hơn
+S300k      PPO            0,73600       -0,02826   [-0,03664; -0,01945]             0,00752   Thấp hơn
+S300k      DQN            0,74927       -0,01499   [-0,02300; -0,00799]             0,06761   Chưa bác bỏ
+S300k      DDQN3          0,76465        0,00039   [-0,00704; 0,00640]              1,00000   Chưa bác bỏ
+WB         PPO           -1,54286       -0,07418   [-0,17509; 0,01484]              1,00000   Chưa bác bỏ
+WB         DQN           -1,42402        0,04466   [0,02270; 0,06721]               0,09271   Chưa bác bỏ
+
+
+                                                        Trang 36
+NT409 • Project 6
+
+Kịch bản    DRL        TB             Δ              CI 95%                    p Holm              Diễn giải
+WB          DDQN3           -1,35168       0,11700   [0,09890; 0,13662]                  6,4e-05   Cao hơn
+OL          PPO             -0,87399      -0,44901   [-0,56541; -0,31963]                0,00395   Thấp hơn
+OL          DQN             -0,49467      -0,06969   [-0,09704; -0,04182]                0,03424   Thấp hơn
+OL          DDQN3           -0,47764      -0,05266   [-0,08728; -0,01800]                0,30988   Chưa bác bỏ
+Clip        PPO              0,78803       0,00704   [-0,00095; 0,01556]                 1,00000   Chưa bác bỏ
+Clip        DQN              0,81291       0,03192   [0,02816; 0,03559]                 2,48e-08   Cao hơn
+Clip        DDQN3            0,80594       0,02495   [0,01807; 0,03082]                  0,00084   Cao hơn
+Linear      PPO              0,79769       0,00339   [-0,00025; 0,00681]                 0,65483   Chưa bác bỏ
+Linear      DQN              0,81026       0,01596   [0,01271; 0,01924]                 1,78e-05   Cao hơn
+Linear      DDQN3            0,80586       0,01157   [0,00829; 0,01483]                 9,19e-05   Cao hơn
+Bảng 24. Độ phân tán điểm theo hai trục
+Kịch bản        DRL            TB                          SD seed                    SD trung bình workload
+Base            PPO                             0,75993                     0,01413                              0,06529
+Base            DQN                             0,78273                     0,00269                              0,05643
+Base            DDQN3                           0,77668                     0,00497                              0,05611
+W7              PPO                             0,98176                     0,00000                              0,00347
+W7              DQN                             0,97888                     0,01040                              0,00267
+W7              DDQN3                           0,97829                     0,00668                              0,00269
+W16             PPO                             0,92701                     0,00480                              0,01665
+W16             DQN                             0,92097                     0,00725                              0,01651
+W16             DDQN3                           0,92584                     0,00402                              0,01662
+W50             PPO                            -0,74033                     0,00559                              0,31889
+W50             DQN                            -0,74516                     0,00938                              0,31911
+W50             DDQN3                          -0,74513                     0,01049                              0,32047
+N3              PPO                             0,58020                     0,00778                              0,12067
+
+
+
+                                                          Trang 37
+NT409 • Project 6
+
+Kịch bản        DRL     TB             SD seed              SD trung bình workload
+N3              DQN          0,60528              0,01178                            0,09213
+N3              DDQN3        0,63198              0,00709                            0,10074
+N10             PPO          0,81337              0,00742                            0,04404
+N10             DQN          0,81809              0,00456                            0,03908
+N10             DDQN3        0,81780              0,00317                            0,03818
+T20             PPO          0,80865              0,00212                            0,08462
+T20             DQN          0,81612              0,00233                            0,07731
+T20             DDQN3        0,81657              0,00123                            0,07800
+T120            PPO          0,75561              0,00838                            0,04751
+T120            DQN          0,75797              0,00701                            0,04399
+T120            DDQN3        0,76089              0,00788                            0,04456
+T300            PPO          0,74303              0,01061                            0,02851
+T300            DQN          0,75498              0,00775                            0,02770
+T300            DDQN3        0,74869              0,01428                            0,02777
+T600            PPO          0,74026              0,01387                            0,02136
+T600            DQN          0,75864              0,00778                            0,02131
+T600            DDQN3        0,74551              0,01071                            0,02012
+R0,05           PPO          0,89855              0,00120                            0,02478
+R0,05           DQN          0,89535              0,00211                            0,02357
+R0,05           DDQN3        0,89668              0,00258                            0,02353
+R0,1            PPO          0,85989              0,00317                            0,04264
+R0,1            DQN          0,86116              0,00206                            0,03702
+R0,1            DDQN3        0,86128              0,00183                            0,03789
+R0,5            PPO          0,59061              0,00581                            0,08335
+R0,5            DQN          0,59313              0,01205                            0,06986
+R0,5            DDQN3        0,60171              0,00761                            0,07337
+
+
+                                       Trang 38
+NT409 • Project 6
+
+Kịch bản        DRL     TB              SD seed              SD trung bình workload
+R1              PPO           0,48582              0,00886                            0,09090
+R1              DQN           0,51073              0,00373                            0,08331
+R1              DDQN3         0,50893              0,00580                            0,08214
+S20k            PPO           0,65877              0,07014                            0,10619
+S20k            DQN           0,73755              0,01235                            0,09165
+S20k            DDQN3         0,70975              0,02698                            0,10802
+S50k            PPO           0,73249              0,00912                            0,06872
+S50k            DQN           0,75908              0,00521                            0,07140
+S50k            DDQN3         0,73248              0,01560                            0,07482
+S300k           PPO           0,73600              0,01490                            0,06982
+S300k           DQN           0,74927              0,01192                            0,05756
+S300k           DDQN3         0,76465              0,01097                            0,05812
+WB              PPO          -1,54286              0,16574                            0,17587
+WB              DQN          -1,42402              0,03778                            0,18674
+WB              DDQN3        -1,35168              0,03237                            0,17260
+OL              PPO          -0,87399              0,21298                            0,09733
+OL              DQN          -0,49467              0,04681                            0,09228
+OL              DDQN3        -0,47764              0,05944                            0,08597
+Clip            PPO           0,78803              0,01307                            0,06059
+Clip            DQN           0,81291              0,00354                            0,05024
+Clip            DDQN3         0,80594              0,00960                            0,04913
+Linear          PPO           0,79769              0,00485                            0,06027
+Linear          DQN           0,81026              0,00377                            0,05455
+Linear          DDQN3         0,80586              0,00337                            0,05409
+
+
+
+
+                                        Trang 39
+NT409 • Project 6
+
+Phụ lục B. Thay đổi giao thức giữa hai bộ
+Bảng 25. Khác biệt giao thức, không phải đối chứng kiểm soát
+Thành phần            Bộ cũ                                                Bộ mới
+Quan sát              55 chiều với 5 node                                  58 chiều, thêm thời gian còn lại và tuổi dispatcher
+Budget chính          100.000 bước, trục riêng 20k/50k/300k                1M bước sau khảo sát, giữ trục riêng
+Siêu tham số          γ = 0,90. DQN: lr = 5×10⁻⁴, target = 500             γ = 0,99. DQN: lr = 10⁻⁴, target = 2.000
+Tinh chỉnh DRL        4 ứng viên × 3 case đại diện × 3 seed, 20.000 step   12 ứng viên × 3 case đại diện × 3 seed, 1 triệu step
+Tập đối chứng         12 luật cố định và 30 luật tinh chỉnh                12 luật cố định và 56 luật tinh chỉnh
+Bộ đánh giá           Seed train 0-9. 200 workload, seed 30000-30199       Seed train 2000-2009. 500 workload, seed 90000-90499
+Thống kê              Kiểm định t theo seed. CI chéo seed/workload. Đã     Cùng cấu trúc. Đính chính kiểm định suy biến
+                      xem test lịch sử
+Chi phí               67,26 triệu step                                     1.622,10 triệu step, không gồm phần mở rộng
+
+
+
+
+                                                              Trang 40
+NT409 • Project 6
+
+    Ngân sách, gamma và véc-tơ quan sát cùng thay đổi giữa hai bộ, nên không quy cải
+thiện cho một yếu tố riêng. Bộ cũ được giữ làm mốc lịch sử và tham khảo trình bày. Bảng
+thay đổi giao thức không phải đối chứng kiểm soát để suy luận nhân quả.
+
+
+
+
+                                       Trang 41
+NT409 • Project 6
+
+
+Phụ lục C. Các phép so bổ sung theo chiều chênh lệch
+    Trong các hàng estimate_noise và estimates_sigma, σ là độ lệch chuẩn của nhiễu Gaussian trong miền logarit. Thời gian thực thi quan
+sát được nhân với một hệ số lognormal có trung bình 1, còn log F được cộng nhiễu và chặn không vượt 0 trước khi chuẩn hóa f_rel. Nhiễu
+gắn với tác vụ hiện tại nên các chính sách nhận cùng nhiễu, không phụ thuộc hàng đợi hoặc quyết định riêng. Nó tác động lên thông tin
+ước lượng, không thay bằng nhiễu vật lý của mạch. Δ dương ở estimate_noise nghĩa là hơn đối chứng cùng điều kiện nhiễu, không chứng
+minh nhiễu làm tác nhân tốt hơn bản không nhiễu.
+   Hệ số speed_uniform nhân D1CPS của mọi nút, nên thời gian thực thi trong (3) chia cho hệ số đó. Thời điểm đến không đổi, vì vậy
+hàng đợi và phần thưởng vẫn có thể thay đổi. relative_hanoi_slow2 giảm D1CPS Hanoi còn một nửa, còn relative_washington_fast2 tăng
+D1CPS Washington gấp đôi. quality_static nhân lỗi một qubit, hai qubit và đọc kết quả, có chặn tại 0,5, không nhân trực tiếp F.
+quality_drift_x2 tăng đôi các lỗi này từ nửa sau phiên. Các nhóm còn lại đổi cường độ đến, số tác vụ, giới hạn độ rộng hoặc dùng tác vụ
+đến theo cụm. Với stress, Δ so mô hình Base giữ nguyên với đối chứng giữ nguyên hoặc tinh chỉnh lại. Các hàng speed_retraining so mô
+hình huấn luyện lại với heuristic cùng tốc độ, không phải phép đo riêng lợi ích huấn luyện lại so với chính tác nhân giữ nguyên.
+Bảng 26. 195 phép so, mỗi hàng có 10 seed và 500 workload
+STT    Họ/biến thể                       Kịch             Đối chứng              Chế độ          Δ điểm       pHolm        Độ lớn
+                                         bản/DRL
+    1 beta/0.5                           Base/DDQN3       BL chỉnh lại           Huấn luyện         0,01113      0,00012 >0,005
+                                                                                 1M
+    2 beta/0.5                           Base/DQN         BL chỉnh lại           Huấn luyện         0,01302      0,00040 >0,005
+                                                                                 1M
+    3 beta/0.5                           Base/PPO         BL chỉnh lại           Huấn luyện         0,00187      0,07078 |Δ|<0,005
+                                                                                 1M
+    4 beta/2.0                           Base/DDQN3       BL chỉnh lại           Huấn luyện         0,01460      3,84e-05 >0,005
+                                                                                 1M
+    5 beta/2.0                           Base/DQN         BL chỉnh lại           Huấn luyện         0,02373      2,29e-07 >0,005
+                                                                                 1M
+
+
+                                                               Trang 42
+NT409 • Project 6
+
+STT   Họ/biến thể                 Kịch         Đối chứng           Chế độ       Δ điểm       pHolm     Độ lớn
+                                  bản/DRL
+   6 beta/2.0                     Base/PPO     BL chỉnh lại        Huấn luyện     -0,00037     0,93474 |Δ|<0,005
+                                                                   1M
+   7 components/one_step          Base/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00666      0,09768 >0,005
+                                                                   1M
+   8 components/one_step          R0,5/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,00154     1,00000 |Δ|<0,005
+                                                                   1M
+   9 components/one_step          T600/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,01264      0,09768 >0,005
+                                                                   1M
+  10 components/without_double    Base/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,00017     1,00000 |Δ|<0,005
+                                                                   1M
+  11 components/without_double    R0,5/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00287      1,00000 |Δ|<0,005
+                                                                   1M
+  12 components/without_double    T600/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00792      0,26459 >0,005
+                                                                   1M
+  13 components/without_dueling   Base/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00068      1,00000 |Δ|<0,005
+                                                                   1M
+  14 components/without_dueling   R0,5/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,00053     1,00000 |Δ|<0,005
+                                                                   1M
+  15 components/without_dueling   T600/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,01128     1,00000 <-0,005
+                                                                   1M
+  16 estimate_noise/0.1           Base/DDQN3   BL chỉnh lại        Huấn luyện     0,01545      0,00106 >0,005
+                                                                   1M
+  17 estimate_noise/0.1           Base/DQN     BL chỉnh lại        Huấn luyện     0,02467     9,42e-09 >0,005
+                                                                   1M
+
+
+
+
+                                                   Trang 43
+NT409 • Project 6
+
+STT   Họ/biến thể         Kịch         Đối chứng           Chế độ       Δ điểm       pHolm     Độ lớn
+                          bản/DRL
+  18 estimate_noise/0.1   Base/PPO     BL chỉnh lại        Huấn luyện     0,01062      0,01184 >0,005
+                                                           1M
+  19 estimate_noise/0.3   Base/DDQN3   BL chỉnh lại        Huấn luyện     0,03393     1,17e-08 >0,005
+                                                           1M
+  20 estimate_noise/0.3   Base/DQN     BL chỉnh lại        Huấn luyện     0,03892      6,1e-10 >0,005
+                                                           1M
+  21 estimate_noise/0.3   Base/PPO     BL chỉnh lại        Huấn luyện     0,01576      0,01184 >0,005
+                                                           1M
+  22 features/estimates   Base/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,00309     1,00000 |Δ|<0,005
+                                                           1M
+  23 features/estimates   Base/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,00565     0,10799 <-0,005
+                                                           1M
+  24 features/estimates   Base/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,00029     1,00000 |Δ|<0,005
+                                                           1M
+  25 features/estimates   R0,5/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,00526     1,00000 <-0,005
+                                                           1M
+  26 features/estimates   R0,5/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,00118     1,00000 |Δ|<0,005
+                                                           1M
+  27 features/estimates   R0,5/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,00276     1,00000 |Δ|<0,005
+                                                           1M
+  28 features/estimates   T600/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,00473     1,00000 |Δ|<0,005
+                                                           1M
+  29 features/estimates   T600/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,00504     1,00000 <-0,005
+                                                           1M
+
+
+
+
+                                           Trang 44
+NT409 • Project 6
+
+STT   Họ/biến thể           Kịch         Đối chứng           Chế độ       Δ điểm       pHolm     Độ lớn
+                            bản/DRL
+  30 features/estimates     T600/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,00012     1,00000 |Δ|<0,005
+                                                             1M
+  31 features/horizon_age   Base/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,01985     0,00196 <-0,005
+                                                             1M
+  32 features/horizon_age   Base/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,01206     0,01373 <-0,005
+                                                             1M
+  33 features/horizon_age   Base/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,04957     0,49595 <-0,005
+                                                             1M
+  34 features/horizon_age   R0,5/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,00368     1,00000 |Δ|<0,005
+                                                             1M
+  35 features/horizon_age   R0,5/DQN     Đầy đủ, cùng seed   Huấn luyện     0,00373      1,00000 |Δ|<0,005
+                                                             1M
+  36 features/horizon_age   R0,5/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,00978     0,39227 <-0,005
+                                                             1M
+  37 features/horizon_age   T600/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00810      1,00000 >0,005
+                                                             1M
+  38 features/horizon_age   T600/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,00016     1,00000 |Δ|<0,005
+                                                             1M
+  39 features/horizon_age   T600/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,00530     1,00000 <-0,005
+                                                             1M
+  40 features/node_static   Base/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00232      1,00000 |Δ|<0,005
+                                                             1M
+  41 features/node_static   Base/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,00238     1,00000 |Δ|<0,005
+                                                             1M
+
+
+
+
+                                             Trang 45
+NT409 • Project 6
+
+STT   Họ/biến thể           Kịch         Đối chứng           Chế độ       Δ điểm       pHolm     Độ lớn
+                            bản/DRL
+  42 features/node_static   Base/PPO     Đầy đủ, cùng seed   Huấn luyện     0,00512      1,00000 >0,005
+                                                             1M
+  43 features/node_static   R0,5/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00240      1,00000 |Δ|<0,005
+                                                             1M
+  44 features/node_static   R0,5/DQN     Đầy đủ, cùng seed   Huấn luyện     0,00370      1,00000 |Δ|<0,005
+                                                             1M
+  45 features/node_static   R0,5/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,00688     1,00000 <-0,005
+                                                             1M
+  46 features/node_static   T600/DDQN3   Đầy đủ, cùng seed   Huấn luyện     0,00160      1,00000 |Δ|<0,005
+                                                             1M
+  47 features/node_static   T600/DQN     Đầy đủ, cùng seed   Huấn luyện     0,00195      1,00000 |Δ|<0,005
+                                                             1M
+  48 features/node_static   T600/PPO     Đầy đủ, cùng seed   Huấn luyện     0,00631      1,00000 >0,005
+                                                             1M
+  49 features/queue         Base/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,05840    8,35e-08 <-0,005
+                                                             1M
+  50 features/queue         Base/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,06963    1,15e-08 <-0,005
+                                                             1M
+  51 features/queue         Base/PPO     Đầy đủ, cùng seed   Huấn luyện     -0,04587     0,00044 <-0,005
+                                                             1M
+  52 features/queue         R0,5/DDQN3   Đầy đủ, cùng seed   Huấn luyện     -0,06318    2,74e-06 <-0,005
+                                                             1M
+  53 features/queue         R0,5/DQN     Đầy đủ, cùng seed   Huấn luyện     -0,07318     0,00096 <-0,005
+                                                             1M
+
+
+
+
+                                             Trang 46
+NT409 • Project 6
+
+STT   Họ/biến thể                   Kịch         Đối chứng            Chế độ       Δ điểm       pHolm     Độ lớn
+                                    bản/DRL
+  54 features/queue                 R0,5/PPO     Đầy đủ, cùng seed    Huấn luyện     -0,05751     0,00210 <-0,005
+                                                                      1M
+  55 features/queue                 T600/DDQN3   Đầy đủ, cùng seed    Huấn luyện     -0,17540     0,00065 <-0,005
+                                                                      1M
+  56 features/queue                 T600/DQN     Đầy đủ, cùng seed    Huấn luyện     -0,19692     0,00053 <-0,005
+                                                                      1M
+  57 features/queue                 T600/PPO     Đầy đủ, cùng seed    Huấn luyện     -0,17753    2,76e-06 <-0,005
+                                                                      1M
+  58 gamma/0.95                     T600/DDQN3   Cùng DRL, γ = 0,90   Huấn luyện     0,05081     4,53e-10 >0,005
+                                                                      1M
+  59 gamma/0.95                     T600/DQN     Cùng DRL, γ = 0,90   Huấn luyện     0,05370     1,16e-06 >0,005
+                                                                      1M
+  60 gamma/0.95                     T600/PPO     Cùng DRL, γ = 0,90   Huấn luyện     0,02517      0,00021 >0,005
+                                                                      1M
+  61 gamma/0.99                     T600/DDQN3   Cùng DRL, γ = 0,90   Huấn luyện     0,03491      1,2e-05 >0,005
+                                                                      1M
+  62 gamma/0.99                     T600/DQN     Cùng DRL, γ = 0,90   Huấn luyện     0,04413     5,17e-05 >0,005
+                                                                      1M
+  63 gamma/0.99                     T600/PPO     Cùng DRL, γ = 0,90   Huấn luyện     0,03094      0,00021 >0,005
+                                                                      1M
+  64 speed_retraining/uniform_0.8   Base/DDQN3   BL chỉnh lại         Huấn luyện     0,04035     2,67e-10 >0,005
+                                                                      1M
+  65 speed_retraining/uniform_0.8   Base/DQN     BL chỉnh lại         Huấn luyện     0,04231     1,42e-09 >0,005
+                                                                      1M
+
+
+
+
+                                                     Trang 47
+NT409 • Project 6
+
+STT    Họ/biến thể                   Kịch         Đối chứng       Chế độ       Δ điểm       pHolm       Độ lớn
+                                     bản/DRL
+  66 speed_retraining/uniform_0.8    Base/PPO     BL chỉnh lại    Huấn luyện     0,02488      0,00084 >0,005
+                                                                  1M
+  67 speed_retraining/uniform_1.25   Base/DDQN3   BL chỉnh lại    Huấn luyện     0,00206      0,02946 |Δ|<0,005
+                                                                  1M
+  68 speed_retraining/uniform_1.25   Base/DQN     BL chỉnh lại    Huấn luyện     0,00566      0,00024 >0,005
+                                                                  1M
+  69 speed_retraining/uniform_1.25   Base/PPO     BL chỉnh lại    Huấn luyện     -0,00563     0,02946 <-0,005
+                                                                  1M
+  70   stress/bursty                 Base/PPO     BL giữ nguyên   Giữ nguyên     -0,01110     0,64807   <-0,005
+  71   stress/bursty                 Base/PPO     BL chỉnh lại    Giữ nguyên     -0,01128     0,62140   <-0,005
+  72   stress/bursty                 Base/DQN     BL giữ nguyên   Giữ nguyên      0,00643     0,10613   >0,005
+  73   stress/bursty                 Base/DQN     BL chỉnh lại    Giữ nguyên      0,00626     0,12207   >0,005
+  74   stress/bursty                 Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,00172     1,00000   |Δ|<0,005
+  75   stress/bursty                 Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,00190     1,00000   |Δ|<0,005
+  76   stress/estimates_sigma_0.1    Base/PPO     BL giữ nguyên   Giữ nguyên      0,00275     1,00000   |Δ|<0,005
+  77   stress/estimates_sigma_0.1    Base/PPO     BL chỉnh lại    Giữ nguyên      0,00318     1,00000   |Δ|<0,005
+  78   stress/estimates_sigma_0.1    Base/DQN     BL giữ nguyên   Giữ nguyên      0,02327    7,26e-08   >0,005
+  79   stress/estimates_sigma_0.1    Base/DQN     BL chỉnh lại    Giữ nguyên      0,02370    6,21e-08   >0,005
+  80   stress/estimates_sigma_0.1    Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,01806    9,04e-05   >0,005
+  81   stress/estimates_sigma_0.1    Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,01850    7,47e-05   >0,005
+  82   stress/estimates_sigma_0.3    Base/PPO     BL giữ nguyên   Giữ nguyên      0,01653     0,16426   >0,005
+  83   stress/estimates_sigma_0.3    Base/PPO     BL chỉnh lại    Giữ nguyên      0,01544     0,20082   >0,005
+  84   stress/estimates_sigma_0.3    Base/DQN     BL giữ nguyên   Giữ nguyên      0,02825    4,64e-07   >0,005
+  85   stress/estimates_sigma_0.3    Base/DQN     BL chỉnh lại    Giữ nguyên      0,02716    6,51e-07   >0,005
+  86   stress/estimates_sigma_0.3    Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,02620    8,29e-06   >0,005
+
+
+                                                      Trang 48
+NT409 • Project 6
+
+STT    Họ/biến thể                  Kịch         Đối chứng       Chế độ       Δ điểm       pHolm       Độ lớn
+                                    bản/DRL
+  87   stress/estimates_sigma_0.3   Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,02511    1,15e-05   >0,005
+  88   stress/quality_drift_x2      Base/PPO     BL giữ nguyên   Giữ nguyên      0,00087     1,00000   |Δ|<0,005
+  89   stress/quality_drift_x2      Base/PPO     BL chỉnh lại    Giữ nguyên      0,00082     1,00000   |Δ|<0,005
+  90   stress/quality_drift_x2      Base/DQN     BL giữ nguyên   Giữ nguyên      0,02445     0,00229   >0,005
+  91   stress/quality_drift_x2      Base/DQN     BL chỉnh lại    Giữ nguyên      0,02440     0,00230   >0,005
+  92   stress/quality_drift_x2      Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,01935     0,02070   >0,005
+  93   stress/quality_drift_x2      Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,01930     0,02082   >0,005
+  94   stress/quality_static_0.8    Base/PPO     BL giữ nguyên   Giữ nguyên     -0,00798     1,00000   <-0,005
+  95   stress/quality_static_0.8    Base/PPO     BL chỉnh lại    Giữ nguyên     -0,00789     1,00000   <-0,005
+  96   stress/quality_static_0.8    Base/DQN     BL giữ nguyên   Giữ nguyên      0,00674     0,16921   >0,005
+  97   stress/quality_static_0.8    Base/DQN     BL chỉnh lại    Giữ nguyên      0,00682     0,16426   >0,005
+  98   stress/quality_static_0.8    Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,00218     1,00000   |Δ|<0,005
+  99   stress/quality_static_0.8    Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,00226     1,00000   |Δ|<0,005
+ 100   stress/quality_static_1.25   Base/PPO     BL giữ nguyên   Giữ nguyên     -0,00181     1,00000   |Δ|<0,005
+ 101   stress/quality_static_1.25   Base/PPO     BL chỉnh lại    Giữ nguyên     -0,00179     1,00000   |Δ|<0,005
+ 102   stress/quality_static_1.25   Base/DQN     BL giữ nguyên   Giữ nguyên      0,02502    8,51e-07   >0,005
+ 103   stress/quality_static_1.25   Base/DQN     BL chỉnh lại    Giữ nguyên      0,02504    8,51e-07   >0,005
+ 104   stress/quality_static_1.25   Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,02074    9,46e-06   >0,005
+ 105   stress/quality_static_1.25   Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,02077    9,45e-06   >0,005
+ 106   stress/quality_static_2.0    Base/PPO     BL giữ nguyên   Giữ nguyên      0,00333     1,00000   |Δ|<0,005
+ 107   stress/quality_static_2.0    Base/PPO     BL chỉnh lại    Giữ nguyên      0,00493     1,00000   |Δ|<0,005
+ 108   stress/quality_static_2.0    Base/DQN     BL giữ nguyên   Giữ nguyên      0,02523     0,17883   >0,005
+ 109   stress/quality_static_2.0    Base/DQN     BL chỉnh lại    Giữ nguyên      0,02683     0,14092   >0,005
+ 110   stress/quality_static_2.0    Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,02341     0,36924   >0,005
+ 111   stress/quality_static_2.0    Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,02501     0,27430   >0,005
+
+
+                                                    Trang 49
+NT409 • Project 6
+
+STT    Họ/biến thể                        Kịch         Đối chứng       Chế độ       Δ điểm       pHolm       Độ lớn
+                                          bản/DRL
+ 112   stress/rate_0.4                    Base/PPO     BL giữ nguyên   Giữ nguyên      0,01771     0,19564   >0,005
+ 113   stress/rate_0.4                    Base/PPO     BL chỉnh lại    Giữ nguyên      0,00185     1,00000   |Δ|<0,005
+ 114   stress/rate_0.4                    Base/DQN     BL giữ nguyên   Giữ nguyên      0,05613    3,18e-10   >0,005
+ 115   stress/rate_0.4                    Base/DQN     BL chỉnh lại    Giữ nguyên      0,04028    6,12e-09   >0,005
+ 116   stress/rate_0.4                    Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,05415    2,76e-07   >0,005
+ 117   stress/rate_0.4                    Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,03830    5,42e-06   >0,005
+ 118   stress/rate_0.5                    Base/PPO     BL giữ nguyên   Giữ nguyên      0,00915     1,00000   >0,005
+ 119   stress/rate_0.5                    Base/PPO     BL chỉnh lại    Giữ nguyên     -0,01918     0,39570   <-0,005
+ 120   stress/rate_0.5                    Base/DQN     BL giữ nguyên   Giữ nguyên      0,05615    1,92e-08   >0,005
+ 121   stress/rate_0.5                    Base/DQN     BL chỉnh lại    Giữ nguyên      0,02782    8,29e-06   >0,005
+ 122   stress/rate_0.5                    Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,05291    3,06e-06   >0,005
+ 123   stress/rate_0.5                    Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,02457     0,00162   >0,005
+ 124   stress/rate_1.0                    Base/PPO     BL giữ nguyên   Giữ nguyên     -0,03291     1,00000   <-0,005
+ 125   stress/rate_1.0                    Base/PPO     BL chỉnh lại    Giữ nguyên     -0,08690     0,01133   <-0,005
+ 126   stress/rate_1.0                    Base/DQN     BL giữ nguyên   Giữ nguyên      0,04369     0,00018   >0,005
+ 127   stress/rate_1.0                    Base/DQN     BL chỉnh lại    Giữ nguyên     -0,01030     0,96134   <-0,005
+ 128   stress/rate_1.0                    Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,03170     0,01694   >0,005
+ 129   stress/rate_1.0                    Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,02230     0,13990   <-0,005
+ 130   stress/relative_hanoi_slow2        Base/PPO     BL giữ nguyên   Giữ nguyên      0,00701     1,00000   >0,005
+ 131   stress/relative_hanoi_slow2        Base/PPO     BL chỉnh lại    Giữ nguyên     -0,00866     0,97302   <-0,005
+ 132   stress/relative_hanoi_slow2        Base/DQN     BL giữ nguyên   Giữ nguyên      0,04777    7,43e-13   >0,005
+ 133   stress/relative_hanoi_slow2        Base/DQN     BL chỉnh lại    Giữ nguyên      0,03211    2,63e-11   >0,005
+ 134   stress/relative_hanoi_slow2        Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,04263     1,2e-08   >0,005
+ 135   stress/relative_hanoi_slow2        Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,02696    6,51e-07   >0,005
+ 136   stress/relative_washington_fast2   Base/PPO     BL giữ nguyên   Giữ nguyên     -0,00151     1,00000   |Δ|<0,005
+
+
+                                                          Trang 50
+NT409 • Project 6
+
+STT    Họ/biến thể                        Kịch         Đối chứng       Chế độ       Δ điểm       pHolm       Độ lớn
+                                          bản/DRL
+ 137   stress/relative_washington_fast2   Base/PPO     BL chỉnh lại    Giữ nguyên      0,00023     1,00000   |Δ|<0,005
+ 138   stress/relative_washington_fast2   Base/DQN     BL giữ nguyên   Giữ nguyên      0,02600    1,48e-08   >0,005
+ 139   stress/relative_washington_fast2   Base/DQN     BL chỉnh lại    Giữ nguyên      0,02774    8,43e-09   >0,005
+ 140   stress/relative_washington_fast2   Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,02068    7,08e-05   >0,005
+ 141   stress/relative_washington_fast2   Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,02242    3,58e-05   >0,005
+ 142   stress/speed_uniform_0.5           Base/PPO     BL giữ nguyên   Giữ nguyên      0,01378     1,00000   >0,005
+ 143   stress/speed_uniform_0.5           Base/PPO     BL chỉnh lại    Giữ nguyên     -0,01531     0,88329   <-0,005
+ 144   stress/speed_uniform_0.5           Base/DQN     BL giữ nguyên   Giữ nguyên      0,06781    2,04e-05   >0,005
+ 145   stress/speed_uniform_0.5           Base/DQN     BL chỉnh lại    Giữ nguyên      0,03872     0,00189   >0,005
+ 146   stress/speed_uniform_0.5           Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,06447    6,65e-06   >0,005
+ 147   stress/speed_uniform_0.5           Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,03538     0,00090   >0,005
+ 148   stress/speed_uniform_0.8           Base/PPO     BL giữ nguyên   Giữ nguyên      0,00875     1,00000   >0,005
+ 149   stress/speed_uniform_0.8           Base/PPO     BL chỉnh lại    Giữ nguyên      0,01923     0,07452   >0,005
+ 150   stress/speed_uniform_0.8           Base/DQN     BL giữ nguyên   Giữ nguyên      0,03473     2,2e-08   >0,005
+ 151   stress/speed_uniform_0.8           Base/DQN     BL chỉnh lại    Giữ nguyên      0,04521    2,19e-09   >0,005
+ 152   stress/speed_uniform_0.8           Base/DDQN3   BL giữ nguyên   Giữ nguyên      0,02927    3,38e-06   >0,005
+ 153   stress/speed_uniform_0.8           Base/DDQN3   BL chỉnh lại    Giữ nguyên      0,03975    2,44e-07   >0,005
+ 154   stress/speed_uniform_1.25          Base/PPO     BL giữ nguyên   Giữ nguyên     -0,02004     0,20082   <-0,005
+ 155   stress/speed_uniform_1.25          Base/PPO     BL chỉnh lại    Giữ nguyên     -0,02001     0,20082   <-0,005
+ 156   stress/speed_uniform_1.25          Base/DQN     BL giữ nguyên   Giữ nguyên      0,00581     0,00090   >0,005
+ 157   stress/speed_uniform_1.25          Base/DQN     BL chỉnh lại    Giữ nguyên      0,00583     0,00089   >0,005
+ 158   stress/speed_uniform_1.25          Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,00034     1,00000   |Δ|<0,005
+ 159   stress/speed_uniform_1.25          Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,00032     1,00000   |Δ|<0,005
+ 160   stress/speed_uniform_2.0           Base/PPO     BL giữ nguyên   Giữ nguyên     -0,04266     0,03255   <-0,005
+ 161   stress/speed_uniform_2.0           Base/PPO     BL chỉnh lại    Giữ nguyên     -0,04272     0,03255   <-0,005
+
+
+                                                          Trang 51
+NT409 • Project 6
+
+STT    Họ/biến thể                Kịch         Đối chứng       Chế độ       Δ điểm       pHolm       Độ lớn
+                                  bản/DRL
+ 162   stress/speed_uniform_2.0   Base/DQN     BL giữ nguyên   Giữ nguyên     -0,00347     0,01451   |Δ|<0,005
+ 163   stress/speed_uniform_2.0   Base/DQN     BL chỉnh lại    Giữ nguyên     -0,00354     0,01281   |Δ|<0,005
+ 164   stress/speed_uniform_2.0   Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,00857     0,08789   <-0,005
+ 165   stress/speed_uniform_2.0   Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,00864     0,08757   <-0,005
+ 166   stress/tasks_120           Base/PPO     BL giữ nguyên   Giữ nguyên     -0,00135     1,00000   |Δ|<0,005
+ 167   stress/tasks_120           Base/PPO     BL chỉnh lại    Giữ nguyên      0,00591     1,00000   >0,005
+ 168   stress/tasks_120           Base/DQN     BL giữ nguyên   Giữ nguyên      0,01185     0,09936   >0,005
+ 169   stress/tasks_120           Base/DQN     BL chỉnh lại    Giữ nguyên      0,01911     0,00415   >0,005
+ 170   stress/tasks_120           Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,00814     1,00000   <-0,005
+ 171   stress/tasks_120           Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,00088     1,00000   |Δ|<0,005
+ 172   stress/tasks_300           Base/PPO     BL giữ nguyên   Giữ nguyên     -0,01949     0,30971   <-0,005
+ 173   stress/tasks_300           Base/PPO     BL chỉnh lại    Giữ nguyên     -0,01589     0,73024   <-0,005
+ 174   stress/tasks_300           Base/DQN     BL giữ nguyên   Giữ nguyên     -0,18287     0,20016   <-0,005
+ 175   stress/tasks_300           Base/DQN     BL chỉnh lại    Giữ nguyên     -0,17927     0,20448   <-0,005
+ 176   stress/tasks_300           Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,24359     0,11651   <-0,005
+ 177   stress/tasks_300           Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,23999     0,12339   <-0,005
+ 178   stress/tasks_600           Base/PPO     BL giữ nguyên   Giữ nguyên     -0,11537     0,12339   <-0,005
+ 179   stress/tasks_600           Base/PPO     BL chỉnh lại    Giữ nguyên     -0,10856     0,16426   <-0,005
+ 180   stress/tasks_600           Base/DQN     BL giữ nguyên   Giữ nguyên     -0,71811     0,18896   <-0,005
+ 181   stress/tasks_600           Base/DQN     BL chỉnh lại    Giữ nguyên     -0,71130     0,19564   <-0,005
+ 182   stress/tasks_600           Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,73676     0,01451   <-0,005
+ 183   stress/tasks_600           Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,72996     0,01530   <-0,005
+ 184   stress/width_50            Base/PPO     BL giữ nguyên   Giữ nguyên     -0,02868     0,21931   <-0,005
+ 185   stress/width_50            Base/PPO     BL chỉnh lại    Giữ nguyên     -0,02920     0,20448   <-0,005
+ 186   stress/width_50            Base/DQN     BL giữ nguyên   Giữ nguyên     -0,01083     0,00023   <-0,005
+
+
+                                                  Trang 52
+NT409 • Project 6
+
+STT    Họ/biến thể       Kịch         Đối chứng       Chế độ       Δ điểm       pHolm       Độ lớn
+                         bản/DRL
+ 187   stress/width_50   Base/DQN     BL chỉnh lại    Giữ nguyên     -0,01135     0,00016   <-0,005
+ 188   stress/width_50   Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,01335     0,00017   <-0,005
+ 189   stress/width_50   Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,01387     0,00013   <-0,005
+ 190   stress/width_7    Base/PPO     BL giữ nguyên   Giữ nguyên     -0,03838     0,08757   <-0,005
+ 191   stress/width_7    Base/PPO     BL chỉnh lại    Giữ nguyên     -0,03847     0,08757   <-0,005
+ 192   stress/width_7    Base/DQN     BL giữ nguyên   Giữ nguyên     -0,00711     0,07187   <-0,005
+ 193   stress/width_7    Base/DQN     BL chỉnh lại    Giữ nguyên     -0,00719     0,06753   <-0,005
+ 194   stress/width_7    Base/DDQN3   BL giữ nguyên   Giữ nguyên     -0,01158     0,16426   <-0,005
+ 195   stress/width_7    Base/DDQN3   BL chỉnh lại    Giữ nguyên     -0,01166     0,16057   <-0,005
+
+
+
+
+                                         Trang 53
+NT409 • Project 6
+
+   Nếu đối chứng là tác nhân, bảng truy vết ghi mô hình và seed ghép cặp. Loại bỏ thành
+phần/đặc trưng dùng tác nhân đầy đủ ở cùng kịch bản và seed. Gamma dùng cùng thuật
+toán với γ = 0,90. Các họ hiệu chỉnh có số phép so riêng như Mục 7.2. STT chỉ dùng tra
+bảng, không phải thứ tự chọn kết quả. BL retuned là đối chứng tinh chỉnh lại, còn BL
+frozen là đối chứng giữ nguyên.
+
+
+
+
+                                       Trang 54
+NT409 • Project 6
+
+
+Phụ lục D. Mục tiêu học và các đường học
+                                                              y=r +γ ( 1− d ) max Q θ ( s′ , a ) (14)    −
+
+                                                                              a∈ A              s′
+
+
+   Trong (14), s, a, r và s′ là quan sát, hành động, phần thưởng và quan sát kế tiếp của mẫu kinh nghiệm. d báo kết thúc phiên, θ là tham
+số mạng chính và θ⁻ là tham số mạng mục tiêu. A(s′) là tập hành động khả thi. y là mục tiêu DQN, Q là giá trị hành động. Nhóm thích
+nghi mục tiêu DQN [6] với mặt nạ khả thi. Đây không phải chỉ số độ trung thực. Nhánh kết thúc phiên và mục tiêu học có test độc lập.
+                                                                                   k −1
+                                                                          R t( k ) =∑ γ h r t +h
+                                                                                   h=0
+                                                                    *
+                                                                 a =arg max Q θ ( s t +k , a )                        (15)
+                                                                                a ∈ As   t +k
+
+
+
+
+                                                            y=R t( k ) +γ k ( 1− d ) Q θ ( s t +k , a* )
+                                                                                                     −
+
+
+
+   Trong (15), k là độ dài n-step thực tế, giảm khi chạm cuối phiên. R_t^k là tổng phần thưởng chiết khấu, a* do mạng chính chọn trong
+tập khả thi của trạng thái kế, còn mạng mục tiêu định giá hành động đó. Phân tách chọn/định giá theo Double DQN [7], mục tiêu nhiều
+bước theo Sutton và Barto, Chương 7 [13]. DDQN3 ghép ba bước với Dueling, không tái hiện đầy đủ Rainbow.
+                                                                                                             M
+                                                                                                     1
+                                                   Q ( s , a ) =V ( s ) + A ( s , a ) −                ∑ A ( s , b ) (16)
+                                                                                                     M b=1
+   Trong (16), V(s) là giá trị trạng thái, A(s,a) là hàm lợi thế, M là số hành động chọn nút và b chạy từ 1 đến M. Trừ lợi thế trung bình
+giải quyết bất định của phân rã V/A theo Wang và cộng sự, Mục 3, công thức (9) [8]. Phép kết hợp và mặt nạ theo triển khai của nhóm.
+A(s,a) khác tập hành động khả thi A(s).
+                                              Lc l i p ( θ ) =E b a t c h ( min ( ρt ( θ ) A e s t , t , gt ( θ ) A e s t , t ) )
+                                                             gt ( θ ) =clip ( ρt ( θ ) ,1− ϵ ,1+ϵ )
+                                                                                                                                    (17)
+                                                                                  π θ ( at ∣ s t )
+                                                                      ρt ( θ ) =
+                                                                                 π o l d ( at ∣ s t )
+   Trong (17), θ là tham số chính sách, t là chỉ số mẫu, s_t/a_t là quan sát/hành động. π_θ/π_old là chính sách mới/cũ. ρ_t là tỉ số xác suất,
+g_t là tỉ số sau chặn với ngưỡng ε = 0,2. A_est,t là lợi thế ước lượng, E_batch là trung bình lô mẫu. L_clip theo PPO [4, Mục 3, công thức
+(7)], bổ sung mặt nạ [5], không phải mục tiêu MAPPO.
+
+
+
+                                                                                    Trang 55
+NT409 • Project 6
+
+   Các hình sau được dựng lại từ 630 curve.csv. PPO là nhãn MaskablePPO. Những kịch
+bản dùng hàm phần thưởng khác nhau có thang điểm riêng, không gộp thành một mục tiêu
+chung. Trung bình và SD đã được đối chiếu bảng tổng hợp.
+Hình 1. Đường học trên validation theo nhóm độ rộng mạch.
+
+
+
+
+   Đường là điểm thẩm định trung bình của 10 seed, vùng tô là ±1 SD giữa seed. Đây
+không phải CI hoặc đường học trên tập đánh giá. Trục x tính bằng nghìn bước môi trường.
+
+
+
+
+                                       Trang 56
+NT409 • Project 6
+
+Hình 2. Đường học trên validation theo nhóm số node.
+
+
+
+
+   Đường là điểm thẩm định trung bình của 10 seed, vùng tô là ±1 SD giữa seed. Đây
+không phải CI hoặc đường học trên tập đánh giá. Trục x tính bằng nghìn bước môi trường.
+
+
+
+
+                                       Trang 57
+NT409 • Project 6
+
+Hình 3. Đường học trên validation theo nhóm số tác vụ.
+
+
+
+
+   Đường là điểm thẩm định trung bình của 10 seed, vùng tô là ±1 SD giữa seed. Đây
+không phải CI hoặc đường học trên tập đánh giá. Trục x tính bằng nghìn bước môi trường.
+
+
+
+
+                                       Trang 58
+NT409 • Project 6
+
+Hình 4. Đường học trên validation theo nhóm cường độ đến.
+
+
+
+
+   Đường là điểm thẩm định trung bình của 10 seed, vùng tô là ±1 SD giữa seed. Đây
+không phải CI hoặc đường học trên tập đánh giá. Trục x tính bằng nghìn bước môi trường.
+
+
+
+
+                                       Trang 59
+NT409 • Project 6
+
+Hình 5. Đường học trên validation theo nhóm ngân sách huấn luyện.
+
+
+
+
+   Đường là điểm thẩm định trung bình của 10 seed, vùng tô là ±1 SD giữa seed. Đây
+không phải CI hoặc đường học trên tập đánh giá. Trục x tính bằng nghìn bước môi trường.
+
+
+
+
+                                       Trang 60
+NT409 • Project 6
+
+Hình 6. Đường học trên validation theo nhóm tương tác tải và tài nguyên.
+
+
+
+
+   Đường là điểm thẩm định trung bình của 10 seed, vùng tô là ±1 SD giữa seed. Đây
+không phải CI hoặc đường học trên tập đánh giá. Trục x tính bằng nghìn bước môi trường.
+Hình 7. Đường học trên validation theo nhóm hàm mục tiêu.
+
+
+
+
+   Đường là điểm thẩm định trung bình của 10 seed, vùng tô là ±1 SD giữa seed. Đây
+không phải CI hoặc đường học trên tập đánh giá. Trục x tính bằng nghìn bước môi trường.
+
+Phụ lục E. Truy vết và tái lập
+  Dữ liệu gốc của bộ chính, phân tích bổ sung và ngoài miền giữ tại results. Bảng ban đầu
+nằm ở results_summary/rebuild_20261123_mqt_v3. Bảng tính lại và đính chính nằm ở
+
+
+                                        Trang 61
+NT409 • Project 6
+
+results_summary/report_review_20261202/recomputed. RAW_AUDIT.json ghi hash đầu
+vào, fingerprint, lựa chọn cấu hình và sai số đối chiếu. WIDTH7_BEHAVIOR.json ghi
+phạm vi chạy lại hành vi. AUXILIARY_CONTRAST_MAP.json ghi seed, ngân sách và
+đối chứng từng phép so. Hash dài và đường dẫn mô hình đầy đủ được giữ trong bảng kê.
+    Trong bảng chỉ số, Bộ kiểm Aer mới tương ứng scripts/rebuild_mqt_aer_probe.py và
+Bộ kiểm Aer cũ tương ứng scripts/repair_quantum.py. Các tên hàm env trong bảng thuộc
+src/env.py.
+    Tái lập cần đúng dữ liệu, hiệu chuẩn, mã thực thi và mô hình. Quy trình là khôi phục
+bằng chứng, kiểm hash/khóa, tính lại bảng từ dữ liệu gốc, dựng DOCX và render. Kiểm
+hash khác với chạy lại mô hình. Đã kiểm kích thước đầu vào của 630 checkpoint, nhưng
+chỉ kiểm hành vi có mục tiêu cho 10 PPO W7 cùng các lần nạp thử đã ghi. Trọng số ngoài
+miền khớp bộ chính. Các bước này không chứng minh tương đương toàn bộ QSimPy hoặc
+tính đúng vật lý của hệ số 19,95.
+   Nhóm đã thực sự chạy QSimPy [12] và simulator nội bộ trên ba ca kiểm/chín tác vụ
+không thử lại, dùng cùng thời điểm đến, thời gian phục vụ và cách phân bổ. Thời điểm bắt
+đầu, kết thúc, thời gian chờ và thực thi khớp trong sai số 10 ⁻¹². Hai hệ vẫn khác ở thử lại,
+môi giới tài nguyên, sinh tác vụ và phần thưởng. Phạm vi này rộng hơn đọc mã nhưng
+chưa phải đối chiếu toàn bộ môi trường.
+
+
+
+
+                                         Trang 62
+

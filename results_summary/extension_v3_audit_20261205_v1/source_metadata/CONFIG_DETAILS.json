@@ -1,0 +1,62 @@
+{
+  "scope": "Readable description of source constants sealed before scientific training; no new selection after results",
+  "source_lock_sha256": "fdca65f949f5f23725e2ada7d1455d41cd0a6f37f7025ccf7902730a4e31475f",
+  "cohort_seeds": [
+    5400,
+    5401,
+    5402,
+    5403,
+    5404,
+    5405,
+    5406,
+    5407,
+    5408,
+    5409
+  ],
+  "ppo": {
+    "network": [
+      64,
+      64
+    ],
+    "n_steps": 128,
+    "batch_size": 64,
+    "n_epochs": 4,
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "clip_range": 0.2,
+    "ent_coef": 0.01
+  },
+  "cooperative": {
+    "network": [
+      64,
+      64
+    ],
+    "rollout": 32,
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "entropy_coefficient": 0.01,
+    "value_coefficient": 0.5,
+    "grad_clip": 0.5,
+    "shared_local_actor": true,
+    "central_critic": true,
+    "train_bids": "Bernoulli",
+    "train_arbiter": "uniform"
+  },
+  "event_environment": {
+    "nodes": [
+      "washington",
+      "kolkata",
+      "hanoi",
+      "perth",
+      "lagos"
+    ],
+    "shots": 1024,
+    "max_width": 27,
+    "beta": 1.0,
+    "time_scale_seconds": 120.0,
+    "observation_shape_formula": "4+5*(7+tasks_per_episode)",
+    "downtime": "all nodes[0,10),node0[100,130); nonpreemptive; queues retained; no migration",
+    "SJF_estimates": "Exact fixed simulated service durations of arrived queued tasks, no future arrival/outage information"
+  },
+  "checkpoint_retention": "All declared milestone checkpoints + latest resumable generations; historical checkpoints untouched"
+}

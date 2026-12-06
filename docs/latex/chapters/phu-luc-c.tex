@@ -1,0 +1,47 @@
+\reportmainsection{Phụ lục C. Mục tiêu học của từng thuật toán}
+
+\reportlabel{DQN}
+
+\begin{equation}
+y=r+\gamma(1-d)\max_{a\in\mathcal A_{s^\prime}} Q_{\theta^-}(s^\prime,a)
+\label{eq:14}
+\end{equation}
+
+Trong (14), s, a, r và s\(\prime\) lần lượt là quan sát, hành động, phần thưởng và quan sát kế tiếp. Chỉ báo d bằng 1 ở bước kết thúc phiên. Mạng chính có tham số \(\theta\), còn mạng mục tiêu có tham số \(\theta\)\textsuperscript{-}. Tập \(\mathcal{A}\)(s\(\prime\)) chứa các hành động khả thi. Mục tiêu hồi quy y lấy giá trị lớn nhất của mạng mục tiêu trong tập đó, dựa trên DQN [6] và mặt nạ của môi trường [10].
+
+\reportlabel{Double DQN với mục tiêu nhiều bước}
+
+\begin{equation}
+\begin{aligned}
+R_t^{(k)}&=\sum_{h=0}^{k-1}\gamma^h r_{t+h},\\
+a^*&=\operatorname*{arg\,max}_{a\in\mathcal A_{s_{t+k}}} Q_\theta(s_{t+k},a),\\
+y&=R_t^{(k)}+\gamma^k(1-d)Q_{\theta^-}(s_{t+k},a^*).
+\end{aligned}
+\label{eq:15}
+\end{equation}
+
+Trong (15), k là số bước thực tế, tối đa ba trong DDQN3 và giảm khi đến cuối phiên. Đại lượng R\textsubscript{t}\textsuperscript{(k)} cộng phần thưởng chiết khấu từ bước t. Mạng chính chọn a* ở quan sát s\textsubscript{t+k}, còn mạng mục tiêu định giá hành động đã chọn. Phép tách chọn và định giá dựa trên Double DQN [7]. Return nhiều bước dựa trên chương 7 của Sutton và Barto [13].
+
+\reportlabel{Kiến trúc Dueling}
+
+\begin{equation}
+Q(s,a)=V(s)+A(s,a)-\frac{1}{M}\sum_{b=1}^{M} A(s,b)
+\label{eq:16}
+\end{equation}
+
+Trong (16), V(s) là giá trị trạng thái, A(s,a) là lợi thế của hành động, M là số đầu ra chọn nút và b chạy qua các hành động. Giá trị Q kết hợp giá trị trạng thái với lợi thế đã trừ trung bình. Công thức tương ứng với công thức (9) trong bài báo Dueling [8].
+
+\reportlabel{MaskablePPO}
+
+\begin{equation}
+\begin{aligned}
+L^{\mathrm{clip}}(\theta)&=\mathbb E_{\mathrm{batch}}\!\left[\min\!\left(\rho_t(\theta)A_{\mathrm{est},t},g_t(\theta)A_{\mathrm{est},t}\right)\right],\\
+g_t(\theta)&=\operatorname{clip}(\rho_t(\theta),1-\epsilon,1+\epsilon),\\
+\rho_t(\theta)&=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\mathrm{old}}(a_t\mid s_t)}.
+\end{aligned}
+\label{eq:17}
+\end{equation}
+
+Trong (17), \(\theta\) là tham số mạng chính sách và t là chỉ số mẫu. Tỷ số \(\rho\)\textsubscript{t} so sánh xác suất của hành động a\textsubscript{t} tại quan sát s\textsubscript{t} theo chính sách mới và chính sách thu thập dữ liệu. Hàm g\textsubscript{t} chặn tỷ số trong khoảng 1 \(\pm\) \(\varepsilon\) với \(\varepsilon\) = 0,2. A\_est,t là lợi thế ước lượng và E\_batch là kỳ vọng trên lô mẫu. Mục tiêu clipping lấy theo công thức (7) trong bài báo PPO [4], áp dụng mặt nạ hành động của SB3-Contrib [5].
+
+\clearpage

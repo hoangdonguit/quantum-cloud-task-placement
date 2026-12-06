@@ -1,0 +1,5 @@
+{"phase": "validation_baselines", "start_unix": 1796444058.0992224, "end_unix": 1796444190.030494, "elapsed_seconds": 131.93127155303955, "workers": 1, "completed": 1, "planned": 1, "failures": []}
+{"phase": "long_train_49152", "start_unix": 1796444190.0370271, "end_unix": 1796445254.9120169, "elapsed_seconds": 1064.8749899864197, "workers": 6, "completed": 60, "planned": 60, "failures": []}
+{"phase": "long_train_250112", "start_unix": 1796445254.9181557, "end_unix": 1796448461.5860624, "elapsed_seconds": 3206.667906999588, "workers": 6, "completed": 60, "planned": 60, "failures": []}
+{"phase": "long_train_500096", "start_unix": 1796448461.5926707, "end_unix": 1796452212.9651043, "elapsed_seconds": 3751.372433900833, "workers": 6, "completed": 60, "planned": 60, "failures": []}
+{"phase": "long_confirmation", "start_unix": 1796452214.3304074, "end_unix": 1796457986.1135073, "elapsed_seconds": 5771.783100128174, "workers": 6, "completed": 86, "planned": 86, "failures": []}

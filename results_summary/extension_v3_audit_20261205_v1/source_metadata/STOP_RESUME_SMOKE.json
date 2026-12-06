@@ -1,0 +1,9 @@
+{
+  "safe_stop_verified": true,
+  "seconds_waited": 4.0015599727630615,
+  "controller_pid": 20963,
+  "scope": "Owned campaign during Expanded evaluation; completed workload rows retained; no historical process signalled",
+  "resume_matching_controller_running": true,
+  "resumed_pid": 21245,
+  "original_start_deadline_preserved": true
+}

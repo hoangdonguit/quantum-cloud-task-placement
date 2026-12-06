@@ -5694,5 +5694,31 @@
     ],
     "scope": "Exact-path whitespace exceptions only; default checks elsewhere unchanged. No DOCX/data/model/metric modifications. Historical snapshots and their checksums remain immutable."
   },
-  "verified_every_archived_file": true
+  "verified_every_archived_file": true,
+  "handoff_cleanup_20261205": {
+    "full_backup": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641",
+    "restore_verified": true,
+    "moved_files_csv": "results_summary/handoff_cleanup_20261205/MOVED_FILES.csv",
+    "recovery_root": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641/recovery",
+    "moved_file_count": 41604,
+    "bytes_removed_from_tree": 3051381613,
+    "kept": [
+      "All raw/checkpoints/protocols/locks, official and failed-job evidence",
+      "Reports referenced by builders/manifest; one designated current manual Word",
+      "v2/v3/v4b evidence and final analysis, including historical correction history"
+    ],
+    "data_action": "Keep all canonical input bytes, no regeneration",
+    "privacy": "Full snapshot and recovery under private0700same-machine directory; no offsite backup claim",
+    "final_checks": "results_summary/handoff_cleanup_20261205/FINAL_CHECKS.json",
+    "tree_stats": "results_summary/handoff_cleanup_20261205/TREE_STATS.json"
+  },
+  "release_20261206": {
+    "archive_root": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239",
+    "path_map": "docs/history/REPORT_ARCHIVE.csv",
+    "files_archived": 35,
+    "report_docx_pdf_archived": 8,
+    "new_release_manifest": "docs/current/RELEASE_MANIFEST.json",
+    "science_artifacts_unchanged": true,
+    "staged_unchanged": true
+  }
 }

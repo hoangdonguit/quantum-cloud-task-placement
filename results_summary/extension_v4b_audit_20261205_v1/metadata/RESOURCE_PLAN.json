@@ -1,0 +1,21 @@
+{
+  "caveat": "Evaluation projection excludes repeated CSV writes, startup and heuristic baseline. Use4-5.5h planning range;6h hard campaign window. 1.6h reserved after training cutoff.",
+  "decision": "500096 common steps selected on timing before any v4b scoring. No scientific model resumed from cancelled1M plan.",
+  "evaluation_compute_lower_estimate_hours": 1.4226666354169817,
+  "linear_training_elapsed_hours": 3.1591258940264106,
+  "probe_peak_worker_bytes": 437936128,
+  "probe_source_root": "/home/xuandong/3_Quantum/Doan/quantum-cloud-task-placement/results/extensions_20261205_highload_v4",
+  "probe_steps_per_model": 4096,
+  "probe_training_models": 6,
+  "scientific_target": {
+    "evaluation_files": 86,
+    "final_steps": 500096,
+    "milestones": 3,
+    "models": 60,
+    "stochastic_repeats": 3,
+    "workloads": 500
+  },
+  "tests": "15 unittest passed; pytest unavailable, not installed",
+  "threads_per_worker": 1,
+  "workers": 6
+}

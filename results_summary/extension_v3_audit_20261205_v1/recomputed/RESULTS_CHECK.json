@@ -1,0 +1,17 @@
+{
+  "aer_complete_and_checked": true,
+  "all_planned_results_complete": true,
+  "diagnostic_completed_files": 240,
+  "diagnostic_expected_files": 240,
+  "failure_logs": [
+    "expanded120_evaluation_FAILURES.json"
+  ],
+  "long_complete_and_checked": true,
+  "main_historical_counts_unchanged": [
+    22,
+    20,
+    20,
+    1
+  ],
+  "short_complete_and_checked": true
+}

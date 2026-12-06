@@ -1,0 +1,46 @@
+path,action,reason
+results/beta_study_20261109_152008,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/demo_20261109_151841,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261201_cooperative_pilot_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261201_reduced_pilot_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261201_reduced_study_v1,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/extensions_20261201_study_smoke_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261201_study_smoke_v2,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261201_training_smoke_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261201_training_smoke_v2,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261202_expanded_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/extensions_20261202_expanded_v2,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/extensions_20261204_v3,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/extensions_20261205_highload_v4,keep,Retain: timing probe used to select v4b budget; stopped1M plan is not full scientific result
+results/extensions_20261205_highload_v4b,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/extensions_resource6_20261202_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/finalization_demo_20261118,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/finalization_documents_20261118,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/gamma_t600_pilot,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/gamma_t600_pilot_smoke_20261113,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/gamma_test_gamma099_vs_090,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/gamma_test_smoke_20261113,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/gamma_test_smoke_20261113_retry,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/gamma_validation_audit_20261113,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/official,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/post_submission_20261113_054813,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/post_submission_audit_20261113,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_20261123_diagnostics_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_20261123_external_mqt_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_20261123_external_mqt_v2,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/rebuild_20261123_mqt_aux_v3,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/rebuild_20261123_mqt_v3,keep,Retain: current or explicitly reported scientific evidence and source-bound inputs
+results/rebuild_20261123_transpile_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_20261123_v1,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_20261123_v2,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_design_compact_screen_20261123,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_design_compact_smoke_20261123,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_design_replay_20261123,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_design_screen_20261123,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_mqt_aer_probe_20261123,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_mqt_official_survey_20261123_v2,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_mqt_v3_resource_probe_20261123,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/rebuild_mqt_v3_smoke_20261123,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/release_fresh_env_20261118,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/report_review_20261202_render,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"
+results/supplementary_20261109_135101,keep,"Retain: historical or engineering evidence, possible unique source/checkpoint; role is not proven redundant"

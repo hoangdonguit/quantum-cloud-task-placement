@@ -1,0 +1,13 @@
+cohort,csv_family_label,comparisons,correction_scope,same_label_across_versions_not_same_family,CI,p
+v3_short,short_queue,2,v3_short_queue,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v3_short,short_adaptation,2,v3_short_adaptation,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v3_short,short_cooperative,4,v3_short_cooperative,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v3_short,short_baseline,16,v3_short_baseline,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v3_long,long_queue,3,v3_long_queue,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v3_long,long_adaptation,3,v3_long_adaptation,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v3_long,long_cooperative,6,v3_long_cooperative,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v3_long,long_baseline,24,v3_long_baseline,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v4b_long,long_queue,1,v4b_long_queue,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v4b_long,long_adaptation,1,v4b_long_adaptation,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v4b_long,long_cooperative,2,v4b_long_cooperative,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only
+v4b_long,long_baseline,8,v4b_long_baseline,True,95%unadjusted crossed bootstrap,Holm within this cohort and family only

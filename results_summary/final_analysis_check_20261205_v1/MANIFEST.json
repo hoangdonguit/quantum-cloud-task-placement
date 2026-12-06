@@ -1,0 +1,22 @@
+{
+  "version": "final-analysis-check-v1",
+  "scope": "saved evidence only, no experiments or DOCX/PDF edits",
+  "files": {
+    "aer_target_specific_fixed_validation.csv": "fbcbb296efc0608a6980eabe7a8d4975413331508b93a2f87dc903e1bf51cc86",
+    "aer_expanded_saved_rows.csv": "50d2edd1e2ca10527590eed912d9c482dc52c1bfb994339bd9a34b735ac14b8d",
+    "FINAL_ANALYSIS_CHECK.md": "0154ac86722cd61743f484770e587b50393400ce966c3cdb8abdd1494ab01596",
+    "holm_family_scopes.csv": "ac632168f70ad77fb35f0f9327245bc600166e6a0de3bea554ee50d49a508db5",
+    "validation_curves_summary.csv": "317989ae43f29de7130e6828047ed9ac5a1fe2f3479b399595f029d6e56714a1",
+    "aer_target_selection_per_pair.csv": "73da3cd233993ab1ecee315ace6e3a9b091e7bc1b21ca48aefe512cbc458e528",
+    "analyze_saved.py": "be7862ac7183e941bf568190ef557d7f1b4a9237589c5baf4c0ae5fdd4b74e25",
+    "downtime_duplicate_controls.csv": "645dbda1726eff5d0dd6517e258c18a4b9581c35cb79626fad5816b5d64883a5",
+    "validation_first_last_changes.csv": "d0a1b9cb0990cce92f74f4be0fc44b6dd3e07722cc232d77aef6d5c9ad101afc",
+    "validation_per_seed.csv": "b96be2ec210ab40077993067559db63cabd2448d3bb561765ab6c5c7c04bbdbd",
+    "actor_checkpoint_evidence.csv": "bc8e4f74aa9ac6a7c53783b079193a5c5d1ccd84e3096b0cd8fb1d6401eb7ff5",
+    "write_final.py": "e915be837460ff56efa18d936b21d21fe083907b115d112a84482a90da23f703",
+    "aer_target_selection_summary.csv": "8d896bdf78e49f22f67b753cc49af0a119e1d7351310dbba1a7981c82d89c596",
+    "cohort_budgets.csv": "f7eea2d5ad8ee5e07f32c9c62dcd194237b258ffb12987693e5276ba9e24a911",
+    "SOURCE_HASHES.json": "e861d96f2bb3b84e00ca0e7a2fc3fd5b10260312a15b0c9be49d5785f8ccc824",
+    "aer_paired_cluster_contrasts.csv": "345d0ecc3307658627615f55c8209be98fdb8b4c68c81106b9d064eaf27897b0"
+  }
+}

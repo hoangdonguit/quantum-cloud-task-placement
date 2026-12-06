@@ -1,0 +1,25 @@
+{
+  "source": "results_summary/report_review_20261202",
+  "raw_audit_sha256": "c6b23b62f47490a7cf85b66255fda6f212528eee6bf558cb3c7125d704dab3b6",
+  "raw_input_hashes_verified": 3716,
+  "main_counts": [
+    22,
+    20,
+    20,
+    1
+  ],
+  "scope": "Verified export of corrected raw-audited aggregates, not new model evaluation or new bootstrap",
+  "script_sha256": "36199dd8951b1929d0b32b54d05809e19742ccf962b0460bcbce5d418ea8c7f3",
+  "outputs": {
+    "auxiliary/comparison.csv": "b3ebb75616f701b7128050b0643c616e7aaade1d7019461f7001a569c0894dc1",
+    "external/comparison.csv": "e3a24924d2b0506db099ebf87fa152953cdc0863da7b51814adc6f137a1eb7a9",
+    "external/comparison_frozen_external63.csv": "8cc0f6a2e9b1fd085edb9e78a252326fdb3426a51a9f47d3e098d62cbb03bcbe",
+    "external/matrix_21x15.csv": "27fbeb143229a11dba77b02bc9a5747192377746840b1c364f3e87f845834542",
+    "external/matrix_with_selected_baseline.csv": "a34ddbd0c0f16a22bdc072aecd2cc7dd16b405dadb8dc9663fbd2265e71987fd",
+    "external/metrics_mean_sd.csv": "8cf442a028903b7bad437355f4bddcbf2caba83dcc6e9180072d1ce099441688",
+    "primary/comparison.csv": "8d3543c209ce4a2438035f9b39fac76a3ab555f7d2735b1aec73967d2999990b",
+    "primary/matrix_21x15.csv": "57bcb700538defabc612c4c5b1dd614a897671e1502be19c9f4793a8b6b979fb",
+    "primary/matrix_with_selected_baseline.csv": "51849b4c1c1a36b41e79a5709a58d4c6b33832579f3eb8a8b99c478d0559b537",
+    "primary/metrics_mean_sd.csv": "39e25bf8334f75fa9859ca5bcc1c208be8336827020027626381884308a8150b"
+  }
+}

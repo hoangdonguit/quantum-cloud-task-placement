@@ -1,0 +1,31 @@
+{
+  "frozen": 63,
+  "frozen_raw": {
+    "base": "4912f911da9d0adae9385664c402b136e7a20fdfccb6762535b59d78c3a6175d",
+    "interaction_overload": "2169857935b19837af16277b4e045c900bc183276468c42c9d83fc5b63998323",
+    "interaction_wide_busy": "ca84d08c2793a862fef3a3b0d4162d80cdae0a19eb4d017e9e842708c3769f0d",
+    "nodes_n10": "95db106e0bcd2be8b6afc6d1c3d3f8491a91de14005d970cdf6005ef14a136a6",
+    "nodes_n3": "b27b12bb597301a44367f7edfe2bffff8b6b94b693bedfb8ff785b4e72b79794",
+    "rate_r0.05": "3d25b78deb8558f20e4a2aaed9e1b8846d51689feb27e97fdd1af61c3b47a533",
+    "rate_r0.1": "2330b99bad545a95a239d2eafb01778589c6ae25258cbeebd65dbc71a8c90a3b",
+    "rate_r0.5": "52927f2898264ac30eefac5d79d26dc1b80a198edc3d41901cadcae6db030289",
+    "rate_r1.0": "06df29963b80a2fffa862101bcb95fb4d2331d9502eaae5cf7091f49e8e7a001",
+    "reward_legacy": "42ca65e08d7305742038c997108221f1d20d341e44ffd5029d614b1f13eba3e6",
+    "reward_linear": "2ac160e22bc6f5aa089cc9affd3d30e9d87da772fc31b5656a06519b763951d9",
+    "steps_s20k": "4912f911da9d0adae9385664c402b136e7a20fdfccb6762535b59d78c3a6175d",
+    "steps_s300k": "4912f911da9d0adae9385664c402b136e7a20fdfccb6762535b59d78c3a6175d",
+    "steps_s50k": "4912f911da9d0adae9385664c402b136e7a20fdfccb6762535b59d78c3a6175d",
+    "tasks_t120": "140790f83cfc6da9b0bd9ae759457ac8d804b0f8da6cf5dc25174a04065d2be2",
+    "tasks_t20": "3e7f793f08fa038cf3ddb1a9d07566fd6c8382368f8ff412b3b12fea9f7683eb",
+    "tasks_t300": "6931255d0ab760a6fd260ea0fb8615cdc7ddc47fbf54c72aae5f0b67637d4b0f",
+    "tasks_t600": "fe890f2e9bab262a3ba710d1cb9698d32974d6e5d972fdb5cf4a852f238ed30e",
+    "width_w07": "46b2faf11fd2d6f7cdcef5b732d99700cad9c2a9715e0ca73a4835919d44918b",
+    "width_w16": "d846d8d8d23ca3bf0e0fd67032d4f077cb1885d5a51834a876c56885cc2e71a8",
+    "width_w50": "b2784fc54932d52c77dbc641f69108a0db08ad203c77fba65f6a34bff3556bc6"
+  },
+  "limits": "Zero-shot learned agents; retuned heuristic uses external validation. Family and compilation shift combined; no physical hardware validation.",
+  "original": 189,
+  "retuned": 63,
+  "scope": "External zero-shot agent transfer to six new family labels and new compilation, not IID replication or physical validation. Historical CSV has no QASM, so exact physical identity nonoverlap cannot be proved.",
+  "separate_Holm_families": true
+}

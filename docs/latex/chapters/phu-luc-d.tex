@@ -1,0 +1,36 @@
+\setlength{\intextsep}{3pt}
+
+\reportmainsection{Phụ lục D. Đường học và truy vết dữ liệu}
+
+\begin{figure}[H]
+\centering\captionstyle{\centering}
+\includegraphics[width=0.945\linewidth]{graphics/width.png}
+\caption{Đường học thẩm định theo độ rộng mạch}\label{fig:width}
+\end{figure}
+
+\begin{figure}[H]
+\centering\captionstyle{\centering}
+\includegraphics[width=0.945\linewidth]{graphics/budget.png}
+\caption{Đường học thẩm định theo ngân sách huấn luyện}\label{fig:budget}
+\end{figure}
+
+Hai hình biểu diễn trung bình 10 seed và vùng một SD trên tập thẩm định. Trong mỗi ô, trục ngang là nghìn bước và trục đứng là điểm. Các nhóm hình đầy đủ và CSV được lưu cùng gói bằng chứng v2 [15].
+
+\par\Needspace{5\baselineskip}\begingroup\ReportCellFont\arrayrulecolor{ReportRule}
+\begin{longtable}{>{\raggedright\arraybackslash}m{\dimexpr 0.280000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}m{\dimexpr 0.720000\linewidth-2\tabcolsep\relax}}
+\caption{Nguồn truy vết cho từng nhóm kết quả}\label{tab:provenance}\\\hline
+\rowcolor{ReportLight} \reporttablehead{Phạm vi} & \reporttablehead{Nguồn và tệp truy vết} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ReportLight} \reporttablehead{Phạm vi} & \reporttablehead{Nguồn và tệp truy vết} \\ \hline
+\endhead
+\hline\endfoot
+\hline\endlastfoot
+Lập lịch chính và ngoài miền & Gói [15]. Ma trận, comparisons\_all.csv, khóa đối chứng, RAW\_AUDIT.json và WIDTH7\_BEHAVIOR.json. \\
+Thời gian, độ nhạy và hậu kiểm & Gói [15]. Metrics, phân vị, nguồn driver và mã định danh workload. \\
+Thực nghiệm theo sự kiện & Gói [16, 17]. recomputed/summary, khóa giao thức và manifest SHA256. \\
+Kiểm chứng Aer & Gói [15, 16]. Bảng theo panel, thiết kế v3 và cụm mạch. \\
+Phân tích bổ sung & Báo cáo [18]. Hai đích Aer, mốc tham số, cặp downtime và họ Holm. \\
+\end{longtable}\endgroup
+
+Khi tái lập, đối chiếu SHA256 và mã workload với khóa đã lưu. Demo phát lại mô hình trên workload cố định tại Base, R0,5 và OL.

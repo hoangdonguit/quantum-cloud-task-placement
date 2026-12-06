@@ -1,0 +1,5 @@
+{
+  "pairs": 120,
+  "unique_model_files_sha256_verified": 150,
+  "no_model_load_or_inference": true
+}

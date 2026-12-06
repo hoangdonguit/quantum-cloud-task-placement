@@ -1,0 +1,9 @@
+Phạm vi,Bộ cũ - số job,Bộ cũ - triệu bước,Bộ mới - số job,Bộ mới - triệu bước
+Main,630,65.099999999999994,630,551.10000000000002
+Tuning DRL,108,2.1600000000000001,324,324
+Main + tuning,738,67.260000000000005,954,875.10000000000002
+Pilot ngân sách,,,27,27
+Auxiliary rebuild,,,720,720
+Main + tuning + pilot + auxiliary đã công bố,,,1701,1622.0999999999999
+Mở rộng rút gọn (tách riêng),,,25,1.2287999999999999
+"Expanded đã train, chưa evaluation (không gộp kết quả)",,,120,5.8982400000000004

@@ -1,0 +1,571 @@
+{
+  "counts": {
+    "confirmation": 54,
+    "val": 38
+  },
+  "files": {
+    "confirmation.npz": "5711033dced5318dec8ca60cdac5878c2674edfb546534d5b95f95d77b08cd30",
+    "confirmation_bv_w13.json": "fdc5c242dc45d7bf10d511ce6dd1fd8e09ae2148bc674c8bd9560f6783e328cf",
+    "confirmation_bv_w13.qasm": "f8d3cb6faa95857d709e8e5d090f8bd5437f0547fa62de6b210cd5e45be6ee9b",
+    "confirmation_bv_w18.json": "ba1a8c6550cbb01442daf5f4f1d0c2a402daee9f47dd04bb531bb192a750eff7",
+    "confirmation_bv_w18.qasm": "ba0675050ab04ff1d2314195281fc343f21f11051410ff75bf6239b3ac8f822b",
+    "confirmation_bv_w23.json": "dbc9918c2034b7f3d7b1141586c97e2a383cca7da0f3b824de8ce59fc5e22524",
+    "confirmation_bv_w23.qasm": "adab933852dddcdcc2589baf0a626f77e8153db40a84474bdf68ae16453aa826",
+    "confirmation_bv_w26.json": "460aaa21fae79815d20fb82698bb10ca50889e91512491161072c7b29b555ab3",
+    "confirmation_bv_w26.qasm": "7d8e27b348e81d94a86020d9162dcaa8b27d1bf90681ce1f5f8ed5b050ebb4f8",
+    "confirmation_bv_w31.json": "d10dcb505f13d8415ac081ba86ef6cecd83d2071b35d267bb22ade612b61375f",
+    "confirmation_bv_w31.qasm": "b50f493be4da6ce34b01a59e6ec0b27355936f8ae4a048bff399b410b5494bb9",
+    "confirmation_bv_w37.json": "f6681a85730c6dcf9f0deda1d111d7b5b7b66478c1bb704edd6384393d62fa92",
+    "confirmation_bv_w37.qasm": "5ebce822dab8febcedcebf329f5d2315e3d1783d0d05f86a2162069295225416",
+    "confirmation_bv_w4.json": "e4dc0ddcc87ba2eb585695150e8dd927cd177e66365ef6d757cba3739de9064a",
+    "confirmation_bv_w4.qasm": "3003ee0ab91d74758de92bc98d3f0290cfa9585600327ba56fc8b36068c0b52e",
+    "confirmation_bv_w43.json": "035bf1082c6686d0269869e5603030739fc2c3266ff841b2200ccd951461cc9a",
+    "confirmation_bv_w43.qasm": "657f6f07f25192bf5c7aa97af279bef4ac9101f80976f2221d658f1f2c3b14ed",
+    "confirmation_bv_w50.json": "3d53fd6c08b19dfdbbf7c92aa5c73a46959433c796cdb9fca49181bec8a9b34a",
+    "confirmation_bv_w50.qasm": "1b6e29474d199dcdf0f6491628245a7ad524df6fe6fdbfc38f15528a69eae322",
+    "confirmation_bv_w6.json": "d64edfcd30a79e1ec3ad2fdaa46cdf4c8275c516ea0548ae1067df2609f1ab93",
+    "confirmation_bv_w6.qasm": "71cdc7d60ad2bf1f656b495c8afca4631cb0f4b99324b7c6669e3194365dff1f",
+    "confirmation_bv_w9.json": "7ba7aaddf7fa09c40cfc8f691c322c89bc4ec8b722dd0b4d4f633c399e60ec91",
+    "confirmation_bv_w9.qasm": "2330f467280b00c9d341154c8527baa61204599ee7c88d54ff74dff79e79cccf",
+    "confirmation_cdkm_ripple_carry_adder_w18.json": "0ddde53d46c349d501d089aec65857631d1205fba49c15715e508cbc2ac96827",
+    "confirmation_cdkm_ripple_carry_adder_w18.qasm": "f1391807a509fad798e15c9267a500b36554a2da11589addb8249336be38c102",
+    "confirmation_cdkm_ripple_carry_adder_w26.json": "925148612f9ed001091323ce6bcbdbcbd6b77fa6117e941a484b07111e839ea7",
+    "confirmation_cdkm_ripple_carry_adder_w26.qasm": "68b3288c3149ccf178dd434802401b4257c280662aaa8e6a162e85031375e41e",
+    "confirmation_cdkm_ripple_carry_adder_w4.json": "248addf394a53ad2bd6e09aeba9d00485b6cef82c62153e0072f7585798bbfd7",
+    "confirmation_cdkm_ripple_carry_adder_w4.qasm": "9c3dd99e703ad48ce7756b6c26c04497e9dc6ad12f93a8ab8141e7f16d8c6d4e",
+    "confirmation_cdkm_ripple_carry_adder_w50.json": "a7fb3ccde27b40453df4433449107892185534b7f1351635add96257ca5b1952",
+    "confirmation_cdkm_ripple_carry_adder_w50.qasm": "5e81e2e8e40d44546d48c281766e86a1e378ccee46bc3087222d9c6c3d19fd3d",
+    "confirmation_cdkm_ripple_carry_adder_w6.json": "386952c0e71bf2b5abc48e9ae2dbe61e48ae7c69592780ce544abd5ad1bef54e",
+    "confirmation_cdkm_ripple_carry_adder_w6.qasm": "c15852cd8a164443d6256e2bea14ed84c1505eaa39459d1b3ffbbab79dc93c85",
+    "confirmation_draper_qft_adder_w18.json": "a957bc7971366353430dceaca3c3a950531892edb77b9aeb10850aa93b83173e",
+    "confirmation_draper_qft_adder_w18.qasm": "d07d9e2755a28fcaa6603fcac3a5f8295b3a5d2c26ae4c342dd0673f0efef10b",
+    "confirmation_draper_qft_adder_w26.json": "fd49929116aca6ab9da3054a48e46904649fb2348fd40df9418f6b148d4c1cb8",
+    "confirmation_draper_qft_adder_w26.qasm": "fc17546721d8239bfb44cc4aeaf38abe3a2c094674f68fbcaf0d39f8bde9f29f",
+    "confirmation_draper_qft_adder_w4.json": "361c0d10c929b36bcb0ee4ffdf52fbdb79aeca0261fda82e278f246b457aa468",
+    "confirmation_draper_qft_adder_w4.qasm": "e76fc3e2778913ea31a32aec823ac11d8400b1514f49b00d8206102103af129a",
+    "confirmation_draper_qft_adder_w50.json": "3710c1b6fc45c2ef09a4ccbe2ecb8ca73e3cb5ad73573fbcb8cdd5885abe0880",
+    "confirmation_draper_qft_adder_w50.qasm": "851579887b34fe294369b855a87a8cdce903c0b14d9cbffbb31e6ea5b72ceb2a",
+    "confirmation_draper_qft_adder_w6.json": "2237573e08a54f8912074e88f20b10e9c689498b366c72c30cfd4c3a7965296c",
+    "confirmation_draper_qft_adder_w6.qasm": "f7601945d30c74b2ba1a18b3e67a128de63d82849777ce6cd8e9b184a20a7383",
+    "confirmation_graphstate_w13.json": "cb4017bff32050cb8a3f8c39021c39e039a73412a155a97a21875c491e45507a",
+    "confirmation_graphstate_w13.qasm": "a039ecfaa5a1cc18be0d527f00d61bfe770b0edb5986f63eed821e8bea6bd94f",
+    "confirmation_graphstate_w18.json": "ab599e90030cee90824f0fb35d2e276378e889589049da625c186fe9d109fe44",
+    "confirmation_graphstate_w18.qasm": "566789a39f9d3bb624c1ba1b4575a83ab72cf1f1c9f52bb880f876441405ba23",
+    "confirmation_graphstate_w23.json": "17b801dee082eef86be61f2a31fa31aea838610346aa4ec276b998692c17c976",
+    "confirmation_graphstate_w23.qasm": "57bef6d2f8e6cf9c0bc03aeda4d68f471e281e4a625ddd28c9f34982213aa567",
+    "confirmation_graphstate_w26.json": "0cdf1caf9c880ae15d0b403f332a24671c8a81244334592565bf3c4151018913",
+    "confirmation_graphstate_w26.qasm": "2ca6ad95ec9d2bbda3f570fd47198d43befeef12a3a455cb84d9f1dbc5137e7d",
+    "confirmation_graphstate_w31.json": "04c9dcb5bd07403709d93d0d5070604470a38d76b15ebc0bc81eab0e5e99fd6b",
+    "confirmation_graphstate_w31.qasm": "d7e299b66eac447cb4189c6f0a23af49b42fd84b22b8e6d1dc01a2be2848f08e",
+    "confirmation_graphstate_w37.json": "5469bc7f4385330a227f96b782e6987c7cdd5a78b70492c4737a7d9bb9523b3b",
+    "confirmation_graphstate_w37.qasm": "5d9e379d08b7121274871dc136e29b1e749dc3b36aa4b48ad0ab9c90265cbf43",
+    "confirmation_graphstate_w4.json": "5a2a6dab89a5dcee9133c9c714220fcf043b1a15b8cbbd816367ad2afbd928b9",
+    "confirmation_graphstate_w4.qasm": "f18a3316cca1bd71f734da43d04aca0046f12c9bb64075fd8e01b02d760c419e",
+    "confirmation_graphstate_w43.json": "59c3caea1fe83b597f2e6b5e7d17bea0072dae1e44c9a01f3cb555a249e61d94",
+    "confirmation_graphstate_w43.qasm": "afdb3ee6f3b907773dfcd3a006035d802a692cf430c3aee926947a5581b08e83",
+    "confirmation_graphstate_w50.json": "57def6b842083a4c815f5168473156c2a672d34d698d272368d569585a495269",
+    "confirmation_graphstate_w50.qasm": "cb11dea125a010318d55ec84262a0227f36d51e6d39666c694049e355a81262c",
+    "confirmation_graphstate_w6.json": "437ae1e0facb413e2e33d0150f5a40ed0763b3d8f0d45ba4baeca2515b702d6b",
+    "confirmation_graphstate_w6.qasm": "098a793bf9a733ad26c0118bd815e9cdaef4305a9b2276dd755047b01019cdea",
+    "confirmation_graphstate_w9.json": "e32c26d8c9c2f853dca2447c3c7ca2fd8d598ed4121a37ed0b0a6ef5ed4241a2",
+    "confirmation_graphstate_w9.qasm": "6d38f9e093bbf64a15e40ad1abe186535286e7d31ac02657add258d5f9290f50",
+    "confirmation_qaoa_w13.json": "6cf0fea482ac6597b9fc6202df55d4ebaf71c2358595eedfef57baa5b86dae4f",
+    "confirmation_qaoa_w13.qasm": "3321434e3766ab70f715422b2b7af7a30200dc6bb0d502f4f54f4121f8afcccc",
+    "confirmation_qaoa_w18.json": "18cdef680c92758d88bd38798fafd014cf253789fac8a7d3bbfcc686b6c2911f",
+    "confirmation_qaoa_w18.qasm": "7cd5ad4644ba137018a1b56b9eebc801a66d5a6e82aecec23270a139deac799e",
+    "confirmation_qaoa_w23.json": "7bae076dc503a195f8ac69a1b79ed50b246c4ab819922549d330439fae3ff20c",
+    "confirmation_qaoa_w23.qasm": "2661835625e1a852520236a92103a91ba3d7b60659ec3e4b1cf338b9ad12840c",
+    "confirmation_qaoa_w26.json": "66f282153e130edf65b74869d68b2a432c840fd6e121b48cc92ff98d46d2194f",
+    "confirmation_qaoa_w26.qasm": "32a9e897253c9ef31b53787587a667aabf971a0af9e069a987bc86323a6e95e1",
+    "confirmation_qaoa_w31.json": "1dc8dfcd5fb513b82c28035c7fbf3a458ef53084e1629ab6e7097611e69a1c6b",
+    "confirmation_qaoa_w31.qasm": "e604b721b2381269b03508f37cfa4c9870e12f33cf4f7e984b69aeb19df2a949",
+    "confirmation_qaoa_w37.json": "1c340e7e16d11d321b568e3d3d801fff4f662c1d5f427e508f249b8653c6e80c",
+    "confirmation_qaoa_w37.qasm": "03f9fcc6515f13f9bd41954253506728741d8bf7bf9d288b603e8fe30e312ae3",
+    "confirmation_qaoa_w4.json": "9a329e76714ef1f446051792ca97dc1820f572aa41caf7b229c9903771016c40",
+    "confirmation_qaoa_w4.qasm": "f1dda19c6717e01d648ebe09b52bdc6d5377c8c71dbe864cced96b82181fc577",
+    "confirmation_qaoa_w43.json": "ea2e2b93866d756c79623f34af42abf02da1c61cde9d7b6ca9cb31a01f670ba1",
+    "confirmation_qaoa_w43.qasm": "2cf33dd0db729c36475f6e4a491e7518650a86d996a6aec51dc8d79decfe8e8b",
+    "confirmation_qaoa_w50.json": "db04a3fd650384ec64b22570ecfc0f391457344523e6bb09b356b68e2377eff4",
+    "confirmation_qaoa_w50.qasm": "65a26734b6d2d46b431955505ecb57aff4571b4750a02c1b3d02302630b6e8ec",
+    "confirmation_qaoa_w6.json": "5d851355e9c3122d0a4d647cd4af2e2798a475bf6f4140c4515b590e086aee0b",
+    "confirmation_qaoa_w6.qasm": "4a16ad5eb9f767a62eb07aa0a872bc1c6e4028d3b8068988e110d1aff6e1d63d",
+    "confirmation_qaoa_w9.json": "db3b27dbb0dddb4e5596eff16b11be68de5bd1af45fc02b10b0bd6bf241a0b7a",
+    "confirmation_qaoa_w9.qasm": "de07274bf68497182d04479c58f4ef9811722ec463a4ccf822e4449721ebc6d8",
+    "confirmation_wstate_w13.json": "c9b82179b41234b7776f6cd1e9b8e889def7a842ee65d2971b61baf056fe6e0b",
+    "confirmation_wstate_w13.qasm": "d72649dfe1352b35d61fc92253b278231942b0b2decec1a3d87c2f805edd5ac5",
+    "confirmation_wstate_w18.json": "5ebb6943de1957d04b54db810f5bc4cbe6865b5344fe8eb3ea435f3e772471a3",
+    "confirmation_wstate_w18.qasm": "28cd47a4ce38b859001e62867be5eb12a6f6f82b4556e51a4a8e1dd91f94d89c",
+    "confirmation_wstate_w23.json": "b09aa38d585c90aabb1d4d9f2c315380a74787401d1ff11d73a72eea8a227755",
+    "confirmation_wstate_w23.qasm": "7f6628be45745c532ff67346d4118c6949d901529151b802537061581a43590a",
+    "confirmation_wstate_w26.json": "60c21ddd07128c774d8280cc3ebc155b25edd7faa880ebeb2dbc11c37f80258c",
+    "confirmation_wstate_w26.qasm": "3c2d517b18d4f4a343780b127c2fa1b7d2dc4beb19c31e3cfff1ba3398eb2085",
+    "confirmation_wstate_w31.json": "a081c3ea74ae697843c9654c8e4599e26a8c8dc02163830e599f892888fe5926",
+    "confirmation_wstate_w31.qasm": "164303a65eb5e247390ea855d688f16a1135429877eccccd3431c5502998b037",
+    "confirmation_wstate_w37.json": "78a59036eaadd0ccbbe7dbed5a423ad19a4d4ec8c723413d42a43b850fbce3ad",
+    "confirmation_wstate_w37.qasm": "0e85f00ea32e78c6bec87332299297ddde0b155bc134830705694fdf16683682",
+    "confirmation_wstate_w4.json": "642b60f3446c8606493bf3c440f479a60b79e3437c8fb0de193bbebe9d9f6832",
+    "confirmation_wstate_w4.qasm": "dca2ad411028ef9fad80c3073eb5e7cb42ebaec727d85f58bd6695234c29169b",
+    "confirmation_wstate_w43.json": "89497769949203d774028a11f773faf365bba05f3ef2891cf2affff4b24c2905",
+    "confirmation_wstate_w43.qasm": "f42272ed4a72e3da344dab516897a00008e4839bac36764d3a5b447ab49ddcd5",
+    "confirmation_wstate_w50.json": "5e165762c21c8c4d88953d239355fad8516f96a5a9071c106b8fa844a0c8e8ba",
+    "confirmation_wstate_w50.qasm": "48720bdc11f0a38143a641a05c6ee819c1ad248a625bd6dbec94b660f88da089",
+    "confirmation_wstate_w6.json": "25c179dfd51a2ff9a54eb62a367caca5994c47a809dea32fe6131c21cfb57911",
+    "confirmation_wstate_w6.qasm": "72d30246dba40cc39f29a0bd747b0da0ef6261c542652c9eaf00678d062ba434",
+    "confirmation_wstate_w9.json": "a6896d7840deb3171f1b053ccbde8622681fad2ea546454a31b79c482a9e5741",
+    "confirmation_wstate_w9.qasm": "3e02fcb46a570f4577a88b34b0e6c578f600135ec727d105687feb09c8f33bd9",
+    "val.npz": "428c686c50619bc350be109b56372cd94e1ba866c376f3d1b4a0b81ddef57170",
+    "val_bv_w12.json": "08f0f159d3379700b6ed461993d302036a7fa081bcaaddede4df87c533f9d4d0",
+    "val_bv_w12.qasm": "611c7be6af0dade5c65ca1f1f9b2f761b6a0fcb166cc7924fea7ebe72bb6b1ef",
+    "val_bv_w16.json": "872f8d451d8f6fef1dc0fa7a9cc0f3443bfe106b15c72d961de4c8e516d39acb",
+    "val_bv_w16.qasm": "16ef925f284f7a06366ac280b37f10e5c558bdc4dc2faeafb1214952ba24a00d",
+    "val_bv_w2.json": "e15cae1c8f9b056e9a87af6215f26c2e9d54c468c1de869ba22c20573b629a6e",
+    "val_bv_w2.qasm": "de3acf4d36bc94b79118ef2c8476b46d9187b111c4f8bfa2637adf8e9cf1053b",
+    "val_bv_w20.json": "07b97f8fbd39bef5d0393fe38081c093058aea35d04a61bedc18563cace45afc",
+    "val_bv_w20.qasm": "a79f576f64d3a307be5dace04f619d36c45e27355ac273d84923efe86ae28216",
+    "val_bv_w27.json": "31d40e7d9d85f6eff1334c5058a480919d18e0e510fe2731df97a02f04a975dc",
+    "val_bv_w27.qasm": "3afa624068184ea16aca7af6b52817de776a6fe788e23c4406f389b1566e90e0",
+    "val_bv_w35.json": "bd304c0023ae81b200f5e741946f99f385f03d68cba2203e3327b61f79400e1c",
+    "val_bv_w35.qasm": "3ee253142d7bbfacb1f5cf7f5dae843f75252c1df4bb6e2925fbff87b685da15",
+    "val_bv_w45.json": "25231f784ec10321d5928f1f490d55d85a0886c07d9dc5607aa0b84a7debb875",
+    "val_bv_w45.qasm": "d409d9e76eb56fda0e802928f98af2a2c15468a1249e62315fa123653438b54c",
+    "val_bv_w7.json": "8128d9a4c0186df94e2c8530b407f7e008695ae8fc2a6346851b83d78cf8f0a7",
+    "val_bv_w7.qasm": "2423545747fa8a2810b589ed5c3f2673d898ea80e596f0e21962836fa18eace1",
+    "val_cdkm_ripple_carry_adder_w12.json": "a427b1c5b9a6a928c399b0fadc6b774df64518ceb42afb6e366f4df4307a0340",
+    "val_cdkm_ripple_carry_adder_w12.qasm": "283ba42971afa83b9a657c9b9b1c8f78885ffdb24ddc438faba44b9936a8d35c",
+    "val_cdkm_ripple_carry_adder_w16.json": "4cab2d3909f8536d19dbc2df63d07cf8758c5c3bf50ecfb15e1150183e095dfb",
+    "val_cdkm_ripple_carry_adder_w16.qasm": "0dd34421b1e3d017f31a33f3e73c469598ffca6bf66745935540ac863a54df46",
+    "val_cdkm_ripple_carry_adder_w20.json": "390a809824f3455718dad03b77a3f9edd4b3f33224e894a7ca51a804c7eba1a3",
+    "val_cdkm_ripple_carry_adder_w20.qasm": "aeac10e943907fe608bb2cc38910cf2cf313acbcc728618278526369c67c069e",
+    "val_draper_qft_adder_w12.json": "72898e9a3202fccee8652c988eabc62db0c88ed889114c0f8c1736bf47f38c4e",
+    "val_draper_qft_adder_w12.qasm": "fd3b13d5a6db4e5a73055127716b76623928a6f552b529f276e3d25de487c89d",
+    "val_draper_qft_adder_w16.json": "b513930be79ac689fb23a7ac980c4f13cdc9d6624d11e59b636f7879ee40fca5",
+    "val_draper_qft_adder_w16.qasm": "98fca80afb946409c3b0ee32f77670793da813a617f1a94079c660f5f2b0e294",
+    "val_draper_qft_adder_w2.json": "50f7a9baea0effcc690ead5cb0df80baf81109afc0024573ee3514877b2c01c8",
+    "val_draper_qft_adder_w2.qasm": "1c17f43a72741ab34d359261b400076544c6c105e965fdb4882d374429c2b103",
+    "val_draper_qft_adder_w20.json": "8e016a1c93e863560b40a8ef00a4166b4bd522ef33f4cb58d9406a70badbba02",
+    "val_draper_qft_adder_w20.qasm": "5f90a1446c90ea73d0d91682bcdbf37d9df55edc195dc71a1247667186f0da0a",
+    "val_graphstate_w12.json": "9005a6fbbf141595ef682911753872c6df6a3ec99f761dea0280a7973bc73069",
+    "val_graphstate_w12.qasm": "5c1039a4050dc5b56a4609d7b61e24e18774a9c51f5087ec4db7351f4af7874b",
+    "val_graphstate_w16.json": "3f50aae1b752c6b68676c4514460e9c282a0de06ef7250edb7670947ec5b92eb",
+    "val_graphstate_w16.qasm": "732c6548ea86fd142feb716ca795f5dfca43c2f86fc07d85f910b6474703f087",
+    "val_graphstate_w20.json": "72ced6dd9d564d25e7eb46ca81165dab8c2b1b92aecaadfd463c17575b8ffd02",
+    "val_graphstate_w20.qasm": "50531fecc17b6aa2c345aeef63d52acb0d6f1e332144e30f42d6f466359de290",
+    "val_graphstate_w27.json": "e53a90ec070902ade2989561d8e967033427116a9cce311b572ab4677d9ff239",
+    "val_graphstate_w27.qasm": "4e4e1ab321c8a507de9c10d80d60eb815e492e5cdaea67e73306979338898a82",
+    "val_graphstate_w35.json": "6b0a2d2adf0173c131385a66ed47fb5b92cc8a0a93cfc4c1623ae8d9cbe45dbd",
+    "val_graphstate_w35.qasm": "dcc26997598630376c212cea075fbac16404d6d30735d1490c92425ab62ed653",
+    "val_graphstate_w45.json": "ed117d178ad3b411581265e208b2372ffa97f7e68f36d4d08010904ed20e3c0d",
+    "val_graphstate_w45.qasm": "7d51fd445377245a90f4ddb8a044bdb8c49d4fdc3b444f5f9454599771d965ee",
+    "val_graphstate_w7.json": "4810b3d83ef53e1f3abcd081658ac25d1cd7a1cad5a009eb4d7c618e0485cc0d",
+    "val_graphstate_w7.qasm": "f04067d13a9b0a118c17abb357f95d8a67af5ea4f8a1814a2be07fc54bd94e28",
+    "val_qaoa_w12.json": "28a7c658a985232512228b15b7130e789e58360434c9004ef5012b1e584e817e",
+    "val_qaoa_w12.qasm": "ae0b7d8455d6939be1cb1a28558b44e43aa6e6191de088e0483f338dd5909982",
+    "val_qaoa_w16.json": "620ea06dbce2acf0595a4c9fa6f6944113f1d0fbd7553fa5bdf4dbb1507fa6dc",
+    "val_qaoa_w16.qasm": "14347151932c16f4ff48501097aede5f1e68dc571488e6fd1391988a0efb81d6",
+    "val_qaoa_w2.json": "f202099a8bef4988efdaf2aeb743d12bcdbdeb15d693b3d58a654802033ade96",
+    "val_qaoa_w2.qasm": "3cf7dd3d608b592e41331993ef316daa19eb26d73c67ba8aaa32fbfc1b0edf36",
+    "val_qaoa_w20.json": "ec0c93cf6d8c6a8be5ca76dd91aa9df7d24854fa6675cd941635626297c42b40",
+    "val_qaoa_w20.qasm": "65acd67dee3ed46bce03df1a1b42348aeb11732131ad9b4a0e6ddd0fd1d41688",
+    "val_qaoa_w27.json": "894a144a6952077c4f2d362183b14070641febfb35b7de6d90d9c2d11c48b12d",
+    "val_qaoa_w27.qasm": "6e4e9f66c5319b26ad3c5c3487dd3aff200bb37c7b3e3b3d6a0aa5253818276c",
+    "val_qaoa_w35.json": "850f9f79bd7c1e4f249ab07142fcfcaedbca860f8f4a1236c08797b3d448692f",
+    "val_qaoa_w35.qasm": "4a7d6e685d0c083b256d01d3641efe411e003bf43d5f823f48756ac321f8adb1",
+    "val_qaoa_w45.json": "991a1524a34e37aa109c06746f4923bc1e44ca48c40f4ab9abc02bea4fe99878",
+    "val_qaoa_w45.qasm": "8682f7c258cc77ae9ba1df3be00e18ac87efbcc11d2df712d386bf5ab7c30705",
+    "val_qaoa_w7.json": "280f8e4f3b5b84d331c93c71f6d1912c67c73f5bd56dba321e827e6c0f42685b",
+    "val_qaoa_w7.qasm": "27097ff072865ea188821f747103745f51f32613a138ecf0c52cfd9572e9186c",
+    "val_wstate_w12.json": "5843f1d42ab9e5769b3c2cd73b6bd898b7d0a3ae0d7a8ea664aaea076debef7a",
+    "val_wstate_w12.qasm": "7e99c5bafaa81a2a40c239478a71d26867504fd0fe788f0990eefe2ed3fe099d",
+    "val_wstate_w16.json": "7fc4022d7165f76665265a840012fee2a4b83d50ad5dd9a26fbc14635d4cefd5",
+    "val_wstate_w16.qasm": "e9b506d02443c91988f81ce7f9c285e5399b7c0843bd43291814dd63c091ef3b",
+    "val_wstate_w2.json": "03149f688c51c0e5a6df8a00d24ba75abfabf142695937b83eee31327d4ff851",
+    "val_wstate_w2.qasm": "6bb1970c06e9d6ce7002e90e721a6053e2d41c09c96dd86ae748b131b08def5c",
+    "val_wstate_w20.json": "8634dab2504d89c7a38c1cd07482a9ab39ac779969bf117e0393bf380c19b6a3",
+    "val_wstate_w20.qasm": "664bfdfcd7c8fc7009f28630cc7e3799d98e88654b5cecf01b34c7e9eb108cd3",
+    "val_wstate_w27.json": "ca6982d80a560f5b2437215733bbf778616c764586d4c96b9fe528399dc8cdf4",
+    "val_wstate_w27.qasm": "7ff13ded78dbf89791be0866eb9ca2a34645d3c26adf5eb24e0a7bef61d11204",
+    "val_wstate_w35.json": "88d3c4729f67a41a7a2b50b98c6747f96d5fc6f58f19fdafe0591425e0fc2f68",
+    "val_wstate_w35.qasm": "25684f616c9e1a9f0bb10a46534e55516b461a8dd2e247982fbba45bfa4dd02a",
+    "val_wstate_w45.json": "a53c92a4dc48315664ac5f6d8051298b71a1691a7f69bc7467e60b5bba6caaff",
+    "val_wstate_w45.qasm": "7f0d4f3dcb9f24755b831f3e03163413c48d831158f26ec75bb3971de93e9400",
+    "val_wstate_w7.json": "46ce8fa1e0f4e1f55d6d13fbc910024f6aa550a9a724d607eaa6bb53286a8466",
+    "val_wstate_w7.qasm": "3ffc3803f7dbdb0feaab141f1f9c7b7733ebc724f27b89b8c90d1e84ed578a11"
+  },
+  "groups": {
+    "confirmation": [
+      [
+        "bv",
+        4
+      ],
+      [
+        "bv",
+        6
+      ],
+      [
+        "bv",
+        9
+      ],
+      [
+        "bv",
+        13
+      ],
+      [
+        "bv",
+        18
+      ],
+      [
+        "bv",
+        23
+      ],
+      [
+        "bv",
+        26
+      ],
+      [
+        "bv",
+        31
+      ],
+      [
+        "bv",
+        37
+      ],
+      [
+        "bv",
+        43
+      ],
+      [
+        "bv",
+        50
+      ],
+      [
+        "graphstate",
+        4
+      ],
+      [
+        "graphstate",
+        6
+      ],
+      [
+        "graphstate",
+        9
+      ],
+      [
+        "graphstate",
+        13
+      ],
+      [
+        "graphstate",
+        18
+      ],
+      [
+        "graphstate",
+        23
+      ],
+      [
+        "graphstate",
+        26
+      ],
+      [
+        "graphstate",
+        31
+      ],
+      [
+        "graphstate",
+        37
+      ],
+      [
+        "graphstate",
+        43
+      ],
+      [
+        "graphstate",
+        50
+      ],
+      [
+        "qaoa",
+        4
+      ],
+      [
+        "qaoa",
+        6
+      ],
+      [
+        "qaoa",
+        9
+      ],
+      [
+        "qaoa",
+        13
+      ],
+      [
+        "qaoa",
+        18
+      ],
+      [
+        "qaoa",
+        23
+      ],
+      [
+        "qaoa",
+        26
+      ],
+      [
+        "qaoa",
+        31
+      ],
+      [
+        "qaoa",
+        37
+      ],
+      [
+        "qaoa",
+        43
+      ],
+      [
+        "qaoa",
+        50
+      ],
+      [
+        "wstate",
+        4
+      ],
+      [
+        "wstate",
+        6
+      ],
+      [
+        "wstate",
+        9
+      ],
+      [
+        "wstate",
+        13
+      ],
+      [
+        "wstate",
+        18
+      ],
+      [
+        "wstate",
+        23
+      ],
+      [
+        "wstate",
+        26
+      ],
+      [
+        "wstate",
+        31
+      ],
+      [
+        "wstate",
+        37
+      ],
+      [
+        "wstate",
+        43
+      ],
+      [
+        "wstate",
+        50
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        4
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        6
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        18
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        26
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        50
+      ],
+      [
+        "draper_qft_adder",
+        4
+      ],
+      [
+        "draper_qft_adder",
+        6
+      ],
+      [
+        "draper_qft_adder",
+        18
+      ],
+      [
+        "draper_qft_adder",
+        26
+      ],
+      [
+        "draper_qft_adder",
+        50
+      ]
+    ],
+    "val": [
+      [
+        "bv",
+        2
+      ],
+      [
+        "bv",
+        7
+      ],
+      [
+        "bv",
+        12
+      ],
+      [
+        "bv",
+        16
+      ],
+      [
+        "bv",
+        20
+      ],
+      [
+        "bv",
+        27
+      ],
+      [
+        "bv",
+        35
+      ],
+      [
+        "bv",
+        45
+      ],
+      [
+        "graphstate",
+        7
+      ],
+      [
+        "graphstate",
+        12
+      ],
+      [
+        "graphstate",
+        16
+      ],
+      [
+        "graphstate",
+        20
+      ],
+      [
+        "graphstate",
+        27
+      ],
+      [
+        "graphstate",
+        35
+      ],
+      [
+        "graphstate",
+        45
+      ],
+      [
+        "qaoa",
+        2
+      ],
+      [
+        "qaoa",
+        7
+      ],
+      [
+        "qaoa",
+        12
+      ],
+      [
+        "qaoa",
+        16
+      ],
+      [
+        "qaoa",
+        20
+      ],
+      [
+        "qaoa",
+        27
+      ],
+      [
+        "qaoa",
+        35
+      ],
+      [
+        "qaoa",
+        45
+      ],
+      [
+        "wstate",
+        2
+      ],
+      [
+        "wstate",
+        7
+      ],
+      [
+        "wstate",
+        12
+      ],
+      [
+        "wstate",
+        16
+      ],
+      [
+        "wstate",
+        20
+      ],
+      [
+        "wstate",
+        27
+      ],
+      [
+        "wstate",
+        35
+      ],
+      [
+        "wstate",
+        45
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        12
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        16
+      ],
+      [
+        "cdkm_ripple_carry_adder",
+        20
+      ],
+      [
+        "draper_qft_adder",
+        2
+      ],
+      [
+        "draper_qft_adder",
+        12
+      ],
+      [
+        "draper_qft_adder",
+        16
+      ],
+      [
+        "draper_qft_adder",
+        20
+      ]
+    ]
+  },
+  "kind": "official-mqt-external",
+  "plan_sha256": "9fdc540ebc3a2ef8e4a5a992162b5fe3585c8ac06869e917d20ccf000ba7f0a2",
+  "scope": "External zero-shot agent transfer to six new family labels and new compilation, not IID replication or physical validation. Historical CSV has no QASM, so exact physical identity nonoverlap cannot be proved."
+}

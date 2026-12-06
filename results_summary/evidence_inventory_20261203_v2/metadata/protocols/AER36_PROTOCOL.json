@@ -1,0 +1,34 @@
+{
+  "backends": [
+    "perth",
+    "lagos"
+  ],
+  "calibration_sha256": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+  "families": [
+    "ghz",
+    "qft",
+    "qaoa",
+    "graphstate",
+    "bv",
+    "wstate"
+  ],
+  "generator_sha256": "5162712660918aab62b0e8068b6a8caac036a382787626afc89ad9707335a787",
+  "logical_widths": [
+    3,
+    5,
+    7
+  ],
+  "maximum_actually_simulated_qubits": 7,
+  "method": "density_matrix",
+  "optimization_level": 2,
+  "script_sha256": "9fb85573597d838a618b6c7c1ba883c27d14df2f718bb75e7fbe240f50e773da",
+  "seed": 7510,
+  "selection": "fixed family/width/backend panel; no proxy fitting or policy evaluation",
+  "shots_for_output_TV": 2048,
+  "versions": {
+    "mqt.bench": "2.2.1",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.2",
+    "qiskit-ibm-runtime": "0.51.0"
+  }
+}

@@ -1,0 +1,13 @@
+digraph G {
+rankdir=TB; graph [fontname="DejaVu Sans",bgcolor="white"];node[shape=box,fontname="DejaVu Sans",style="rounded,filled",fillcolor="#edf4f8"];
+data[label="CSV QSimPy/MQT theo nhóm\nTrain / validation / historical held-out"];
+cal[label="Fake calibration tĩnh\nRuntime và proxy có giới hạn vật lý"];
+sim[label="QCloudSim compact58\nFIFO / mask / retry"];
+agent[label="12 heuristic + họ tuned\nMaskablePPO / DQN / DDQN3"];
+lock[label="Chọn trên validation → khóa model/baseline"];
+eval[label="21 case · 10 seed · 500 workload\nMean / SD / CI / Holm theo họ"];
+external[label="External MQT: agent frozen\nBaseline frozen / retuned"];
+upgrade[label="Nâng cấp event queue riêng\nFIFO/SJF · downtime · cooperative agents"];
+aer[label="Aer nhỏ, 6 family / 2 fake backend\n3–7 qubit thực sự mô phỏng\nKhông thay reward"];
+data->sim;cal->sim;sim->agent;agent->sim;agent->lock;lock->eval;lock->external;data->upgrade;cal->aer[style=dashed];
+}

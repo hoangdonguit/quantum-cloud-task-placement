@@ -1,0 +1,17 @@
+{
+  "notes": [
+    "Reward timing differs from historical placement-time reward",
+    "Exact model estimates; no physical validation",
+    "Online v1 rejects equal arrival timestamps explicitly",
+    "Snapshot test is in-memory only; disk/optimizer resume not implemented"
+  ],
+  "output_sha256": "c9b44db3760b5fb893d5c02ffb894ab3d7b4f1d3bc395d75f249fa7dcf6826d4",
+  "peak_process_rss_kib_linux": 301084,
+  "protocol_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "scope": "Engineering only; 24 validation episodes; FastestNode only; no training/MARL or final inference",
+  "sources": {
+    "extensions/event_queue.py": "b70980eefe6213c85d174f1fe5979a01dc762cf8d0334621a380b17f4fa25144",
+    "extensions/online.py": "b285c5ec5c71071ef7c14aae0d733b9be13262edf22723f5d28d214bc8e103c0",
+    "scripts/extension_online_smoke.py": "3bb3d331e2086219ebe0e954131d0c52618b289436ed379012aaff419a4b4bc1"
+  }
+}

@@ -1,0 +1,4 @@
+mode,actor_input_dim,actor_output_dim,actor_parameters_formula,critic_parameters_formula,total_parameters_formula,count_source,information,action
+local_bids,71,1,8833,25985,34818,"extensions/cooperative.py mlp(64,64), formula-derived, no new checkpoint load",4 common + own node,5 shared local Bernoulli bids
+global_bids,339,5,26245,25985,52230,"extensions/cooperative.py mlp(64,64), formula-derived, no new checkpoint load",full 339 observation,5 global Bernoulli bids
+categorical,339,5,26245,25985,52230,"extensions/cooperative.py mlp(64,64), formula-derived, no new checkpoint load",full 339 observation,direct categorical node

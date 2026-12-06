@@ -1,0 +1,63 @@
+ M .vscode/settings.json
+ M README.md
+ M docs/COMMIT_FILES.txt
+ M docs/DEMO_GUIDE.md
+ M docs/HANDOFF.md
+ M docs/MODEL_PROVENANCE.md
+ M docs/REBUILD_HANDOFF.md
+ M docs/REBUILD_REMEDIATION.md
+ M docs/REPOSITORY_LAYOUT.md
+?? configs/extension_expand_20261202.json
+?? docs/current/
+?? docs/history/
+?? extensions/
+?? results_summary/current_release_20261202/
+?? results_summary/evidence_inventory_20261203_v1/
+?? results_summary/extensions_20261201_cooperative_pilot_v1/
+?? results_summary/extensions_20261201_online_v1/
+?? results_summary/extensions_20261201_reduced_pilot_v1/
+?? results_summary/extensions_20261201_reduced_study_v1/
+?? results_summary/extensions_20261201_smoke_v1/
+?? results_summary/extensions_20261202_expanded_v2/
+?? results_summary/extensions_resource6_20261202_v1/
+?? results_summary/rebuild_20261123_mqt_v3/auxiliary/
+?? results_summary/rebuild_20261123_mqt_v3/curves/
+?? results_summary/rebuild_20261123_mqt_v3/external/
+?? results_summary/rebuild_20261123_mqt_v3/primary/
+?? results_summary/report_review_20261202/
+?? scripts/audit_cooperative_arbiter.py
+?? scripts/audit_reduced_report_raw.py
+?? scripts/audit_report_raw_20261202.py
+?? scripts/audit_width7_behavior.py
+?? scripts/build_current_demo.py
+?? scripts/build_current_report.py
+?? scripts/build_report_revised_20261202.py
+?? scripts/check_current_demo.cjs
+?? scripts/check_current_report.py
+?? scripts/check_report_checkpoint_tensors.py
+?? scripts/check_report_pdf_layout.py
+?? scripts/check_report_revised_20261202.py
+?? scripts/extension_cooperative_pilot.py
+?? scripts/extension_expand.py
+?? scripts/extension_finalize.py
+?? scripts/extension_online_smoke.py
+?? scripts/extension_reduced_pilot.py
+?? scripts/extension_six_worker_probe.py
+?? scripts/extension_smoke.py
+?? scripts/extension_statistics.py
+?? scripts/extension_study.py
+?? scripts/extension_training_smoke.py
+?? scripts/merge_report_native_equations.py
+?? scripts/rebuild_progress.py
+?? scripts/render_report_review_uno.py
+?? scripts/update_demo_review_statistics.py
+?? tests/test_extension_cooperative.py
+?? tests/test_extension_event_queue.py
+?? tests/test_extension_expand.py
+?? tests/test_extension_finalize.py
+?? tests/test_extension_gym.py
+?? tests/test_extension_heuristics.py
+?? tests/test_extension_online.py
+?? tests/test_extension_statistics.py
+?? tests/test_extension_training_resume.py
+?? tests/test_report_audit_statistics.py

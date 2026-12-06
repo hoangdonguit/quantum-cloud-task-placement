@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "complete": true,
+    "elapsed_seconds": 13928.030365467072,
+    "evaluation_files": 86,
+    "fixed_budget": 500096,
+    "milestone_model_checks": 180,
+    "raw_rows": 113000,
+    "scope": "SHA plus deserialized checkpoint tensor/optimizer/step checks; exact raw grids, pairing fingerprints, selection on validation and metric bounds. No new inference/training/Aer.",
+    "total_training_steps": 30005760,
+    "trajectories": 60
+  },
+  "docx_pdf_modified": false,
+  "new_experiments_this_audit": false,
+  "p_and_holm_independent_crosscheck": true,
+  "recomputed_statistics_match_runner": true,
+  "verified_saved_artifacts": true
+}

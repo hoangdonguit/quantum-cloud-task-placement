@@ -1,0 +1,7 @@
+{
+  "banks": {
+    "long_rate10_tasks600": "7d75fd351186248f2f1e6c846b9fb2f8cf6ec775e8ab93fa5241d14d461b7644"
+  },
+  "bound_before_first_evaluation": true,
+  "evaluation_lock_sha256": "66320ee5cf050f19fea9ab110fc9fa647de86ef05db659dfba84c98addf7e7ca"
+}

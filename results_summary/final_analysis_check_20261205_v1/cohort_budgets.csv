@@ -1,0 +1,4 @@
+cohort,cases,models,training_seeds_per_cell,budget_steps_per_model,total_trajectory_steps,workloads,repeats,baseline_candidates,inference,note
+v3_short,2,120,10,49152,5898240,100,1,16,threshold/first-ID,Do not count milestones again; v3_short reuses Expanded120 training
+v3_long,3,180,10,1000064,180011520,500,3,16,Bernoulli/uniform; stochastic categorical/PPO,Do not count milestones again; v3_short reuses Expanded120 training
+v4b_long,1,60,10,500096,30005760,500,3,16,Bernoulli/uniform; stochastic categorical/PPO,Do not count milestones again; v3_short reuses Expanded120 training

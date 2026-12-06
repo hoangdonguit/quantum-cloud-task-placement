@@ -1,0 +1,18 @@
+{
+  "fifo_parity": "Per-task flow/wait and episode score/time metrics matched within 1e-9",
+  "limitations": [
+    "SJF uses exact execution duration as estimate",
+    "Downtime synthetic and fixed assignments; no online agent observations",
+    "Not final confirmation or performance study"
+  ],
+  "outputs": {
+    "inputs.json": "7652fa21694b12658f8cd740932e472f20a5091b2228e9a0594ea0d4ef961607",
+    "metrics.csv": "6fa33959a484b426da36b0ee995736238fc2c401b633bdd4c28a13a17ccd4b39"
+  },
+  "protocol_sha256": "59b9e17b0c3ca16e53bfe394e5902a77bd3eb7e120221e9d1444a6d9681bb8ef",
+  "scope": "Engineering parity only; 3 validation workloads, fixed FastestNode assignments. No RL/MARL evidence.",
+  "sources": {
+    "extensions/event_queue.py": "b70980eefe6213c85d174f1fe5979a01dc762cf8d0334621a380b17f4fa25144",
+    "scripts/extension_smoke.py": "79939243364fa11341386066496343c25dd26c6e35a22de72df65e707bbb554d"
+  }
+}

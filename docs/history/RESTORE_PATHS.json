@@ -1,0 +1,12 @@
+{
+  "title": "Task Placement Policies: Heuristics versus Deep Reinforcement Learning",
+  "current_report_index": "docs/history/REPORT_ARCHIVE.csv",
+  "current_archive_root": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239",
+  "previous_backup_prefix_rule": {
+    "old_prefix": "backup/",
+    "new_prefix": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641/recovery/backup/"
+  },
+  "previous_full_per_file_map": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641/post_cleanup_v1/overlay/results_summary/handoff_cleanup_20261205/MOVED_FILES.csv",
+  "previous_large_map_is_local_only": true,
+  "off_machine_backup_verified": false
+}

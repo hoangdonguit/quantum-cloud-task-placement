@@ -1,0 +1,5 @@
+DRL,Cao hơn,Thấp hơn,Chưa bác bỏ H0,Không kiểm định,"Thắng và Δ ≥ 0,005","Thua và Δ ≤ -0,005"
+DDQN3,10,6,5,0,9,4
+DQN,10,6,5,0,9,4
+PPO,2,8,10,1,2,5
+Tổng,22,20,20,1,20,13

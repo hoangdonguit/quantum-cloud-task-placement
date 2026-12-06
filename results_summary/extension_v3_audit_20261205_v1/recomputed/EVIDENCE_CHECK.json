@@ -1,0 +1,5 @@
+{
+  "complete": true,
+  "scope": "Checkpoint manifests/paths only, no weights; partial evidence if any cohort incomplete",
+  "zip_sha256": "80476938915337d3805e922ffb3dabd7b24dbeee731832a7827a32728fb6187a"
+}

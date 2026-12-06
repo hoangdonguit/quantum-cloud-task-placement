@@ -1,0 +1,43 @@
+{
+  "confirmation_workloads": 500,
+  "estimates": [
+    {
+      "aer_estimate": 702.8919138499986,
+      "audit_packaging_reserve": 3600,
+      "expanded_evaluation_estimate": 454.63532979632976,
+      "long_evaluation_estimate": 10229.29492041742,
+      "target_steps": 49152,
+      "total_estimate_seconds": 18331.612867025833,
+      "train_elapsed_estimate": 2117.2753125119907,
+      "validation_estimate": 1227.5153904500905
+    },
+    {
+      "aer_estimate": 702.8919138499986,
+      "audit_packaging_reserve": 3600,
+      "expanded_evaluation_estimate": 454.63532979632976,
+      "long_evaluation_estimate": 10229.29492041742,
+      "target_steps": 250112,
+      "total_estimate_seconds": 26988.18120203579,
+      "train_elapsed_estimate": 10773.843647521951,
+      "validation_estimate": 1227.5153904500905
+    },
+    {
+      "aer_estimate": 702.8919138499986,
+      "audit_packaging_reserve": 3600,
+      "expanded_evaluation_estimate": 454.63532979632976,
+      "long_evaluation_estimate": 10229.29492041742,
+      "target_steps": 1000064,
+      "total_estimate_seconds": 59293.17093122265,
+      "train_elapsed_estimate": 43078.83337670881,
+      "validation_estimate": 1227.5153904500905
+    }
+  ],
+  "probe_peak_worker_rss_bytes": 439967744,
+  "reserve_fraction_minimum": 0.2,
+  "safety_multiplier_evaluation": 1.5,
+  "safety_multiplier_training": 1.2,
+  "selected_max_budget": 1000064,
+  "selection_basis": "Resource-only train/validation probes. Not scores. Optional rate1/T600 not added without a measured pilot for that case.",
+  "threads_per_worker": 1,
+  "workers": 6
+}

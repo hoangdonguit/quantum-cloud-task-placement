@@ -1,0 +1,9 @@
+study,control,contrasts,higher,lower,not_rejected,not_testable,positive_practical_significant,negative_practical_significant
+beta,validation_retuned_baseline,6,4,0,2,0,4,0
+components,full_agent_same_seed,9,0,0,9,0,0,0
+estimate_noise,validation_retuned_baseline,6,6,0,0,0,6,0
+features,full_agent_same_seed,36,0,11,25,0,0,11
+gamma,gamma0.9_same_seed,6,6,0,0,0,6,0
+speed_retraining,validation_retuned_baseline,6,5,1,0,0,4,1
+stress,frozen,63,23,5,35,0,23,4
+stress,retuned,63,22,6,35,0,22,5

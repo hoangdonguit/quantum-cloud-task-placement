@@ -1,0 +1,12 @@
+{
+  "path": "scripts/build_current_report.py",
+  "before_sha256": "2f032a3cd867f75c0cbfd72eb52074e9a2a2af9baf872b2f892cee5287f0c705",
+  "after_sha256": "158b949d58ee18ac2afbd5e48ecbe034ba0614af76d7d220dce8971b499b6f99",
+  "change": "Explicit acknowledgement before any old-report generation; no statistical/training implementation changed",
+  "historical_frozen_sources_unchanged": [
+    "rebuild/final.py",
+    "scripts/rebuild.py",
+    "scripts/rebuild_full.py"
+  ],
+  "new_current_entrypoint": "scripts/export_current_tables.py"
+}

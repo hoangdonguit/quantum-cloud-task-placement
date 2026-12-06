@@ -1,0 +1,5 @@
+family,label,comparisons
+long_adaptation,not_rejected,1
+long_baseline,lower,8
+long_cooperative,not_rejected,2
+long_queue,higher,1

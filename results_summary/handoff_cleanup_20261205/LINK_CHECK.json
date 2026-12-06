@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "checked_links_and_paths": 88,
+  "missing": [],
+  "scope": "Maintained Markdown and source-map paths only; not historical links, DOCX hyperlinks or browser visual review"
+}

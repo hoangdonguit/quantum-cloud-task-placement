@@ -1,0 +1,21 @@
+{
+  "archive_root": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239",
+  "incoming": [
+    {
+      "source": "/home/xuandong/Downloads/NT409_Project6_Report_20261206.docx",
+      "archive_copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239/incoming/NT409_Project6_Report_20261206.docx",
+      "sha256": "80648ecf3ddd758d65bcf5bec823975ee490ed6c6bab562c4137fa1517baef68"
+    },
+    {
+      "source": "/home/xuandong/Downloads/NT409_Project6_LaTeX_20261206.zip",
+      "archive_copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239/incoming/NT409_Project6_LaTeX_20261206.zip",
+      "sha256": "2e903bb20c613451b4bd72c4461091972144ab433b43320f87cbd0a6c9f707e0"
+    }
+  ],
+  "reports_archived": 8,
+  "total_items_archived": 35,
+  "word_sha256": "80648ecf3ddd758d65bcf5bec823975ee490ed6c6bab562c4137fa1517baef68",
+  "pdf_sha256": "a6fb92e8f2b89acaece44be79d94514631c19ef37666648622d9a2eb0506585a",
+  "zip_crc_passed": true,
+  "cover_title_checked": true
+}

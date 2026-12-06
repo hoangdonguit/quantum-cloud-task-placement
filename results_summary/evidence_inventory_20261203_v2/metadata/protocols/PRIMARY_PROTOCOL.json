@@ -1,0 +1,1208 @@
+{
+  "baseline_grid": {
+    "lambda": [
+      0,
+      0.125,
+      0.25,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "m": [
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      6,
+      8
+    ]
+  },
+  "bootstrap_replicates": 5000,
+  "budget_axis": "Same absolute40k epsilon decay across budgets; steps20k may finish during exploration. Budget comparisons do not silently rescale exploration.",
+  "budget_milestones": [
+    100000,
+    300000,
+    1000000
+  ],
+  "candidate_grids": {
+    "DDQN3": [
+      {
+        "gamma": 0.9,
+        "lr": 0.0001,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.9,
+        "lr": 0.0001,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.9,
+        "lr": 0.0005,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.9,
+        "lr": 0.0005,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0001,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0001,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0005,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0005,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0001,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0001,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0005,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0005,
+        "target_update": 2000
+      }
+    ],
+    "DQN": [
+      {
+        "gamma": 0.9,
+        "lr": 0.0001,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.9,
+        "lr": 0.0001,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.9,
+        "lr": 0.0005,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.9,
+        "lr": 0.0005,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0001,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0001,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0005,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.95,
+        "lr": 0.0005,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0001,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0001,
+        "target_update": 2000
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0005,
+        "target_update": 500
+      },
+      {
+        "gamma": 0.99,
+        "lr": 0.0005,
+        "target_update": 2000
+      }
+    ],
+    "PPO": [
+      {
+        "ent_coef": 0.0,
+        "gamma": 0.9,
+        "learning_rate": 0.0001
+      },
+      {
+        "ent_coef": 0.01,
+        "gamma": 0.9,
+        "learning_rate": 0.0001
+      },
+      {
+        "ent_coef": 0.0,
+        "gamma": 0.9,
+        "learning_rate": 0.0003
+      },
+      {
+        "ent_coef": 0.01,
+        "gamma": 0.9,
+        "learning_rate": 0.0003
+      },
+      {
+        "ent_coef": 0.0,
+        "gamma": 0.95,
+        "learning_rate": 0.0001
+      },
+      {
+        "ent_coef": 0.01,
+        "gamma": 0.95,
+        "learning_rate": 0.0001
+      },
+      {
+        "ent_coef": 0.0,
+        "gamma": 0.95,
+        "learning_rate": 0.0003
+      },
+      {
+        "ent_coef": 0.01,
+        "gamma": 0.95,
+        "learning_rate": 0.0003
+      },
+      {
+        "ent_coef": 0.0,
+        "gamma": 0.99,
+        "learning_rate": 0.0001
+      },
+      {
+        "ent_coef": 0.01,
+        "gamma": 0.99,
+        "learning_rate": 0.0001
+      },
+      {
+        "ent_coef": 0.0,
+        "gamma": 0.99,
+        "learning_rate": 0.0003
+      },
+      {
+        "ent_coef": 0.01,
+        "gamma": 0.99,
+        "learning_rate": 0.0003
+      }
+    ]
+  },
+  "canonical_input_hashes": {
+    "data/calibration.json": "23f54e304f6c2799759e6ba3262fa01cd33bf4953e9211de8f902666461d761a",
+    "data/synds_200_sub_60_testset.csv": "5e43df6539f78b622dfde34d0a8c83f419ebaf02d23ba749a7ed80a09daf0394",
+    "data/synds_800_sub_60_trainset.csv": "ca028ed847dbc65d4c649ad1b630f38017f65ecf7af316b1b71b8aab559742b4"
+  },
+  "cases": [
+    "base",
+    "width_w07",
+    "width_w16",
+    "width_w50",
+    "nodes_n3",
+    "nodes_n10",
+    "tasks_t20",
+    "tasks_t120",
+    "tasks_t300",
+    "tasks_t600",
+    "rate_r0.05",
+    "rate_r0.1",
+    "rate_r0.5",
+    "rate_r1.0",
+    "steps_s20k",
+    "steps_s50k",
+    "steps_s300k",
+    "interaction_wide_busy",
+    "interaction_overload",
+    "reward_legacy",
+    "reward_linear"
+  ],
+  "checkpoint_retention": "Lossless gzip1 state;2 generations while running/paused; latest full replay/optimizer/RNG generation retained after completed and reload-validated",
+  "config": {
+    "algos": {
+      "DDQN3": {
+        "batch_size": 128,
+        "buffer_size": 50000,
+        "double": true,
+        "dueling": true,
+        "eps_end": 0.05,
+        "eps_fraction": 0.4,
+        "exploration_steps": 40000,
+        "gamma": 0.95,
+        "hidden": [
+          128,
+          128
+        ],
+        "kind": "dqn",
+        "learning_starts": 1000,
+        "lr": 0.0005,
+        "n_step": 3,
+        "target_update": 500,
+        "train_freq": 2
+      },
+      "DQN": {
+        "batch_size": 128,
+        "buffer_size": 50000,
+        "double": false,
+        "dueling": false,
+        "eps_end": 0.05,
+        "eps_fraction": 0.4,
+        "exploration_steps": 40000,
+        "gamma": 0.95,
+        "hidden": [
+          128,
+          128
+        ],
+        "kind": "dqn",
+        "learning_starts": 1000,
+        "lr": 0.0005,
+        "n_step": 1,
+        "target_update": 500,
+        "train_freq": 2
+      },
+      "PPO": {
+        "batch_size": 200,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "gae_lambda": 0.95,
+        "gamma": 0.95,
+        "kind": "ppo",
+        "learning_rate": 0.0003,
+        "n_epochs": 10,
+        "n_steps": 400,
+        "net_arch": [
+          128,
+          128
+        ]
+      }
+    },
+    "env": {
+      "arrival_mode": "poisson",
+      "arrival_rate": 0.2,
+      "beta": 1.0,
+      "data_protocol": "circuit",
+      "fail_penalty": 1.0,
+      "mask_infeasible": true,
+      "max_resched": 5,
+      "max_width": 27,
+      "n_tasks": 60,
+      "node_mods": {},
+      "node_names": [
+        "washington",
+        "kolkata",
+        "hanoi",
+        "perth",
+        "lagos"
+      ],
+      "observation_version": "compact58-v1",
+      "queue_capacity": 600,
+      "resched_delay": 1.0,
+      "reward_mode": "log1p",
+      "shots": 1024,
+      "t_max": 120.0
+    },
+    "eval": {
+      "n_workloads": 200,
+      "seed_start": 30000
+    },
+    "ladder": {
+      "axes": {
+        "interaction": [
+          {
+            "env": {
+              "arrival_rate": 0.5,
+              "max_width": 50,
+              "n_tasks": 300,
+              "node_names": [
+                "sherbrooke",
+                "washington",
+                "kolkata",
+                "hanoi",
+                "perth"
+              ]
+            },
+            "label": "wide_busy"
+          },
+          {
+            "env": {
+              "arrival_rate": 1.0,
+              "n_tasks": 600
+            },
+            "label": "overload"
+          }
+        ],
+        "nodes": [
+          {
+            "env": {
+              "node_names": [
+                "washington",
+                "kolkata",
+                "perth"
+              ]
+            },
+            "label": "n3"
+          },
+          {
+            "env": {
+              "node_names": [
+                "sherbrooke",
+                "washington",
+                "kolkata",
+                "mumbai",
+                "cairo",
+                "hanoi",
+                "guadalupe",
+                "perth",
+                "lagos",
+                "nairobi"
+              ]
+            },
+            "label": "n10"
+          }
+        ],
+        "rate": [
+          {
+            "env": {
+              "arrival_rate": 0.05
+            },
+            "label": "r0.05"
+          },
+          {
+            "env": {
+              "arrival_rate": 0.1
+            },
+            "label": "r0.1"
+          },
+          {
+            "env": {
+              "arrival_rate": 0.5
+            },
+            "label": "r0.5"
+          },
+          {
+            "env": {
+              "arrival_rate": 1.0
+            },
+            "label": "r1.0"
+          }
+        ],
+        "reward": [
+          {
+            "env": {
+              "reward_mode": "legacy_clip"
+            },
+            "label": "legacy"
+          },
+          {
+            "env": {
+              "reward_mode": "linear"
+            },
+            "label": "linear"
+          }
+        ],
+        "steps": [
+          {
+            "label": "s20k",
+            "train": {
+              "timesteps": 20000
+            }
+          },
+          {
+            "label": "s50k",
+            "train": {
+              "timesteps": 50000
+            }
+          },
+          {
+            "label": "s300k",
+            "train": {
+              "timesteps": 300000
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "env": {
+              "n_tasks": 20
+            },
+            "label": "t20"
+          },
+          {
+            "env": {
+              "n_tasks": 120
+            },
+            "label": "t120"
+          },
+          {
+            "env": {
+              "n_tasks": 300
+            },
+            "label": "t300"
+          },
+          {
+            "env": {
+              "n_tasks": 600
+            },
+            "label": "t600"
+          }
+        ],
+        "width": [
+          {
+            "env": {
+              "max_width": 7
+            },
+            "label": "w07"
+          },
+          {
+            "env": {
+              "max_width": 16
+            },
+            "label": "w16"
+          },
+          {
+            "env": {
+              "max_width": 50
+            },
+            "label": "w50"
+          }
+        ]
+      }
+    },
+    "train": {
+      "eval_every": 10000,
+      "n_val": 20,
+      "timesteps": 100000
+    }
+  },
+  "confirmation_guard": "Main and auxiliary model/baseline choices must be locked before retrospective test. External official-MQT confirmation requires its own preregistered protocol.",
+  "confirmation_workloads": [
+    90000,
+    90001,
+    90002,
+    90003,
+    90004,
+    90005,
+    90006,
+    90007,
+    90008,
+    90009,
+    90010,
+    90011,
+    90012,
+    90013,
+    90014,
+    90015,
+    90016,
+    90017,
+    90018,
+    90019,
+    90020,
+    90021,
+    90022,
+    90023,
+    90024,
+    90025,
+    90026,
+    90027,
+    90028,
+    90029,
+    90030,
+    90031,
+    90032,
+    90033,
+    90034,
+    90035,
+    90036,
+    90037,
+    90038,
+    90039,
+    90040,
+    90041,
+    90042,
+    90043,
+    90044,
+    90045,
+    90046,
+    90047,
+    90048,
+    90049,
+    90050,
+    90051,
+    90052,
+    90053,
+    90054,
+    90055,
+    90056,
+    90057,
+    90058,
+    90059,
+    90060,
+    90061,
+    90062,
+    90063,
+    90064,
+    90065,
+    90066,
+    90067,
+    90068,
+    90069,
+    90070,
+    90071,
+    90072,
+    90073,
+    90074,
+    90075,
+    90076,
+    90077,
+    90078,
+    90079,
+    90080,
+    90081,
+    90082,
+    90083,
+    90084,
+    90085,
+    90086,
+    90087,
+    90088,
+    90089,
+    90090,
+    90091,
+    90092,
+    90093,
+    90094,
+    90095,
+    90096,
+    90097,
+    90098,
+    90099,
+    90100,
+    90101,
+    90102,
+    90103,
+    90104,
+    90105,
+    90106,
+    90107,
+    90108,
+    90109,
+    90110,
+    90111,
+    90112,
+    90113,
+    90114,
+    90115,
+    90116,
+    90117,
+    90118,
+    90119,
+    90120,
+    90121,
+    90122,
+    90123,
+    90124,
+    90125,
+    90126,
+    90127,
+    90128,
+    90129,
+    90130,
+    90131,
+    90132,
+    90133,
+    90134,
+    90135,
+    90136,
+    90137,
+    90138,
+    90139,
+    90140,
+    90141,
+    90142,
+    90143,
+    90144,
+    90145,
+    90146,
+    90147,
+    90148,
+    90149,
+    90150,
+    90151,
+    90152,
+    90153,
+    90154,
+    90155,
+    90156,
+    90157,
+    90158,
+    90159,
+    90160,
+    90161,
+    90162,
+    90163,
+    90164,
+    90165,
+    90166,
+    90167,
+    90168,
+    90169,
+    90170,
+    90171,
+    90172,
+    90173,
+    90174,
+    90175,
+    90176,
+    90177,
+    90178,
+    90179,
+    90180,
+    90181,
+    90182,
+    90183,
+    90184,
+    90185,
+    90186,
+    90187,
+    90188,
+    90189,
+    90190,
+    90191,
+    90192,
+    90193,
+    90194,
+    90195,
+    90196,
+    90197,
+    90198,
+    90199,
+    90200,
+    90201,
+    90202,
+    90203,
+    90204,
+    90205,
+    90206,
+    90207,
+    90208,
+    90209,
+    90210,
+    90211,
+    90212,
+    90213,
+    90214,
+    90215,
+    90216,
+    90217,
+    90218,
+    90219,
+    90220,
+    90221,
+    90222,
+    90223,
+    90224,
+    90225,
+    90226,
+    90227,
+    90228,
+    90229,
+    90230,
+    90231,
+    90232,
+    90233,
+    90234,
+    90235,
+    90236,
+    90237,
+    90238,
+    90239,
+    90240,
+    90241,
+    90242,
+    90243,
+    90244,
+    90245,
+    90246,
+    90247,
+    90248,
+    90249,
+    90250,
+    90251,
+    90252,
+    90253,
+    90254,
+    90255,
+    90256,
+    90257,
+    90258,
+    90259,
+    90260,
+    90261,
+    90262,
+    90263,
+    90264,
+    90265,
+    90266,
+    90267,
+    90268,
+    90269,
+    90270,
+    90271,
+    90272,
+    90273,
+    90274,
+    90275,
+    90276,
+    90277,
+    90278,
+    90279,
+    90280,
+    90281,
+    90282,
+    90283,
+    90284,
+    90285,
+    90286,
+    90287,
+    90288,
+    90289,
+    90290,
+    90291,
+    90292,
+    90293,
+    90294,
+    90295,
+    90296,
+    90297,
+    90298,
+    90299,
+    90300,
+    90301,
+    90302,
+    90303,
+    90304,
+    90305,
+    90306,
+    90307,
+    90308,
+    90309,
+    90310,
+    90311,
+    90312,
+    90313,
+    90314,
+    90315,
+    90316,
+    90317,
+    90318,
+    90319,
+    90320,
+    90321,
+    90322,
+    90323,
+    90324,
+    90325,
+    90326,
+    90327,
+    90328,
+    90329,
+    90330,
+    90331,
+    90332,
+    90333,
+    90334,
+    90335,
+    90336,
+    90337,
+    90338,
+    90339,
+    90340,
+    90341,
+    90342,
+    90343,
+    90344,
+    90345,
+    90346,
+    90347,
+    90348,
+    90349,
+    90350,
+    90351,
+    90352,
+    90353,
+    90354,
+    90355,
+    90356,
+    90357,
+    90358,
+    90359,
+    90360,
+    90361,
+    90362,
+    90363,
+    90364,
+    90365,
+    90366,
+    90367,
+    90368,
+    90369,
+    90370,
+    90371,
+    90372,
+    90373,
+    90374,
+    90375,
+    90376,
+    90377,
+    90378,
+    90379,
+    90380,
+    90381,
+    90382,
+    90383,
+    90384,
+    90385,
+    90386,
+    90387,
+    90388,
+    90389,
+    90390,
+    90391,
+    90392,
+    90393,
+    90394,
+    90395,
+    90396,
+    90397,
+    90398,
+    90399,
+    90400,
+    90401,
+    90402,
+    90403,
+    90404,
+    90405,
+    90406,
+    90407,
+    90408,
+    90409,
+    90410,
+    90411,
+    90412,
+    90413,
+    90414,
+    90415,
+    90416,
+    90417,
+    90418,
+    90419,
+    90420,
+    90421,
+    90422,
+    90423,
+    90424,
+    90425,
+    90426,
+    90427,
+    90428,
+    90429,
+    90430,
+    90431,
+    90432,
+    90433,
+    90434,
+    90435,
+    90436,
+    90437,
+    90438,
+    90439,
+    90440,
+    90441,
+    90442,
+    90443,
+    90444,
+    90445,
+    90446,
+    90447,
+    90448,
+    90449,
+    90450,
+    90451,
+    90452,
+    90453,
+    90454,
+    90455,
+    90456,
+    90457,
+    90458,
+    90459,
+    90460,
+    90461,
+    90462,
+    90463,
+    90464,
+    90465,
+    90466,
+    90467,
+    90468,
+    90469,
+    90470,
+    90471,
+    90472,
+    90473,
+    90474,
+    90475,
+    90476,
+    90477,
+    90478,
+    90479,
+    90480,
+    90481,
+    90482,
+    90483,
+    90484,
+    90485,
+    90486,
+    90487,
+    90488,
+    90489,
+    90490,
+    90491,
+    90492,
+    90493,
+    90494,
+    90495,
+    90496,
+    90497,
+    90498,
+    90499
+  ],
+  "corpus_manifest_sha256": "793dfc420f65779100bf6623ca618e834d01450db27a64787357d7fd0630f526",
+  "corpus_reused_from": null,
+  "created_utc": "2026-11-23T05:12:44.883391+00:00",
+  "execution_fingerprint": "34b7225cd97d5406fdf9822336362c9a5aaf24a2f9a560586f711953cf807a43",
+  "families": {
+    "CI": "paired crossed bootstrap over training seed and workload,95%,unadjusted; t-test on seed means conditional on workload list",
+    "main_selected_baseline": "Holm63 over21cases\u00d73DRL; objectives shown separately, not pooled scores",
+    "original_heuristics": "Holm189 over21cases\u00d73DRL\u00d73original heuristics; supplemental to main"
+  },
+  "historical_test_status": "Previously inspected historical held-out groups; retrospective development evaluation, not untouched confirmation",
+  "main_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009
+  ],
+  "pilot_cases": [
+    "base",
+    "rate_r0.5",
+    "tasks_t600"
+  ],
+  "pilot_seeds": [
+    1000,
+    1001,
+    1002
+  ],
+  "practical_delta": 0.005,
+  "primary_metric": "episode score; unchanged FIFO/runtime/reward, compact58 observation, canonical MQT grouped splits",
+  "remaining_before_release": [
+    "external official-MQT protocol and withheld circuit bank",
+    "auxiliary training/locks/final/statistics",
+    "main results and report/render/package"
+  ],
+  "required_auxiliary_gate": true,
+  "required_external_gate": true,
+  "selection": "Smallest common pilot budget within0.005 of every larger budget mean for each algorithm/anchor; then highest mean validation across3anchors\u00d73seeds; tie canonical candidate order; final checkpoints only",
+  "smoke": false,
+  "source": {
+    "files": {
+      "algorithms/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "algorithms/dqn.py": "63fc9e7e47ede73e1bedd6ed9875d1a075507d7933f7f4f3f7afa6085e1559d6",
+      "algorithms/train.py": "d86e9c28ee5992c62a6ffa6522b57a00037775d6947d528b5fe4151c9580bd78",
+      "experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "experiments/baseline_tuning.py": "bc41dd7710689553d67ebf0182f51843e5ed82a199ab2439d26e5e48923d7d21",
+      "experiments/evaluate.py": "511e5953ab146e490ee8caa6e425fad7769a5e841083b878d95dbb75f3f25502",
+      "experiments/explain.py": "5c9ce7f830f6490f2e6bf9c8277371944193d7c2a27a9389bdb5d1311a2ba01b",
+      "experiments/official.py": "3f2874ef8cf4a5b86db3f7d6e28cd08081395f814fa4877e24768c9a3e91a2fd",
+      "experiments/ood.py": "54555433bba289c4d1aefee4dc7f4a2cdfd4981298d0908f2fd83c0c4f80af95",
+      "experiments/report.py": "978cdd5c6a4d6cd2c342a75c8194e49a3cd55d6fdb847ea79b87b8bf0072c2f6",
+      "experiments/run_ladder.py": "acd60b7e9382ebfe48f967e2edbf870df39743c6afc02b8395b1ca28534863e8",
+      "experiments/summarize_metrics.py": "3cba371d07e85b563154ca715863ba00eab51886d42334008f9bbf36be8b428f",
+      "experiments/validate_quantum.py": "4fbe188de614ea3fc51ebbf6d8adf4fda484010dd7585d7bea12d476924f0dce",
+      "rebuild/__init__.py": "bd48daaece68cb2dda55dff70de34568cbaf3b556ed6200487cff0902191d307",
+      "rebuild/benchmark.py": "c872d9c684f12e381aee79a90b31edd20281786a000d7eec31b7ed145c73a65b",
+      "rebuild/environment.py": "8366867dfc970290b080f9b8947c5706f2d3cc4da138a4468f951a647a1dd066",
+      "rebuild/factory.py": "f7ffec30213e98e0e303c3a33f8b6d8fe831931b848e122460125f426b55be70",
+      "rebuild/final.py": "7280915b07a0563138bd4d3fbe01c860453d18d68ebd2baf19c57271ae54f793",
+      "rebuild/io.py": "0cfb0c2f60c1e0d047b842d8c45d52fc95c0e939ca52813ab8b2a1e7382d0890",
+      "rebuild/legacy_corpus.py": "92f067201e41c9d7a8bdc9aa3dfd5332b116ef887ea67b48edac62c0a53da88e",
+      "rebuild/research_environment.py": "f56645d032be1e484099e51603b955ad85383c81b6289945f49c9b3a895071b3",
+      "rebuild/training.py": "750e4339b5b070e3248c54c84b6c4077cb8ebf1f6d29dd54d373925e3b9032e5",
+      "rebuild/variants.py": "e88f3564fdb5145d81333fee3e11c36aa22d497b027b83585a890a10a9c16436",
+      "requirements-rebuild.txt": "325c69b9ddfc25bd66e5422506449a6c1a535f5d4292ca5e8fec030c3d6c81db",
+      "requirements-report.txt": "1cc7e9dfbbde10eb8537b78dd6ce02578db3abb21dc776e4066696f67feeba3e",
+      "requirements.txt": "9c5a560af62c1c0d93940a368c5b0d875e4fc22c216319bd1ab437323ac76fb9",
+      "scripts/rebuild.py": "dbcfa534f2581f6ce09de41e2229d1bd9f6d982f87b0c3687a5dcc9ecea5e35c",
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/config.py": "d8ac9d67502178fcedb7871b31a61a07b088482c7f20abf39231c7cad7b2e35c",
+      "src/data.py": "08b903de60fa7a25ce7073c143b8be11e37c61e6d43d9787e8e90689270aff60",
+      "src/env.py": "1a31618fd60b1c283206bdd2df3650fc03f496870340f5b00ca2114b7935d721",
+      "src/heuristics.py": "615d61ed98156bc05a6277b26bc9607352229aa0ad6abb193eccf753b83ee3c8",
+      "src/provenance.py": "e80dd3b02a6bef761d62c1c7ba2b16151fb237331a86153041486da07a69b6df"
+    },
+    "python": "3.12.16",
+    "versions": {
+      "gymnasium": "1.4.0",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "psutil": "7.2.2",
+      "qiskit": "2.6.2",
+      "qiskit-aer": "0.18.2",
+      "sb3-contrib": "2.9.2",
+      "simpy": "4.1.1",
+      "stable-baselines3": "2.9.2",
+      "torch": "2.15.0+cpu"
+    }
+  },
+  "state_design": "Horizon and dispatcher age explicitly observed; 58 scored lower than55 at matched60k screening. Chosen for declared information scope, not demonstrated efficacy; horizon_age retraining ablation required.",
+  "tuning_seeds": [
+    1000,
+    1001,
+    1002
+  ],
+  "validation_workloads": [
+    60000,
+    60001,
+    60002,
+    60003,
+    60004,
+    60005,
+    60006,
+    60007,
+    60008,
+    60009,
+    60010,
+    60011,
+    60012,
+    60013,
+    60014,
+    60015,
+    60016,
+    60017,
+    60018,
+    60019,
+    60020,
+    60021,
+    60022,
+    60023,
+    60024,
+    60025,
+    60026,
+    60027,
+    60028,
+    60029,
+    60030,
+    60031,
+    60032,
+    60033,
+    60034,
+    60035,
+    60036,
+    60037,
+    60038,
+    60039,
+    60040,
+    60041,
+    60042,
+    60043,
+    60044,
+    60045,
+    60046,
+    60047,
+    60048,
+    60049,
+    60050,
+    60051,
+    60052,
+    60053,
+    60054,
+    60055,
+    60056,
+    60057,
+    60058,
+    60059,
+    60060,
+    60061,
+    60062,
+    60063,
+    60064,
+    60065,
+    60066,
+    60067,
+    60068,
+    60069,
+    60070,
+    60071,
+    60072,
+    60073,
+    60074,
+    60075,
+    60076,
+    60077,
+    60078,
+    60079,
+    60080,
+    60081,
+    60082,
+    60083,
+    60084,
+    60085,
+    60086,
+    60087,
+    60088,
+    60089,
+    60090,
+    60091,
+    60092,
+    60093,
+    60094,
+    60095,
+    60096,
+    60097,
+    60098,
+    60099
+  ],
+  "version": "rebuild-mqt-retrospective-v3/compact58-v1"
+}

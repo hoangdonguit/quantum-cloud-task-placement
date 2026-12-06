@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "files_checked": 223864,
+  "every_restored_file_sha_verified": true,
+  "demo_dom_passed": true,
+  "maintained_links_passed": true,
+  "table_export_raw_bindings_passed": true,
+  "scope": "Fresh copy of full snapshot, explicit tombstones, overlay; all file hashes and path set matched. Smokes use existing interpreter, not fresh package install. No inference/train/Aer."
+}

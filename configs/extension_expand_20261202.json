@@ -1,0 +1,76 @@
+{
+  "status": "design_draft_not_final_protocol",
+  "scope": "Post-result exploratory extension; preserve all previous results and locks",
+  "case_configs": [
+    {
+      "name": "rate05_tasks60",
+      "arrival_rate": 0.5,
+      "n_tasks": 60
+    },
+    {
+      "name": "rate05_tasks600",
+      "arrival_rate": 0.5,
+      "n_tasks": 600
+    }
+  ],
+  "cells_per_case": [
+    {
+      "algorithm": "PPO",
+      "scenario": "fifo"
+    },
+    {
+      "algorithm": "PPO",
+      "scenario": "sjf"
+    },
+    {
+      "algorithm": "PPO",
+      "scenario": "downtime"
+    },
+    {
+      "algorithm": "local_bids",
+      "scenario": "fifo"
+    },
+    {
+      "algorithm": "global_bids",
+      "scenario": "fifo"
+    },
+    {
+      "algorithm": "categorical",
+      "scenario": "fifo"
+    }
+  ],
+  "training_seeds": [
+    4300,
+    4301,
+    4302,
+    4303,
+    4304,
+    4305,
+    4306,
+    4307,
+    4308,
+    4309
+  ],
+  "training_steps_per_job": 49152,
+  "training_jobs": 120,
+  "workers": 6,
+  "torch_blas_threads_per_worker": 1,
+  "questions": [
+    "Does separately retrained PPO improve upon frozen FIFO PPO under downtime?",
+    "Does SJF trade mean performance for tail delay at short vs long episodes?",
+    "How do local bids compare with global bids and direct categorical controls across two episode lengths?"
+  ],
+  "required_before_long_run": [
+    "Seal exact train/validation/evaluation banks and source hashes",
+    "Pilot six workers with full-size bank and checkpoints, including graceful stop/resume",
+    "Freeze comparison families before evaluation",
+    "Implement p95/p99/task-length strata/fallback traces without modifying historical raw"
+  ],
+  "exposure": "Historical evaluation results have been seen. New seeds/workloads do not make independent confirmation; do not pool into previous Holm families.",
+  "notes": [
+    "No additional algorithms",
+    "Do not rerun or replace previous study",
+    "Five-to-ten seed extension is not a repeated attempt to obtain significance",
+    "Short resource probe does not validate sustained thermal behavior"
+  ]
+}

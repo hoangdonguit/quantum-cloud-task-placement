@@ -1,0 +1,66 @@
+{
+  "title": "Task Placement Policies: Heuristics versus Deep Reinforcement Learning",
+  "release_date": "2026-12-06",
+  "incoming": [
+    {
+      "source": "/home/xuandong/Downloads/NT409_Project6_Report_20261206.docx",
+      "archive_copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239/incoming/NT409_Project6_Report_20261206.docx",
+      "sha256": "80648ecf3ddd758d65bcf5bec823975ee490ed6c6bab562c4137fa1517baef68"
+    },
+    {
+      "source": "/home/xuandong/Downloads/NT409_Project6_LaTeX_20261206.zip",
+      "archive_copy": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239/incoming/NT409_Project6_LaTeX_20261206.zip",
+      "sha256": "2e903bb20c613451b4bd72c4461091972144ab433b43320f87cbd0a6c9f707e0"
+    }
+  ],
+  "files": {
+    "docs/current/NT409_Project6_Report_20261206.docx": "80648ecf3ddd758d65bcf5bec823975ee490ed6c6bab562c4137fa1517baef68",
+    "docs/current/NT409_Project6_Report_20261206.pdf": "a6fb92e8f2b89acaece44be79d94514631c19ef37666648622d9a2eb0506585a",
+    "docs/latex/LICENSE-template.txt": "17041c1560f6410a003a65b20a22b34fadc257af63256d8c8a643b02cc267a65",
+    "docs/latex/README.md": "18a7e1d58dff86157d122e748fe5186f94adf43474fcf2c6b52d5498e695c6b4",
+    "docs/latex/project.cls": "0b25426bdbf533fb966e55c89ad5d35951245c4974239e40f291a1fb9a95ef56",
+    "docs/latex/main.tex": "4403d94dc369a18aa9cad43dc782050adc52b1ba19d41252a62a9c4a57feada9",
+    "docs/latex/chapters/theo-su-kien.tex": "d9bd21d73cda39172ee41c441ea2b4bcdc38bae9fe80ddb125963a0589346f24",
+    "docs/latex/chapters/phu-luc-b.tex": "81f4161f9304c174757c24d528057e803dcbd93c73f632bca8add4dfa7af674b",
+    "docs/latex/chapters/tom-tat.tex": "0f7d157193b7ed835fef7d9bd50ca3d8a041ece2d355917377aa3ecba6fbc76e",
+    "docs/latex/chapters/phu-luc-d.tex": "685e21806b7c6119c693ee937ddf64db8558b3960fa03b05457c0008439b107a",
+    "docs/latex/chapters/phu-luc-c.tex": "e2da6d633c3b2df3b6bcff81dc88c0f3f5ee63b6c48ce69cced57f0907cf9912",
+    "docs/latex/chapters/mo-hinh.tex": "3f7adc59ca080454931e620661bc4c08c24bf8d393c175b6bf6f8243fc85a254",
+    "docs/latex/chapters/giao-thuc.tex": "051410b4bdf2b3a848a6efe2bbebc611e480940c098007ed0d223158e90ed49c",
+    "docs/latex/chapters/qiskit-aer.tex": "8106c1f072292af1e398e075a1afc9050fe1d88785d77e3422b80452c5b88aec",
+    "docs/latex/chapters/ngoai-mien.tex": "3126c3cde405583840167cd53cbddb6f77738b666578d5ef0ef54e006db6b5ba",
+    "docs/latex/chapters/ket-qua-chinh.tex": "5cd9bd44ac46ab8b1b4d9aef05d96a9ad42b8e4091100d3b3021e179fbf252a1",
+    "docs/latex/chapters/ket-luan.tex": "8ea588cd9020a15bd901a50e9f380764e68b2a965f19598959109d708c997092",
+    "docs/latex/chapters/phu-luc-a.tex": "5b2d304c3314ca6a6a66d6cfc2a8a25622ca87154c4ee77ce1d297a5ad2d5c0f",
+    "docs/latex/chapters/dat-van-de.tex": "98c2b277f8d5458ef5aa9cc8a71a0d2937afa0b298840f0fd4db18bb9160b44c",
+    "docs/latex/chapters/tai-lieu-tham-khao.tex": "47e9cfe7051d1012e886fad04e79f9a2bb3aa70d8260a23af90353714bbde960",
+    "docs/latex/graphics/width.png": "9e50484e65387aef8b8667f717936df1f7ff6c7f818e45109f5f714871464fa1",
+    "docs/latex/graphics/main.png": "406770e25fc6dac7ae8e813ca2e3581cd3b24a10f80561093dd229b5a2a0fdc7",
+    "docs/latex/graphics/budget.png": "f678fda58bb4afa47e775cf7cb55f9e3f73be381177d5d9a8f10477b903b7ce5",
+    "docs/latex/graphics/system.png": "ab451ece8f1c06e851875315638d3410f148330e25f4b160127f2e87f7aeb71c",
+    "docs/latex/graphics/event.png": "87d76f897fe6cfc73fafd0dc451a09feac06cf4875f3198233398d42376fb273",
+    "docs/latex/graphics/aer.png": "d9619717a9f2c4bcd041cbf1ab4006cafc13ad8f17ab5d7476b98d03c8dcc71e",
+    "docs/latex/graphics/uit.png": "2aa58a75e399129f15ae12470150c5686700fabb8237542f7d9cdfb1b2288155",
+    "docs/current/demo/extensions.json": "d3c0cf475ab8edf36666d0da9b302bd34d5efa1bd7ce27e061ab7e3094e749ef",
+    "docs/current/demo/replay.json": "d7895a7439a16e9b920344f92f10fedba995b1a4f91422bea07a859d84d2ec70",
+    "docs/current/demo/index.html": "bf1ee495fffdf8d8e1266c9cc591545efdb9cb79a3a63083253592dcfcba12db",
+    "docs/current/demo/template.html": "d1f349c1ef1e397e22f5941874f9f0edbd6266ed46cb076f438d959828df6729",
+    "docs/current/demo/provenance.json": "19b02d9a836a627bd2a211a19d5b9452359ace9971ecc23270967e2748212d98",
+    "docs/current/demo/COMPLETE.json": "d0c67fbd066efebbccb52c2e8009ea0f3225d7b94d2808a7cc30998283b3b50e",
+    "docs/history/REPORT_ARCHIVE.csv": "41a2453de9cb356592f4510fc3f9d32f111c4ff7367634234c29a102eb4dcee4",
+    "docs/history/RESTORE_PATHS.json": "45bcffc542cd7c9b2f8006cc3c464b235c780fc5e65a062f84f24825863f9182"
+  },
+  "latex_documentation_changes": [
+    {
+      "member": "README.md",
+      "incoming_sha256": "f26173c241021c6008f2b17706c0dc9ff6a856af1ed8dae9ab0ad1979cd11692",
+      "local_sha256": "18a7e1d58dff86157d122e748fe5186f94adf43474fcf2c6b52d5498e695c6b4",
+      "reason": "Local README title and single-PDF path updated; compilation source/figures unchanged"
+    }
+  ],
+  "report_archive_index": "docs/history/REPORT_ARCHIVE.csv",
+  "archive_root": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/release_history_20261206T152239",
+  "one_word_pdf_pair": true,
+  "replay_bytes_unchanged": true,
+  "scope": "Exact incoming Word and extracted PDF, installed LaTeX, offline demo; no document rewrite/PDF export or scientific experiments"
+}
