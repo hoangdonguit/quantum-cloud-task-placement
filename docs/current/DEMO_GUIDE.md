@@ -24,4 +24,4 @@ python scripts/check_handoff_paths.py
 
 Renderer đọc replay và CSV đã kiểm toán, giữ nguyên byte replay.json và chỉ cập nhật HTML, extensions.json cùng provenance/COMPLETE tương ứng. Checker đối chiếu số và nhãn với main63. Kiểm Firefox thật và ảnh chụp được lưu trong results_summary/release_20261206/browser. Có thể chạy lại bằng python scripts/check_release_browser.py --out /path/to/new/browser_check nếu cần kiểm UI sau khi sửa.
 
-[Word](NT409_Project6_Report_20261206.docx), [PDF](NT409_Project6_Report_20261206.pdf), [LaTeX](../latex/README.md). Demo không thay báo cáo hoặc toàn bộ gói bằng chứng.
+[PDF báo cáo](NT409_Project6_Report.pdf). Demo không thay báo cáo hoặc toàn bộ gói bằng chứng.

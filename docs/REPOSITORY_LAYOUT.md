@@ -4,8 +4,7 @@
 
 | Thư mục | Vai trò và lý do giữ |
 |---|---|
-| docs/current | Một cặp Word/PDF phát hành ngày06/12, demo và hướng dẫn. Các bản cũ cùng builder đã archive ngoài repo |
-| docs/latex | Nguồn LaTeX và hình, chỉ một PDF phát hành ở docs/current |
+| docs/current | Một PDF báo cáo hiện hành, demo và hướng dẫn. |
 | docs/assets | Nguồn DOT và SVG sơ đồ phục vụ README, cập nhật nhãn Aer v3, không ghi đè sơ đồ lịch sử |
 | docs/history, docs/release_20261118, docs/demo | Bản đồ archive và demo lịch sử. Báo cáo/công cụ cũ lấy lại theo REPORT_ARCHIVE.csv |
 | docs/reference | Reference độc lập của báo cáo lịch sử |

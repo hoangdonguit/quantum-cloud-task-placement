@@ -103,7 +103,7 @@
     "script": "scripts/render_release_demo.py",
     "script_sha256": "a44fb3ea76cf96e74ffcea21d07e2633cf310b95618b20c075eae08116a365be",
     "replay_sha256": "d7895a7439a16e9b920344f92f10fedba995b1a4f91422bea07a859d84d2ec70",
-    "template_sha256": "d1f349c1ef1e397e22f5941874f9f0edbd6266ed46cb076f438d959828df6729",
+    "template_sha256": "50452e687dc7ef8a34b8baf8e910c353aab23f96f5128d2713c8d43dae8df7e1",
     "extensions_sha256": "d3c0cf475ab8edf36666d0da9b302bd34d5efa1bd7ce27e061ab7e3094e749ef",
     "sources": {
       "main": {

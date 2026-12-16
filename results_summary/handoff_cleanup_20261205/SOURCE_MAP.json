@@ -46,18 +46,9 @@
       "required_in_source_clone": true
     },
     {
-      "name": "release_word",
-      "artifact": "docs/current/NT409_Project6_Report_20261206.docx",
-      "artifact_sha256": "80648ecf3ddd758d65bcf5bec823975ee490ed6c6bab562c4137fa1517baef68",
-      "entry_or_reference": "docs/current/README.md",
-      "raw_or_source_root": "docs/current",
-      "scope": "Official release06/12; exact Downloads bytes",
-      "required_in_source_clone": true
-    },
-    {
       "name": "demo",
       "artifact": "docs/current/demo/index.html",
-      "artifact_sha256": "bf1ee495fffdf8d8e1266c9cc591545efdb9cb79a3a63083253592dcfcba12db",
+      "artifact_sha256": "ad32a40e11be7be47de757c8209d40afc80fd5bd21bc3b88f464c19ab59bfc23",
       "entry_or_reference": "scripts/check_current_demo.cjs",
       "raw_or_source_root": "docs/current/demo",
       "scope": "Replay main, no runtime inference",
@@ -65,24 +56,14 @@
     },
     {
       "name": "release_pdf",
-      "artifact": "docs/current/NT409_Project6_Report_20261206.pdf",
-      "artifact_sha256": "a6fb92e8f2b89acaece44be79d94514631c19ef37666648622d9a2eb0506585a",
-      "entry_or_reference": "docs/latex/README.md",
-      "raw_or_source_root": "docs/latex",
+      "artifact": "docs/current/NT409_Project6_Report.pdf",
+      "artifact_sha256": "5f437349d0926251e011db7f2cd8c859001d14846aa18a114dde7b13afc9bc9b",
+      "entry_or_reference": "docs/current/README.md",
+      "raw_or_source_root": "docs/current",
       "required_in_source_clone": true,
-      "scope": "Exact PDF member extracted from validated incoming ZIP"
-    },
-    {
-      "name": "latex",
-      "artifact": "docs/latex/main.tex",
-      "artifact_sha256": "4403d94dc369a18aa9cad43dc782050adc52b1ba19d41252a62a9c4a57feada9",
-      "entry_or_reference": "docs/latex/README.md",
-      "raw_or_source_root": "docs/latex",
-      "required_in_source_clone": true,
-      "scope": "XeLaTeX source and graphics"
+      "scope": "Current report PDF"
     }
   ],
-  "latest_latex": "docs/latex/",
   "full_backup": "/home/xuandong/3_Quantum/Doan/quantum-results-backup/handoff_full_20261205T233641",
   "external_dependencies": [
     "Python3.12/conda nt409-v2 and pinnedpackages",

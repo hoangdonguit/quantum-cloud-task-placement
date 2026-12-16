@@ -14,7 +14,7 @@ DOCUMENTS = [
     'README.md', 'docs/HANDOFF.md', 'docs/DEMO_GUIDE.md',
     'docs/REPOSITORY_LAYOUT.md', 'docs/history/README.md',
     'docs/current/README.md', 'docs/current/HANDOFF.md',
-    'docs/current/DEMO_GUIDE.md', 'docs/history/ARCHIVE_INDEX.md', 'docs/latex/README.md',
+    'docs/current/DEMO_GUIDE.md', 'docs/history/ARCHIVE_INDEX.md',
     'results_summary/handoff_cleanup_20261205/SOURCE_MAP.md',
     'results_summary/handoff_cleanup_20261205/CLEANUP_REPORT.md',
 ]

@@ -1,6 +1,6 @@
 # Bàn giao - Task Placement Policies: Heuristics versus Deep Reinforcement Learning
 
-Bản phát hành: [Word](NT409_Project6_Report_20261206.docx), [PDF](NT409_Project6_Report_20261206.pdf), [LaTeX và hình](../latex/README.md), [manifest](RELEASE_MANIFEST.json). [Demo](demo/index.html), [hướng dẫn demo](DEMO_GUIDE.md), [nguồn số](../../results_summary/handoff_cleanup_20261205/SOURCE_MAP.md).
+Báo cáo hiện hành: [PDF báo cáo](NT409_Project6_Report.pdf), [manifest](RELEASE_MANIFEST.json). [Demo](demo/index.html), [hướng dẫn demo](DEMO_GUIDE.md), [nguồn số](../../results_summary/handoff_cleanup_20261205/SOURCE_MAP.md).
 
 ## Khôi phục và lịch sử
 

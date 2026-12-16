@@ -45,12 +45,12 @@ def main():
             assert row['label']=={'higher':'Thắng','lower':'Thua','not_rejected':'Chưa bác bỏ H₀'}[ref['label']]
     manifest=json.loads((ROOT/'docs/current/RELEASE_MANIFEST.json').read_text())
     for name,h in manifest['files'].items():assert sha(ROOT/name)==h,name
-    assert len(list((ROOT/'docs/current').glob('*.docx')))==1
+    assert len(list((ROOT/'docs/current').glob('*.docx')))==0
     assert len(list((ROOT/'docs/current').glob('*.pdf')))==1
     archived=list(csv.DictReader((ROOT/'docs/history/REPORT_ARCHIVE.csv').open()))
     assert all(not (ROOT/r['old_path']).is_file() for r in archived)
     validate_current_tables()
-    result={'passed':True,'main_counts':[22,20,20,1],'practical_wins_delta_ge_005':20,'main_case_stat_numeric_checks':checks,'main_case_labels_checked':9,'extension_contrasts_checked':16,'direct_extension_csv_numeric_checks':extension_checks,'all_extension_payload_matches_saved_csv':True,'release_files_hash_checked':len(manifest['files']),'one_release_word_pdf_pair':True,'archived_old_paths_absent':len(archived),'scope':'Saved CSV/labels/render/release bytes only; not whole DOCX numeric audit or replay of models'}
+    result={'passed':True,'main_counts':[22,20,20,1],'practical_wins_delta_ge_005':20,'main_case_stat_numeric_checks':checks,'main_case_labels_checked':9,'extension_contrasts_checked':16,'direct_extension_csv_numeric_checks':extension_checks,'all_extension_payload_matches_saved_csv':True,'release_files_hash_checked':len(manifest['files']),'single_report_pdf_no_docx':True,'archived_old_paths_absent':len(archived),'scope':'Saved CSV/labels/render/release bytes only; not whole DOCX numeric audit or replay of models'}
     if args.out:
         if args.out.exists():raise FileExistsError(args.out)
         args.out.write_text(json.dumps(result,indent=2)+'\n')

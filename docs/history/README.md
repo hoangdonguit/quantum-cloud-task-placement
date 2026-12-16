@@ -15,6 +15,6 @@
 | V4b | results/extensions_20261205_highload_v4b | 60 model500k, tải1task/s và600task |
 | Kiểm tra cuối | results_summary/final_analysis_check_20261205_v1 | Phân tích actor/optimizer, Aer hai target và phạm vi thống kê |
 
-Bản Word đang chỉnh và luồng demo chính: [current/README.md](../current/README.md). Giữ raw/checkpoint, source snapshot, protocol/lock và log thất bại khi còn có giá trị truy vết. Không suy cải thiện riêng từ một yếu tố khi protocol thay nhiều yếu tố.
+Báo cáo PDF hiện hành và luồng demo chính: [current/README.md](../current/README.md). Giữ raw/checkpoint, source snapshot, protocol/lock và log thất bại khi còn có giá trị truy vết. Không suy cải thiện riêng từ một yếu tố khi protocol thay nhiều yếu tố.
 
 Các snapshot trước đây nằm trong backup/ đã chuyển ra recovery ngoài repo sau khi sao lưu và thử restore toàn bộ. Tra đường dẫn cũ/mới tại [bản đồ khôi phục](ARCHIVE_INDEX.md). Manifest lịch sử giữ nguyên đường dẫn gốc, không sửa provenance. [Hướng dẫn khôi phục](../current/HANDOFF.md).

@@ -18,8 +18,8 @@ Bộ lập lịch nhận workload, dựng observation và mask, chọn nút rồ
 
 ## Tài liệu và bằng chứng hiện hành
 
-- **[Word phát hành 06/12](docs/current/NT409_Project6_Report_20261206.docx)** và **[PDF phát hành](docs/current/NT409_Project6_Report_20261206.pdf)**.
-- [Mã LaTeX và hình](docs/latex/README.md), [chỉ mục và SHA256 phát hành](docs/current/RELEASE_MANIFEST.json).
+- **[PDF báo cáo hiện hành](docs/current/NT409_Project6_Report.pdf)**.
+- [Chỉ mục và SHA256 phát hành](docs/current/RELEASE_MANIFEST.json).
 - [Demo bộ chính](docs/current/demo/index.html), [hướng dẫn demo](docs/current/DEMO_GUIDE.md). Có trường hợp thuận lợi và bất lợi. Demo chỉ phát replay đã lưu.
 - [Bàn giao, sao lưu và khôi phục](docs/current/HANDOFF.md).
 - [Kết quả chính đính chính và gói biên tập v2](results_summary/evidence_inventory_20261203_v2/README.md).
@@ -27,7 +27,7 @@ Bộ lập lịch nhận workload, dựng observation và mask, chọn nút rồ
 - [Bộ tải cao v4b đã kiểm toán](results_summary/extension_v4b_audit_20261205_v1/RESULTS_REVIEW.md).
 - [Kiểm tra cơ chế học và phân tích Aer theo từng target](results_summary/final_analysis_check_20261205_v1/FINAL_ANALYSIS_CHECK.md).
 
-Các báo cáo cũ đã được lưu ngoài repo sau khi kiểm SHA256. Repo chỉ giữ một cặp Word/PDF phát hành. Xem [chỉ mục lịch sử và khôi phục](docs/history/ARCHIVE_INDEX.md) và [cấu trúc repo](docs/REPOSITORY_LAYOUT.md).
+Các báo cáo cũ đã được lưu ngoài repo sau khi kiểm SHA256. Repo chỉ giữ một PDF báo cáo hiện hành. Xem [chỉ mục lịch sử và khôi phục](docs/history/ARCHIVE_INDEX.md) và [cấu trúc repo](docs/REPOSITORY_LAYOUT.md).
 
 ## Kết quả và phạm vi diễn giải
 
@@ -116,8 +116,7 @@ Builder và checker báo cáo cũ đã archive cùng các đầu vào lịch s�
 | `data/` | Dữ liệu canonical và calibration, giữ nguyên byte |
 | `results/` | Raw, checkpoint, khóa và log, thường nằm ngoài Git |
 | `results_summary/` | Bảng, hình và bằng chứng đính chính theo phiên bản |
-| `docs/current/` | Một cặp Word/PDF phát hành, demo và hướng dẫn hiện hành |
-| `docs/latex/` | Mã LaTeX và hình, PDF phát hành đặt riêng tại docs/current |
+| `docs/current/` | Một PDF báo cáo hiện hành, demo và hướng dẫn hiện hành |
 | `docs/assets/` | Sơ đồ phục vụ README, có nguồn chỉnh sửa được |
 | `docs/history/` | Bản đồ lịch sử và lý do giữ các đầu vào cũ |
 
